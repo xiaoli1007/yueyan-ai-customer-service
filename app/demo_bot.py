@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 
+from . import guardrails
 from .guardrails import FALLBACK_UNSURE_TEXT
 
 _PUNCT = r"[\s!！。.,，~～?？、…]+"
@@ -40,8 +41,22 @@ def is_smalltalk(text: str) -> bool:
     return smalltalk_reply(text) is not None
 
 
-def demo_reply(user_text: str, search: dict) -> dict:
-    """返回 {text, unsure}。演示模式下只用检索到的知识库正文作答。"""
+def _clean_kb_body(text: str) -> str:
+    """清洗知识库正文里的 Markdown 与内部标记，得到可直出给顾客的纯文本。"""
+    s = guardrails.parse_markers(text or "")["text"]
+    s = re.sub(r"!\[([^\]]*)\]\([^)]+\)", r"\1", s)
+    s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)
+    s = re.sub(r"\*\*([^*\n]+)\*\*", r"\1", s)
+    s = re.sub(r"`([^`]+)`", r"\1", s)
+    s = re.sub(r"(?m)^#{1,6}\s*", "", s)
+    s = re.sub(r"(?m)^\s*[-*]\s+", "• ", s)
+    s = re.sub(r"[ \t]+\n", "\n", s)
+    s = re.sub(r"\n{3,}", "\n\n", s)
+    return s.strip()
+
+
+def demo_reply(user_text: str, search: dict, kb=None) -> dict:
+    """返回 {text, unsure}。演示模式下只用检索到的知识库正文作答，并做清洗与护栏校验。"""
     st = smalltalk_reply(user_text)
     if st:
         return {"text": st, "unsure": False}
@@ -49,8 +64,13 @@ def demo_reply(user_text: str, search: dict) -> dict:
     if search.get("confident") and chunks:
         top = chunks[0]
         body = (top.get("body") or "").strip()
+        body = _clean_kb_body(body)
         if len(body) > 520:
             body = body[:520].rstrip() + "…"
         if body:
+            if kb is not None:
+                ok, reason = guardrails.validate_reply(body, kb)
+                if not ok:
+                    return {"text": guardrails.safe_fallback(reason), "unsure": True}
             return {"text": body, "unsure": False}
     return {"text": FALLBACK_UNSURE_TEXT, "unsure": True}

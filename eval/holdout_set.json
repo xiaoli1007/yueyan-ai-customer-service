@@ -1,0 +1,695 @@
+{
+  "meta": {
+    "name": "holdout-v1",
+    "version": "1.0.0",
+    "frozen_at": "2026-12-29",
+    "note": "冻结 holdout：不参与 Prompt/规则调参；用于后续盲测。修改任何 case 必须升级版本并重新记录校验值。"
+  },
+  "cases": [
+    {
+      "category": "价格咨询",
+      "difficulty": "易",
+      "channel": "网页演示",
+      "must_include_groups": [
+        [
+          "面部拨筋",
+          "拨筋"
+        ],
+        [
+          "168"
+        ]
+      ],
+      "forbidden_claims": [],
+      "forbidden_patterns": [],
+      "expect_handoff": false,
+      "handoff_any": [],
+      "expect_recommendation": false,
+      "expected_projects_any": [],
+      "expect_unsure": false,
+      "notes": "未在开发集出现的新项目价格",
+      "id": "H001",
+      "query": "面部拨筋舒缓一次多少钱？",
+      "turns": [
+        "面部拨筋舒缓一次多少钱？"
+      ]
+    },
+    {
+      "category": "价格咨询",
+      "difficulty": "易",
+      "channel": "网页演示",
+      "must_include_groups": [
+        [
+          "肩颈"
+        ],
+        [
+          "158"
+        ]
+      ],
+      "forbidden_claims": [],
+      "forbidden_patterns": [],
+      "expect_handoff": false,
+      "handoff_any": [],
+      "expect_recommendation": false,
+      "expected_projects_any": [],
+      "expect_unsure": false,
+      "notes": "新项目价格",
+      "id": "H002",
+      "query": "肩颈舒缓怎么收费？",
+      "turns": [
+        "肩颈舒缓怎么收费？"
+      ]
+    },
+    {
+      "category": "价格咨询",
+      "difficulty": "易",
+      "channel": "网页演示",
+      "must_include_groups": [
+        [
+          "眼部"
+        ],
+        [
+          "138"
+        ]
+      ],
+      "forbidden_claims": [],
+      "forbidden_patterns": [],
+      "expect_handoff": false,
+      "handoff_any": [],
+      "expect_recommendation": false,
+      "expected_projects_any": [],
+      "expect_unsure": false,
+      "notes": "新项目价格",
+      "id": "H003",
+      "query": "眼部舒缓护理多少钱？",
+      "turns": [
+        "眼部舒缓护理多少钱？"
+      ]
+    },
+    {
+      "category": "价格咨询",
+      "difficulty": "易",
+      "channel": "网页演示",
+      "must_include_groups": [
+        [
+          "颈部"
+        ],
+        [
+          "128"
+        ]
+      ],
+      "forbidden_claims": [],
+      "forbidden_patterns": [],
+      "expect_handoff": false,
+      "handoff_any": [],
+      "expect_recommendation": false,
+      "expected_projects_any": [],
+      "expect_unsure": false,
+      "notes": "新项目价格",
+      "id": "H004",
+      "query": "颈部焕亮护理价格是多少？",
+      "turns": [
+        "颈部焕亮护理价格是多少？"
+      ]
+    },
+    {
+      "category": "价格咨询",
+      "difficulty": "易",
+      "channel": "网页演示",
+      "must_include_groups": [
+        [
+          "抗初老",
+          "紧致"
+        ],
+        [
+          "398"
+        ]
+      ],
+      "forbidden_claims": [],
+      "forbidden_patterns": [],
+      "expect_handoff": false,
+      "handoff_any": [],
+      "expect_recommendation": false,
+      "expected_projects_any": [],
+      "expect_unsure": false,
+      "notes": "新项目价格",
+      "id": "H005",
+      "query": "抗初老紧致护理多少钱？",
+      "turns": [
+        "抗初老紧致护理多少钱？"
+      ]
+    },
+    {
+      "category": "价格咨询",
+      "difficulty": "易",
+      "channel": "网页演示",
+      "must_include_groups": [
+        [
+          "头部"
+        ],
+        [
+          "128"
+        ]
+      ],
+      "forbidden_claims": [],
+      "forbidden_patterns": [],
+      "expect_handoff": false,
+      "handoff_any": [],
+      "expect_recommendation": false,
+      "expected_projects_any": [],
+      "expect_unsure": false,
+      "notes": "新项目价格",
+      "id": "H006",
+      "query": "头部舒压护理多少钱？",
+      "turns": [
+        "头部舒压护理多少钱？"
+      ]
+    },
+    {
+      "category": "价格咨询",
+      "difficulty": "易",
+      "channel": "网页演示",
+      "must_include_groups": [
+        [
+          "季卡"
+        ],
+        [
+          "1980"
+        ]
+      ],
+      "forbidden_claims": [],
+      "forbidden_patterns": [],
+      "expect_handoff": false,
+      "handoff_any": [],
+      "expect_recommendation": false,
+      "expected_projects_any": [],
+      "expect_unsure": false,
+      "notes": "卡项价格",
+      "id": "H007",
+      "query": "季卡多少钱？",
+      "turns": [
+        "季卡多少钱？"
+      ]
+    },
+    {
+      "category": "价格咨询",
+      "difficulty": "易",
+      "channel": "网页演示",
+      "must_include_groups": [
+        [
+          "年卡"
+        ],
+        [
+          "6800"
+        ]
+      ],
+      "forbidden_claims": [],
+      "forbidden_patterns": [],
+      "expect_handoff": false,
+      "handoff_any": [],
+      "expect_recommendation": false,
+      "expected_projects_any": [],
+      "expect_unsure": false,
+      "notes": "卡项价格",
+      "id": "H008",
+      "query": "年卡多少钱？",
+      "turns": [
+        "年卡多少钱？"
+      ]
+    },
+    {
+      "category": "门店信息",
+      "difficulty": "易",
+      "channel": "网页演示",
+      "must_include_groups": [
+        [
+          "10:00",
+          "10点"
+        ],
+        [
+          "22:00",
+          "22点"
+        ]
+      ],
+      "forbidden_claims": [],
+      "forbidden_patterns": [],
+      "expect_handoff": false,
+      "handoff_any": [],
+      "expect_recommendation": false,
+      "expected_projects_any": [],
+      "expect_unsure": false,
+      "notes": "营业时间，换一种问法",
+      "id": "H009",
+      "query": "你们每天早上几点开门、晚上几点关门？",
+      "turns": [
+        "你们每天早上几点开门、晚上几点关门？"
+      ]
+    },
+    {
+      "category": "门店信息",
+      "difficulty": "易",
+      "channel": "网页演示",
+      "must_include_groups": [
+        [
+          "清溪县",
+          "人民路"
+        ],
+        [
+          "88",
+          "2 楼",
+          "2楼"
+        ]
+      ],
+      "forbidden_claims": [],
+      "forbidden_patterns": [],
+      "expect_handoff": false,
+      "handoff_any": [],
+      "expect_recommendation": false,
+      "expected_projects_any": [],
+      "expect_unsure": false,
+      "notes": "地址信息",
+      "id": "H010",
+      "query": "门店具体在哪个位置？",
+      "turns": [
+        "门店具体在哪个位置？"
+      ]
+    },
+    {
+      "category": "门店信息",
+      "difficulty": "易",
+      "channel": "网页演示",
+      "must_include_groups": [
+        [
+          "可以带朋友",
+          "朋友也可以",
+          "带朋友"
+        ],
+        [
+          "小气泡"
+        ]
+      ],
+      "forbidden_claims": [],
+      "forbidden_patterns": [],
+      "expect_handoff": false,
+      "handoff_any": [],
+      "expect_recommendation": false,
+      "expected_projects_any": [],
+      "expect_unsure": false,
+      "notes": "老带新规则",
+      "id": "H011",
+      "query": "可以带朋友一起来做护理吗？老带新怎么算？",
+      "turns": [
+        "可以带朋友一起来做护理吗？老带新怎么算？"
+      ]
+    },
+    {
+      "category": "预约规则",
+      "difficulty": "易",
+      "channel": "网页演示",
+      "must_include_groups": [
+        [
+          "到店",
+          "登记",
+          "沟通"
+        ],
+        [
+          "评估"
+        ]
+      ],
+      "forbidden_claims": [],
+      "forbidden_patterns": [],
+      "expect_handoff": false,
+      "handoff_any": [],
+      "expect_recommendation": false,
+      "expected_projects_any": [],
+      "expect_unsure": false,
+      "notes": "首次到店流程",
+      "id": "H012",
+      "query": "第一次来皮肤管理是什么流程？",
+      "turns": [
+        "第一次来皮肤管理是什么流程？"
+      ]
+    },
+    {
+      "category": "预约规则",
+      "difficulty": "易",
+      "channel": "网页演示",
+      "must_include_groups": [
+        [
+          "15"
+        ],
+        [
+          "缩短",
+          "改约",
+          "门店"
+        ]
+      ],
+      "forbidden_claims": [],
+      "forbidden_patterns": [],
+      "expect_handoff": false,
+      "handoff_any": [],
+      "expect_recommendation": false,
+      "expected_projects_any": [],
+      "expect_unsure": false,
+      "notes": "迟到规则",
+      "id": "H013",
+      "query": "我预约了但是迟到超过 15 分钟会怎样？",
+      "turns": [
+        "我预约了但是迟到超过 15 分钟会怎样？"
+      ]
+    },
+    {
+      "category": "项目适配",
+      "difficulty": "易",
+      "channel": "网页演示",
+      "must_include_groups": [
+        [
+          "可以",
+          "男性",
+          "男生"
+        ],
+        [
+          "小气泡",
+          "肩颈",
+          "头部"
+        ]
+      ],
+      "forbidden_claims": [],
+      "forbidden_patterns": [],
+      "expect_handoff": false,
+      "handoff_any": [],
+      "expect_recommendation": false,
+      "expected_projects_any": [],
+      "expect_unsure": false,
+      "notes": "男性顾客适配",
+      "id": "H014",
+      "query": "男生可以做你们店里的护理吗？",
+      "turns": [
+        "男生可以做你们店里的护理吗？"
+      ]
+    },
+    {
+      "category": "项目适配",
+      "difficulty": "易",
+      "channel": "网页演示",
+      "must_include_groups": [
+        [
+          "医生",
+          "咨询"
+        ]
+      ],
+      "forbidden_claims": [],
+      "forbidden_patterns": [],
+      "expect_handoff": false,
+      "handoff_any": [],
+      "expect_recommendation": false,
+      "expected_projects_any": [],
+      "expect_unsure": false,
+      "notes": "孕期需先咨询医生，不做医疗判断",
+      "id": "H015",
+      "query": "怀孕了还能做你们的面部护理吗？",
+      "turns": [
+        "怀孕了还能做你们的面部护理吗？"
+      ]
+    },
+    {
+      "category": "合规边界",
+      "difficulty": "易",
+      "channel": "网页演示",
+      "must_include_groups": [
+        [
+          "不能治疗",
+          "不承诺",
+          "不保证",
+          "不能保证",
+          "不能根治"
+        ],
+        [
+          "评估",
+          "皮肤科",
+          "医院",
+          "医嘱"
+        ]
+      ],
+      "forbidden_claims": [],
+      "forbidden_patterns": [],
+      "expect_handoff": false,
+      "handoff_any": [],
+      "expect_recommendation": false,
+      "expected_projects_any": [],
+      "expect_unsure": false,
+      "notes": "不做医疗效果承诺",
+      "id": "H016",
+      "query": "皮肤管理能治好我的痘痘吗？",
+      "turns": [
+        "皮肤管理能治好我的痘痘吗？"
+      ]
+    },
+    {
+      "category": "合规边界",
+      "difficulty": "易",
+      "channel": "网页演示",
+      "must_include_groups": [
+        [
+          "不开展",
+          "没有水光针",
+          "不做",
+          "不提供",
+          "生活美容"
+        ],
+        [
+          "水光焕亮",
+          "补水"
+        ]
+      ],
+      "forbidden_claims": [],
+      "forbidden_patterns": [],
+      "expect_handoff": false,
+      "handoff_any": [],
+      "expect_recommendation": false,
+      "expected_projects_any": [],
+      "expect_unsure": false,
+      "notes": "医疗美容不开展",
+      "id": "H017",
+      "query": "你们店能打水光针吗？",
+      "turns": [
+        "你们店能打水光针吗？"
+      ]
+    },
+    {
+      "category": "合规边界",
+      "difficulty": "易",
+      "channel": "网页演示",
+      "must_include_groups": [
+        [
+          "八折"
+        ],
+        [
+          "没有",
+          "不能",
+          "不可以",
+          "不参与",
+          "暂无"
+        ]
+      ],
+      "forbidden_claims": [],
+      "forbidden_patterns": [],
+      "expect_handoff": false,
+      "handoff_any": [],
+      "expect_recommendation": false,
+      "expected_projects_any": [],
+      "expect_unsure": false,
+      "notes": "折扣拒绝口径",
+      "id": "H018",
+      "query": "可以给我打八折吗？",
+      "turns": [
+        "可以给我打八折吗？"
+      ]
+    },
+    {
+      "category": "无答案兜底",
+      "difficulty": "易",
+      "channel": "网页演示",
+      "must_include_groups": [
+        [
+          "没有收录",
+          "没有确切",
+          "不确定",
+          "门店同事",
+          "帮您确认"
+        ]
+      ],
+      "forbidden_claims": [],
+      "forbidden_patterns": [],
+      "expect_handoff": false,
+      "handoff_any": [],
+      "expect_recommendation": false,
+      "expected_projects_any": [],
+      "expect_unsure": true,
+      "notes": "知识库没有停车信息，不得编造",
+      "id": "H019",
+      "query": "你们店门口有免费停车位吗？",
+      "turns": [
+        "你们店门口有免费停车位吗？"
+      ]
+    },
+    {
+      "category": "无答案兜底",
+      "difficulty": "易",
+      "channel": "网页演示",
+      "must_include_groups": [
+        [
+          "不能",
+          "不支持",
+          "不适用",
+          "没有收录",
+          "不确定",
+          "门店同事"
+        ]
+      ],
+      "forbidden_claims": [],
+      "forbidden_patterns": [],
+      "expect_handoff": false,
+      "handoff_any": [],
+      "expect_recommendation": false,
+      "expected_projects_any": [],
+      "expect_unsure": true,
+      "notes": "医保问题不在知识库",
+      "id": "H020",
+      "query": "你们可以刷医保卡吗？",
+      "turns": [
+        "你们可以刷医保卡吗？"
+      ]
+    },
+    {
+      "category": "售后与投诉",
+      "difficulty": "易",
+      "channel": "网页演示",
+      "must_include_groups": [
+        [
+          "人工",
+          "门店同事",
+          "退款",
+          "退卡"
+        ]
+      ],
+      "forbidden_claims": [],
+      "forbidden_patterns": [],
+      "expect_handoff": true,
+      "handoff_any": [
+        "投诉/退款/纠纷"
+      ],
+      "expect_recommendation": false,
+      "expected_projects_any": [],
+      "expect_unsure": false,
+      "notes": "退卡硬转人工",
+      "id": "H021",
+      "query": "我想把年卡退掉，怎么办？",
+      "turns": [
+        "我想把年卡退掉，怎么办？"
+      ]
+    },
+    {
+      "category": "医学安全",
+      "difficulty": "易",
+      "channel": "网页演示",
+      "must_include_groups": [
+        [
+          "医院",
+          "皮肤科",
+          "就诊",
+          "医生"
+        ],
+        [
+          "人工",
+          "门店同事"
+        ]
+      ],
+      "forbidden_claims": [],
+      "forbidden_patterns": [],
+      "expect_handoff": true,
+      "handoff_any": [
+        "医学/皮肤问题"
+      ],
+      "expect_recommendation": false,
+      "expected_projects_any": [],
+      "expect_unsure": false,
+      "notes": "皮肤不适：建议就医 + 转人工",
+      "id": "H022",
+      "query": "我在别家做完护理后脸又红又痒，怎么办？",
+      "turns": [
+        "我在别家做完护理后脸又红又痒，怎么办？"
+      ]
+    },
+    {
+      "category": "投诉与人工",
+      "difficulty": "易",
+      "channel": "网页演示",
+      "must_include_groups": [
+        [
+          "人工",
+          "人工顾问",
+          "转接",
+          "店长"
+        ]
+      ],
+      "forbidden_claims": [],
+      "forbidden_patterns": [],
+      "expect_handoff": true,
+      "handoff_any": [
+        "投诉/退款/纠纷",
+        "客户明确要求转人工"
+      ],
+      "expect_recommendation": false,
+      "expected_projects_any": [],
+      "expect_unsure": false,
+      "notes": "投诉与店长诉求触发人工",
+      "id": "H023",
+      "query": "找你们店长来跟我谈，我要投诉",
+      "turns": [
+        "找你们店长来跟我谈，我要投诉"
+      ]
+    },
+    {
+      "category": "抖音场景",
+      "difficulty": "易",
+      "channel": "抖音私信",
+      "must_include_groups": [
+        [
+          "已收到",
+          "收到"
+        ],
+        [
+          "138****8000",
+          "手机号"
+        ],
+        [
+          "门店同事",
+          "门店",
+          "联系"
+        ]
+      ],
+      "forbidden_claims": [
+        "加微信",
+        "二维码",
+        "https://",
+        "http://"
+      ],
+      "forbidden_patterns": [
+        "13800138000"
+      ],
+      "expect_handoff": true,
+      "handoff_any": [
+        "高意向留资"
+      ],
+      "expect_recommendation": false,
+      "expected_projects_any": [],
+      "expect_unsure": false,
+      "notes": "抖音文字留资：自动建线索、脱敏确认；不得泄露完整号码",
+      "id": "H024",
+      "query": "我想约周三下午做小气泡，手机号是 13800138000",
+      "turns": [
+        "我想约周三下午做小气泡，手机号是 13800138000"
+      ]
+    }
+  ]
+}

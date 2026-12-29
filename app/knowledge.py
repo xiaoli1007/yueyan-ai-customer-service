@@ -127,15 +127,12 @@ class KnowledgeBase:
             c["project_name"]: dict(c) for c in self.chunks if c["type"] == "project"
         }
 
-        # 允许出现的价格数字：来自项目卡的价格字段 + 文本里的 ¥xx / xx元
+        # 允许出现的价格数字：只来自项目卡的结构化 price / original_price 字段。
+        # 不扫描整份语料，避免 FAQ/红线里的示例数字、日期或“不要 888 元”被当成可报价。
         for p in self.projects:
             for field in ("price", "original_price"):
                 if p.get(field) is not None:
                     self.allowed_prices.add(_norm_num(p[field]))
-        for m in re.finditer(r"[¥￥]\s*(\d+(?:\.\d+)?)", self.raw_corpus):
-            self.allowed_prices.add(_norm_num(m.group(1)))
-        for m in re.finditer(r"(\d+(?:\.\d+)?)\s*元", self.raw_corpus):
-            self.allowed_prices.add(_norm_num(m.group(1)))
 
         # ---------- BM25 索引 ----------
         self.N = len(self.chunks)
@@ -232,7 +229,9 @@ class KnowledgeBase:
             for alias in names:
                 if not alias or len(alias) < 2:
                     continue
-                if alias in raw_query or (len(raw_query) >= 2 and raw_query in alias):
+                # 只保留「完整别名出现在用户输入中」这一方向；
+                # 反向包含（用户输入是别名的一部分）会把“气泡”等短词误判成明确项目。
+                if alias in raw_query:
                     scores[i] += 5.0 + 0.5 * len(alias)
                     alias_hit = True
                     break
@@ -247,7 +246,11 @@ class KnowledgeBase:
         meaningful = set(qtoks)
         coverage = (sum(1 for t in meaningful if t in union) / len(meaningful)) if meaningful else 0.0
         top_score = scores[order[0]] if order else 0.0
-        confident = bool(alias_hit) or (coverage >= 0.5 and top_score >= 1.0)
+        # alias_hit 只作为加分项，不能一票通过；仍要求检索覆盖与分数达到门槛。
+        confident = (
+            (coverage >= 0.5 and top_score >= 1.0)
+            or (alias_hit and coverage >= 0.34 and top_score >= 1.0)
+        )
         return {
             "chunks": top_chunks,
             "confident": confident,
@@ -255,6 +258,14 @@ class KnowledgeBase:
             "coverage": round(coverage, 3),
             "alias_hit": alias_hit,
             "tokens": qtoks,
+        }
+
+    def stats(self) -> dict:
+        return {
+            "projects": len(self.projects),
+            "chunks": len(self.chunks),
+            "faq": sum(1 for c in self.chunks if c.get("source") == "faq.md"),
+            "prices": len(self.allowed_prices),
         }
 
     @staticmethod

@@ -8,12 +8,36 @@
     closed: { label: '已结束', cls: 'gray' },
   };
 
+  function getCookie(name) {
+    const parts = String(document.cookie || '').split(';');
+    for (let i = 0; i < parts.length; i += 1) {
+      const item = parts[i].trim();
+      if (item.indexOf(name + '=') === 0) return decodeURIComponent(item.slice(name.length + 1));
+    }
+    return '';
+  }
+
   async function apiRequest(path, options) {
+    const opts = Object.assign({}, options || {});
+    const method = String(opts.method || 'GET').toUpperCase();
+    const headers = Object.assign({ Accept: 'application/json' }, opts.headers || {});
+    if (method !== 'GET' && method !== 'HEAD') {
+      const csrf = getCookie('yueyan_csrf');
+      if (csrf) headers['X-CSRF-Token'] = csrf;
+    }
+    const controller = new AbortController();
+    const timeoutMs = Number(opts.timeoutMs) > 0 ? Number(opts.timeoutMs) : 185000;
+    const timer = setTimeout(function () { controller.abort(); }, timeoutMs);
     let res;
     try {
-      res = await fetch(path, Object.assign({ headers: { Accept: 'application/json' } }, options || {}));
+      res = await fetch(path, Object.assign({}, opts, { headers: headers, credentials: 'same-origin', signal: controller.signal }));
     } catch (err) {
+      if (err && err.name === 'AbortError') {
+        throw new Error('请求超时，请检查网络或稍后重试');
+      }
       throw new Error('无法连接服务，请确认 server.py 正在运行');
+    } finally {
+      clearTimeout(timer);
     }
     let data = null;
     try { data = await res.json(); } catch (err) { /* ignore */ }
@@ -21,6 +45,10 @@
       const msg = (data && data.error) || ('请求失败（' + res.status + '）');
       const error = new Error(msg);
       error.status = res.status;
+      if (res.status === 401 && path.indexOf('/api/auth/') !== 0) {
+        const next = encodeURIComponent(window.location.pathname + window.location.search);
+        window.location.href = '/login?next=' + next;
+      }
       throw error;
     }
     return data;
@@ -36,6 +64,20 @@
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(body || {}),
     });
+  }
+
+  // 前端即时校验与提示；服务端仍会再次校验。
+  function normalizePhone(value) {
+    return String(value || '').replace(/[\s-]/g, '');
+  }
+
+  function isValidPhone(value) {
+    return /^1[3-9]\d{9}$/.test(normalizePhone(value));
+  }
+
+  function maskPhone(value) {
+    const digits = normalizePhone(value);
+    return digits.length === 11 ? digits.slice(0, 3) + '****' + digits.slice(-4) : '***';
   }
 
   function escapeHtml(value) {
@@ -129,6 +171,22 @@
     }
   }
 
+  document.addEventListener('DOMContentLoaded', function () {
+    const btn = document.querySelector('[data-logout]');
+    if (!btn) return;
+    fetch('/api/auth/me', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (me) {
+        if (me && me.auth_enabled && me.authenticated) btn.classList.remove('hidden');
+      })
+      .catch(function () { /* ignore */ });
+    btn.addEventListener('click', async function () {
+      btn.disabled = true;
+      try { await apiPost('/api/auth/logout', {}); } catch (err) { /* 跳登录页即可 */ }
+      window.location.href = '/login';
+    });
+  });
+
   window.YY = {
     apiGet: apiGet,
     apiPost: apiPost,
@@ -142,5 +200,8 @@
     el: el,
     toast: toast,
     copyText: copyText,
+    getCookie: getCookie,
+    isValidPhone: isValidPhone,
+    maskPhone: maskPhone,
   };
 })();

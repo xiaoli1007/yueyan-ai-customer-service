@@ -6,7 +6,7 @@
 >
 > | 内容 | 位置 | 性质 | 能否当作真实证据 |
 > |---|---|---|---|
-> | 120 条离线评测与三组对比 | `../eval/report.md`、`../eval/metrics.csv` | 真实调用 `deepseek-chat` 得到的测量（开发期自测，非独立评测） | 可以，但必须同时说明规则断言、自测偏差与 100% 饱和风险 |
+> | 120 条离线评测与五组对比（含通用礼貌客服/无护栏消融）、冻结 24 条 holdout | `../eval/report.md`、`../eval/metrics.csv` | 真实调用 `deepseek-chat` 得到的测量（开发期自测，非独立评测）；holdout 尚未做第三方盲评 | 可以，但必须同时说明规则断言、自测偏差与饱和风险；不能把 holdout 冻结当成真人/独立验证 |
 > | 3 位专家评审的预填表与“原话” | `expert_review/simulated_expert_*.md/.csv` | **AI 模拟预演（dry run）**：人物、评分、引语均为模型生成，不是真人说的 | **不可以**；只能用来彩排流程、检查表格是否好用 |
 > | 6 位消费者的测试记录与“原话” | `usability/simulated_sessions.md/.csv` | **AI 模拟预演**：人物、任务结果、评分、引语均为模型生成 | **不可以**；不能写“我们访谈了 6 位用户” |
 > | 空白评审表 / 空白记录表 | `*/blank_*.md/.csv`、`protocol.md`、`moderator_script.md`、`consent_template.md` | 可直接用于真人 | 填完真人数据后才是证据 |

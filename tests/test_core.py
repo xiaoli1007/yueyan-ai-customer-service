@@ -302,7 +302,8 @@ class TestChatFlows(unittest.TestCase):
         self.assertTrue(config.NOTIFY_LOG.exists())
         log_text = config.NOTIFY_LOG.read_text(encoding="utf-8")
         self.assertIn("新线索提醒", log_text)
-        self.assertIn("13800138000", log_text)
+        self.assertIn("138****8000", log_text)
+        self.assertNotIn("13800138000", log_text)
         self.assertIn("小气泡清洁", log_text)
 
         # 看板
@@ -464,9 +465,10 @@ class TestChatFlows(unittest.TestCase):
         time.sleep(0.5)
         log_text = config.NOTIFY_LOG.read_text(encoding="utf-8")
         self.assertIn("新线索提醒", log_text)
-        self.assertIn("13912345678", log_text)
+        self.assertIn("139****5678", log_text)
+        self.assertNotIn("13912345678", log_text)
         lead = store.list_leads()[0]
-        self.assertEqual(lead["notified"], 1)
+        self.assertEqual(lead["notified"], 0)  # 仅写日志不算外部通道送达
         self.assertIn("日志", lead["notify_channels"])
 
     # ---------- 需求 → 推荐方案 + 推荐项目 ----------
@@ -623,8 +625,8 @@ class TestDouyin(unittest.TestCase):
         self.assertEqual(status, 401)
         config.DOUYIN_MODE = "simulator"
         status, body = self.douyin.handle_webhook(raw, {}, async_process=False)
-        self.assertEqual(status, 200)
-        self.assertEqual(body.get("challenge"), "hello-challenge")
+        self.assertEqual(status, 401)  # simulator 的 Webhook 同样强制验签
+        self.assertIn("DOUYIN_CLIENT_SECRET", body.get("error", ""))
 
     def test_webhook_inbound_recommendation_outbox_dedupe(self):
         payload = self._payload("想了解一下项目，最近脸很干", mid="msg_rec_1")

@@ -3,6 +3,8 @@
 .env.local
 .env.*.local
 data/
+# 旧版默认写入位置（v1.1 之前）；现默认写入 data/learned_pending.md
+knowledge/learned_pending.md
 *.db
 *.sqlite
 *.sqlite3

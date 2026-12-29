@@ -34,6 +34,8 @@ from . import config, store, utils
 _log = logging.getLogger("yueyan.douyin")
 CHANNEL = config.DOUYIN_CHANNEL
 WEBHOOK_PATHS = ("/api/channels/douyin/webhook", "/webhook/douyin")
+_CHALLENGE_LOCK = threading.Lock()
+_CHALLENGE_SEEN: dict[str, float] = {}
 
 
 class DouyinError(Exception):
@@ -73,7 +75,7 @@ def get_status(include_recent: bool = True) -> dict:
         "mode": mode,
         "simulator_enabled": simulator_enabled(),
         "webhook_paths": list(WEBHOOK_PATHS),
-        "signature_required": bool(config.DOUYIN_CLIENT_SECRET) or mode == "live",
+        "signature_required": True,
         "configured": flags,
         "ready_for_live": len(missing) == 0,
         "missing_for_live": missing,
@@ -83,6 +85,8 @@ def get_status(include_recent: bool = True) -> dict:
             "真实抖音私信需要：认证企业号/经营者账号授权、开放平台应用开通 im.direct_message 权限、"
             "公网 HTTPS 回调地址（配置为 /api/channels/douyin/webhook）、OAuth 取得 access_token 与 open_id，"
             "再把 DOUYIN_MODE 改为 live。simulator 模式走同一套通道适配但不会调用真实抖音接口。"
+            "无论 simulator/live，Webhook 都要求配置 DOUYIN_CLIENT_SECRET 并通过签名校验；"
+            "模拟器页面请使用独立的 /api/douyin/simulate 入口。"
         ),
     }
     if include_recent:
@@ -100,9 +104,8 @@ def get_status(include_recent: bool = True) -> dict:
 def verify_signature(raw_body: bytes, headers) -> tuple[bool, str]:
     secret = config.DOUYIN_CLIENT_SECRET
     if not secret:
-        if _mode() == "live":
-            return False, "live 模式未配置 DOUYIN_CLIENT_SECRET，拒绝未验签回调"
-        return True, "未配置 DOUYIN_CLIENT_SECRET（非 live 模式跳过验签）"
+        # 即使是 simulator，Webhook 也是公网入口：必须验签；本地测试请用 /api/douyin/simulate。
+        return False, "未配置 DOUYIN_CLIENT_SECRET，拒绝未验签回调"
     sig = ""
     if headers is not None:
         try:
@@ -112,7 +115,23 @@ def verify_signature(raw_body: bytes, headers) -> tuple[bool, str]:
     if not sig:
         return False, "缺少 X-Douyin-Signature"
     expected = hashlib.sha1(secret.encode("utf-8") + raw_body).hexdigest()
-    return hmac.compare_digest(expected, str(sig).strip().lower()), "" if hmac.compare_digest(expected, str(sig).strip().lower()) else "签名校验失败"
+    ok = hmac.compare_digest(expected, str(sig).strip().lower())
+    return ok, "" if ok else "签名校验失败"
+
+
+def _challenge_replay(challenge: str) -> bool:
+    """challenge 成功响应防重放：同一 challenge 在 TTL 内只能成功一次。"""
+    key = hashlib.sha256(challenge.encode("utf-8")).hexdigest()
+    now = time.monotonic()
+    ttl = max(1, int(getattr(config, "DOUYIN_CHALLENGE_TTL_SECONDS", 600) or 600))
+    with _CHALLENGE_LOCK:
+        for old_key, ts in list(_CHALLENGE_SEEN.items()):
+            if now - ts >= ttl:
+                _CHALLENGE_SEEN.pop(old_key, None)
+        if key in _CHALLENGE_SEEN:
+            return True
+        _CHALLENGE_SEEN[key] = now
+        return False
 
 
 def _extract_text(node) -> str:
@@ -331,6 +350,20 @@ def _process_recorded_event(event_id: int, payload: dict) -> dict:
         return {"kind": "failed", "error": f"{type(exc).__name__}: {exc}"}
 
 
+def _process_with_retry(event_id: int, payload: dict) -> dict:
+    """异步任务重试：失败后按配置退避重试，最终仍失败则保留 failed 事件供排查/补偿。"""
+    retries = max(0, int(getattr(config, "DOUYIN_RETRY_MAX", 2) or 0))
+    backoff = max(0.0, float(getattr(config, "DOUYIN_RETRY_BACKOFF_SECONDS", 0.5) or 0))
+    result: dict = {"kind": "failed", "error": "未执行"}
+    for attempt in range(retries + 1):
+        result = _process_recorded_event(event_id, payload)
+        if result.get("kind") != "failed":
+            return result
+        if attempt < retries and backoff > 0:
+            time.sleep(backoff * (attempt + 1))
+    return result
+
+
 def handle_webhook(raw_body: bytes, headers, async_process: bool = True) -> tuple[int, dict]:
     """处理抖音 Webhook 原始请求。返回 (HTTP 状态码, JSON 可序列化 dict)。"""
     ok, err = verify_signature(raw_body, headers)
@@ -346,6 +379,8 @@ def handle_webhook(raw_body: bytes, headers, async_process: bool = True) -> tupl
     if ev.get("kind") == "challenge":
         if not ev.get("challenge"):
             return 400, {"error": "缺少 challenge"}
+        if _challenge_replay(ev["challenge"]):
+            return 409, {"error": "challenge 已处理（防重放），请勿重复使用同一 challenge"}
         return 200, {"challenge": ev["challenge"]}
 
     raw_text = raw_body.decode("utf-8", "replace")
@@ -361,7 +396,7 @@ def handle_webhook(raw_body: bytes, headers, async_process: bool = True) -> tupl
     if not is_new:
         return 200, {"ok": True, "duplicate": True}
     if async_process:
-        threading.Thread(target=_process_recorded_event, args=(event_id, payload), daemon=True).start()
+        threading.Thread(target=_process_with_retry, args=(event_id, payload), daemon=True).start()
         return 200, {"ok": True}
     result = _process_recorded_event(event_id, payload)
     pub = _public_result(result)
@@ -414,30 +449,56 @@ def simulate_inbound(
 # =====================================================================
 # 出站：清洗、发件箱、发送
 # =====================================================================
+def _truncate_sentences(text: str, limit: int = 1000) -> str:
+    """按句边界截断到 limit 字；没有可用句边界时才硬截断并加省略号。"""
+    s = text or ""
+    if len(s) <= limit:
+        return s
+    window = s[:limit]
+    idx = max(window.rfind(ch) for ch in "。！？!?；;\n")
+    if idx >= int(limit * 0.4):
+        return window[: idx + 1].rstrip()
+    return s[: max(0, limit - 1)].rstrip() + "…"
+
+
 def prepare_outbound_text(text: str) -> str:
-    """抖音私信出站清洗：去 markdown/内部标记/链接/微信号等，≤1000 字。"""
+    """抖音私信出站清洗：去 markdown/内部标记/链接/私域导流口令，≤1000 字按句边界截断。"""
     s = (text or "").strip()
     s = re.sub(r"\[\[[^\]]{1,80}\]\]", "", s)
+    s = re.sub(r"!\[([^\]]*)\]\([^)]+\)", r"\1", s)
     s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)
-    s = re.sub(r"https?://\S+", "", s)
-    # 只去掉成对的 markdown 加粗标记，保留 138****5678 这类脱敏掩码里的星号
+    # URL（含裸域名 www.）不发送
+    s = re.sub(r"(?:https?://|www\.)\S+", "", s, flags=re.I)
+    # markdown 加粗保留脱敏掩码里的星号
     s = re.sub(r"\*\*([^*\n]+)\*\*", r"\1", s).replace("`", "")
     s = re.sub(r"(?m)^#{1,6}\s*", "", s)
     s = re.sub(r"(?m)^\s*[-*]\s+", "• ", s)
-    # 抖音渠道不主动引导加微信/发微信号：出站文案兜底替换
+
+    # 私域/站外交易口令：先处理“手机号或微信号”二选一话术，再删除具体账号与引导语。
     s = s.replace("手机号或微信号（二选一即可）", "手机号")
     s = s.replace("手机号或微信号（二选一）", "手机号")
     s = s.replace("手机号/微信号", "手机号")
     s = s.replace("微信号或手机号", "手机号")
     s = s.replace("手机号或微信号", "手机号")
-    s = re.sub(r"(?:或|/)?\s*微信号(?:是|为|[:：])?\s*[_A-Za-z0-9-]{4,}", "", s)
-    s = re.sub(r"[，,]?\s*(?:或|/)?\s*加?微信号", "", s)
-    s = s.replace("微信号", "")
+    s = re.sub(
+        r"(?i)[，,、]?\s*(?:或|/)?\s*(?:微信号?|vx号?|v信|wx号?|weixin|wechat)\s*(?:号|是|为|[:：])?\s*[A-Za-z][-_A-Za-z0-9]{4,19}",
+        "", s,
+    )
+    s = re.sub(
+        r"(?i)(?:可以|欢迎|请)?\s*(?:加|添加|搜索?|关注)\s*(?:我|一下|下)?\s*(?:微信号?|vx号?|v信|wx号?|weixin|wechat)[^。！？!?\n]*",
+        "联系门店同事", s,
+    )
+    s = re.sub(r"(?i)(?:可以|欢迎|请)?\s*加我(?:微信号?|vx号?|v信|wx)?[^。！？!?\n]*", "联系门店同事", s)
+    # 二维码/扫码/扫一扫：整句删除，避免把顾客引到站外或图片。
+    s = re.sub(r"[^。！？!?\n]*(?:二维码|扫码|扫一扫|扫一下)[^。！？!?\n]*[。！？!?]?", "", s)
+    # 仍残留的私域词与 vx/V信 等口令统一去掉。
+    s = re.sub(r"(?i)(?:微信号?|vx号?|v信|wx号?|weixin|wechat)", "", s)
+    # 移除后可能留下空括号/孤立标点
+    s = re.sub(r"[（(]\s*[）)]", "", s)
+    s = re.sub(r"[，,]{2,}", "，", s)
     s = re.sub(r"[ \t]+\n", "\n", s)
-    s = re.sub(r"\n{3,}", "\n\n", s).strip()
-    if len(s) > 1000:
-        s = s[:999].rstrip() + "…"
-    return s
+    s = re.sub(r"\n{3,}", "\n\n", s).strip(" ，,、;；")
+    return _truncate_sentences(s, 1000)
 
 
 def build_send_payload(entry: dict) -> dict:

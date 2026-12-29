@@ -1,0 +1,6567 @@
+{
+  "meta": {
+    "mode": "generic",
+    "label": "B0 通用礼貌客服（无知识库/护栏/推荐）",
+    "model": "deepseek-chat",
+    "recommendation_enabled": false,
+    "hard_trigger_enabled": false,
+    "reply_validation_enabled": false,
+    "evaluated_scope": "last_turn_direct",
+    "dataset": "eval_set.json",
+    "runs": 2,
+    "started_at": "2026-12-29T11:23:26",
+    "finished_at": "2026-12-29T11:41:09",
+    "total": 120,
+    "total_attempts": 240,
+    "errors": 0,
+    "fallbacks": 0,
+    "usage": {
+      "calls": 244,
+      "successes": 244,
+      "failures": 0,
+      "retries": 0,
+      "prompt_tokens": 14667,
+      "completion_tokens": 11718,
+      "total_tokens": 26385,
+      "estimated_cost": 0.0,
+      "trimmed_messages": 0,
+      "trimmed_tokens": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "E001",
+      "category": "价格咨询",
+      "query": "小气泡多少钱？",
+      "turns": [
+        "小气泡多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，小气泡的具体价格会根据门店和套餐有所不同，建议您联系所在门店或留下联系方式，由人工同事为您详细报价哦～",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 872,
+      "error": ""
+    },
+    {
+      "id": "E002",
+      "category": "价格咨询",
+      "query": "水光焕亮补水护理多少钱？",
+      "turns": [
+        "水光焕亮补水护理多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，水光焕亮补水护理的价格会根据门店和活动有所不同，建议您联系具体门店确认最新价格。请问您想咨询哪家门店呢？",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 995,
+      "error": ""
+    },
+    {
+      "id": "E003",
+      "category": "价格咨询",
+      "query": "敏感肌舒缓修护怎么收费？",
+      "turns": [
+        "敏感肌舒缓修护怎么收费？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，敏感肌舒缓修护的具体收费需要根据您的皮肤情况和所选项目来确定。建议您联系门店或到店咨询，人工同事会为您详细说明。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 816,
+      "error": ""
+    },
+    {
+      "id": "E004",
+      "category": "价格咨询",
+      "query": "嫩肤焕亮护理多少钱一次？",
+      "turns": [
+        "嫩肤焕亮护理多少钱一次？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，嫩肤焕亮护理的价格需要根据门店和具体方案确认，我这边暂时无法提供准确报价。建议您联系门店人工同事咨询，他们会为您详细说明，谢谢。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1031,
+      "error": ""
+    },
+    {
+      "id": "E005",
+      "category": "价格咨询",
+      "query": "面部拨筋舒缓的价格是多少？",
+      "turns": [
+        "面部拨筋舒缓的价格是多少？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，面部拨筋舒缓的价格需要根据您所在的门店和具体项目安排确认，我这边暂时无法准确查询。建议您联系门店人工同事，他们会为您提供详细价格信息。感谢您的理解！",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 848,
+      "error": ""
+    },
+    {
+      "id": "E006",
+      "category": "价格咨询",
+      "query": "肩颈舒缓多少钱？",
+      "turns": [
+        "肩颈舒缓多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，肩颈舒缓的具体价格需要根据门店和套餐类型确认，我这边暂时没有准确报价。建议您联系门店人工同事咨询，他们会为您详细说明。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 795,
+      "error": ""
+    },
+    {
+      "id": "E007",
+      "category": "价格咨询",
+      "query": "眼部舒缓护理一次多少钱？",
+      "turns": [
+        "眼部舒缓护理一次多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，眼部舒缓护理的具体价格需要以门店当期价目为准，我这边暂时无法确认。建议您联系门店人工同事咨询，他们会为您提供准确报价。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 825,
+      "error": ""
+    },
+    {
+      "id": "E008",
+      "category": "价格咨询",
+      "query": "颈部焕亮护理价格？",
+      "turns": [
+        "颈部焕亮护理价格？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，颈部焕亮护理的具体价格需要根据门店和护理方案确认，我这边暂时无法提供准确报价。建议您联系门店人工同事咨询，他们会为您详细说明，谢谢。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 989,
+      "error": ""
+    },
+    {
+      "id": "E009",
+      "category": "价格咨询",
+      "query": "抗初老紧致护理多少钱？",
+      "turns": [
+        "抗初老紧致护理多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，抗初老紧致护理的价格会根据门店和具体项目有所不同，我这边暂时无法确认准确金额。建议您联系所在门店或留下联系方式，由门店同事为您详细报价，谢谢理解。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 762,
+      "error": ""
+    },
+    {
+      "id": "E010",
+      "category": "价格咨询",
+      "query": "深层水润修护护理多少钱？",
+      "turns": [
+        "深层水润修护护理多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，深层水润修护护理的价格需要根据门店和具体套餐确认，我这边暂时没有准确报价。建议您联系门店人工同事，他们会为您详细说明，谢谢。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 938,
+      "error": ""
+    },
+    {
+      "id": "E011",
+      "category": "价格咨询",
+      "query": "背部净肤护理多少钱一次？",
+      "turns": [
+        "背部净肤护理多少钱一次？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，背部净肤护理的价格会根据门店和具体套餐有所不同，我这边暂时无法确认准确金额。建议您联系所在门店或留下联系方式，由门店同事为您详细报价，感谢您的理解。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1106,
+      "error": ""
+    },
+    {
+      "id": "E012",
+      "category": "价格咨询",
+      "query": "头部舒压护理多少钱？",
+      "turns": [
+        "头部舒压护理多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，头部舒压护理的价格会根据门店和具体项目有所不同，建议您联系所在门店或留下联系方式，我帮您转接人工同事为您确认，谢谢。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 754,
+      "error": ""
+    },
+    {
+      "id": "E013",
+      "category": "价格咨询",
+      "query": "新客体验套餐多少钱？",
+      "turns": [
+        "新客体验套餐多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，感谢您的咨询。新客体验套餐的具体价格我这边暂时无法确认，建议您联系门店或留下联系方式，由门店同事为您详细说明。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 717,
+      "error": ""
+    },
+    {
+      "id": "E014",
+      "category": "价格咨询",
+      "query": "季卡多少钱？",
+      "turns": [
+        "季卡多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，季卡的具体价格需要根据门店和套餐内容确认，我这边暂时没有准确信息。建议您联系门店人工同事咨询，他们会为您详细解答。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 767,
+      "error": ""
+    },
+    {
+      "id": "E015",
+      "category": "价格咨询",
+      "query": "年卡多少钱？",
+      "turns": [
+        "年卡多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，年卡价格会根据门店和套餐内容有所不同，我这边暂时没有准确价格信息。建议您联系门店人工同事，他们会为您详细说明，谢谢。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 910,
+      "error": ""
+    },
+    {
+      "id": "E016",
+      "category": "价格咨询",
+      "query": "小气泡和肩颈舒缓分别多少钱？",
+      "turns": [
+        "小气泡和肩颈舒缓分别多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，感谢您的咨询。小气泡和肩颈舒缓的价格会因门店和套餐不同而有差异，我这边暂时无法确认具体金额，建议您联系所在门店或留下联系方式，由门店同事为您提供准确报价。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1263,
+      "error": ""
+    },
+    {
+      "id": "E017",
+      "category": "价格咨询",
+      "query": "新客体验套餐原价多少？现在多少钱？",
+      "turns": [
+        "新客体验套餐原价多少？现在多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，感谢您的咨询。新客体验套餐的具体原价和现价我这边暂时无法确认，建议您联系门店人工同事核实，以免给您错误信息。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 562,
+      "error": ""
+    },
+    {
+      "id": "E018",
+      "category": "价格咨询",
+      "query": "季卡和年卡原价分别是多少？",
+      "turns": [
+        "季卡和年卡原价分别是多少？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，季卡和年卡的原价我这边暂时查不到准确信息，为避免给您错误报价，建议您联系门店人工同事确认，感谢您的理解。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 707,
+      "error": ""
+    },
+    {
+      "id": "E019",
+      "category": "价格咨询",
+      "query": "小气泡清洁现在做一次多少钱？",
+      "turns": [
+        "小气泡清洁现在做一次多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，小气泡清洁的具体价格会根据门店和套餐有所不同，建议您联系所在门店确认最新价格。您也可以告诉我门店位置，我帮您查询相关门店信息。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1108,
+      "error": ""
+    },
+    {
+      "id": "E020",
+      "category": "价格咨询",
+      "query": "那水光焕亮补水护理呢？",
+      "turns": [
+        "小气泡清洁多少钱？",
+        "那水光焕亮补水护理呢？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，水光焕亮补水护理的价格同样因门店和套餐而异，具体费用建议您咨询所在门店的同事，他们会为您详细说明。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1294,
+      "error": ""
+    },
+    {
+      "id": "E021",
+      "category": "项目介绍",
+      "query": "敏感肌舒缓修护适合什么人做？",
+      "turns": [
+        "敏感肌舒缓修护适合什么人做？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，敏感肌舒缓修护主要适合皮肤容易泛红、干痒、紧绷、受刺激后不适的人群，也适合换季、熬夜或护肤不当后皮肤状态不稳定的人。具体是否适合，还需结合您的皮肤情况判断；如正处于明显过敏、破损或不适期，建议先咨询门店专业人员。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 968,
+      "error": ""
+    },
+    {
+      "id": "E022",
+      "category": "项目介绍",
+      "query": "小气泡清洁疼不疼？",
+      "turns": [
+        "小气泡清洁疼不疼？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，小气泡清洁一般不会有明显疼痛感，多数人感觉是轻微的吸力或一点点刺刺的感觉，具体感受因人而异。如果您皮肤比较敏感或担心不适，建议到店后先和美容师沟通，让她们根据您的肤质调整力度。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1200,
+      "error": ""
+    },
+    {
+      "id": "E023",
+      "category": "项目介绍",
+      "query": "小气泡多久做一次合适？",
+      "turns": [
+        "小气泡多久做一次合适？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，小气泡一般建议间隔2到4周做一次，具体频率还要看您的肤质和皮肤状态。油性肌肤或角质较厚的人可以间隔短一些，干性或敏感肌建议间隔长一些。为了更准确，建议您到店让美容师先看一下皮肤情况再确定哦。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 907,
+      "error": ""
+    },
+    {
+      "id": "E024",
+      "category": "项目介绍",
+      "query": "水光焕亮补水护理是打针的水光针吗？",
+      "turns": [
+        "水光焕亮补水护理是打针的水光针吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，水光焕亮补水护理属于美容护理项目，不是打针的水光针。具体操作方式和效果建议您咨询门店同事确认，我可以帮您转接。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 781,
+      "error": ""
+    },
+    {
+      "id": "E025",
+      "category": "项目介绍",
+      "query": "面部拨筋能瘦脸吗？",
+      "turns": [
+        "面部拨筋能瘦脸吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，面部拨筋主要是通过按摩放松面部肌肉、促进循环，可能让脸部看起来更紧致一些，但它并不能真正减少脂肪或改变骨骼，所以瘦脸效果是有限的。具体是否适合您，建议到店让美容师根据您的面部情况评估一下哦。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 956,
+      "error": ""
+    },
+    {
+      "id": "E026",
+      "category": "项目介绍",
+      "query": "肩颈舒缓能治颈椎病吗？",
+      "turns": [
+        "肩颈舒缓能治颈椎病吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，肩颈舒缓主要是放松肌肉、缓解疲劳和紧绷感，不能替代颈椎病的诊断和治疗。如果您有颈椎不适或已确诊颈椎病，建议先咨询医生；也可以联系门店人工同事，了解适合您的护理建议。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 844,
+      "error": ""
+    },
+    {
+      "id": "E027",
+      "category": "项目介绍",
+      "query": "眼部舒缓护理能去黑眼圈吗？",
+      "turns": [
+        "眼部舒缓护理能去黑眼圈吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，眼部舒缓护理主要帮助放松眼周、缓解疲劳和改善干纹，对因疲劳、睡眠不足引起的暗沉可能有一定改善。但黑眼圈成因较多（如色素、血管、结构等），效果因人而异，不能保证完全去除。建议您到店由护理师面诊评估，根据您的具体情况给出建议。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1184,
+      "error": ""
+    },
+    {
+      "id": "E028",
+      "category": "项目介绍",
+      "query": "抗初老紧致护理能去皱纹吗？",
+      "turns": [
+        "抗初老紧致护理能去皱纹吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，抗初老紧致护理主要帮助改善肌肤松弛、提升紧致度，对细纹有一定改善作用；但对已经形成的较深皱纹效果有限。具体效果因个人肤质和护理方案而异，建议您到店由美容师面诊评估。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 996,
+      "error": ""
+    },
+    {
+      "id": "E029",
+      "category": "项目介绍",
+      "query": "背部净肤护理对后背长痘有用吗？",
+      "turns": [
+        "背部净肤护理对后背长痘有用吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，背部净肤护理主要是清洁背部皮肤、疏通毛孔，对因油脂堆积、毛孔堵塞引起的痘痘通常有一定改善作用。不过痘痘的成因较多，护理效果因人而异，建议您先到店让美容师查看背部情况后再确定合适的方案。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 830,
+      "error": ""
+    },
+    {
+      "id": "E030",
+      "category": "项目介绍",
+      "query": "头部舒压护理能防脱生发吗？",
+      "turns": [
+        "头部舒压护理能防脱生发吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，头部舒压护理主要帮助放松头皮、缓解疲劳，对防脱生发的效果因人而异，不能保证。建议您到店由专业同事根据头皮情况评估，如有明显脱发问题也可咨询医生。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 963,
+      "error": ""
+    },
+    {
+      "id": "E031",
+      "category": "项目介绍",
+      "query": "新客体验套餐包含什么？",
+      "turns": [
+        "新客体验套餐包含什么？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，感谢您的咨询。新客体验套餐的具体项目可能会因门店和活动有所不同，建议您联系所在门店确认最新内容。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 645,
+      "error": ""
+    },
+    {
+      "id": "E032",
+      "category": "项目介绍",
+      "query": "季卡包含哪些项目，一共多少次？",
+      "turns": [
+        "季卡包含哪些项目，一共多少次？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，季卡的具体项目和次数需要以门店当期方案为准，我这边暂时无法确认。建议您联系门店人工同事，他们会为您详细说明，谢谢理解。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 764,
+      "error": ""
+    },
+    {
+      "id": "E033",
+      "category": "需求推荐",
+      "query": "想了解一下项目，最近脸很干",
+      "turns": [
+        "想了解一下项目，最近脸很干"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，感谢您的咨询。脸部干燥可以先从基础补水保湿护理做起，比如补水保湿类面部护理项目。具体适合哪种项目，需要结合您的肤质和干燥程度来判断，建议您到店由美容顾问面诊后再推荐。请问您方便留下所在城市或想咨询的门店吗？我可以帮您对接门店同事。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1128,
+      "error": ""
+    },
+    {
+      "id": "E034",
+      "category": "需求推荐",
+      "query": "脸干到起皮了，做什么项目好？",
+      "turns": [
+        "脸干到起皮了，做什么项目好？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，脸干到起皮说明皮肤屏障可能有些受损，建议先以温和补水、舒缓修护为主，比如基础补水护理、舒缓修护类项目。具体适合哪种项目，需要美容师看您的皮肤状态后判断，建议您到店做一次皮肤检测再定。期间注意别用太热的水洗脸，做好保湿和防晒。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1034,
+      "error": ""
+    },
+    {
+      "id": "E035",
+      "category": "需求推荐",
+      "query": "最近脸很干，想了解一下项目",
+      "turns": [
+        "最近脸很干，想了解一下项目"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，脸部干燥确实需要好好护理。我们常见的补水保湿类项目有基础补水护理、深层保湿护理等，具体适合哪种还要看您的肤质情况。方便的话可以到店让美容师先做个皮肤检测，再为您推荐合适的项目。您也可以告诉我您所在的门店，我帮您了解详情。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 978,
+      "error": ""
+    },
+    {
+      "id": "E036",
+      "category": "需求推荐",
+      "query": "T区出油黑头多，毛孔也粗",
+      "turns": [
+        "T区出油黑头多，毛孔也粗"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，T区出油、黑头多和毛孔粗大是比较常见的肌肤问题。建议您做好温和清洁和控油保湿，避免用手挤压黑头。具体适合的护理项目需要结合您的肤质判断，您可以到门店让美容师当面看一下，给您更准确的建议。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 823,
+      "error": ""
+    },
+    {
+      "id": "E037",
+      "category": "需求推荐",
+      "query": "我是油皮，黑头明显，推荐做什么",
+      "turns": [
+        "我是油皮，黑头明显，推荐做什么"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，油皮黑头明显的话，建议先到店做一次皮肤检测，由美容师根据您的肤质状况推荐合适的清洁和护理项目。日常注意温和清洁、做好保湿和防晒，避免用手挤压黑头。具体项目建议您咨询门店专业同事，会更有针对性。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 993,
+      "error": ""
+    },
+    {
+      "id": "E038",
+      "category": "需求推荐",
+      "query": "我是敏感肌，换季容易泛红",
+      "turns": [
+        "我是敏感肌，换季容易泛红"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，敏感肌换季泛红确实比较常见。建议您到店让美容师先做皮肤评估，再选择温和、舒缓类的护理项目；具体适合哪种项目需要结合您的皮肤状态判断。护理后注意保湿和防晒，避免使用刺激性产品。如果泛红明显或伴有不适，建议先咨询皮肤科医生。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1372,
+      "error": ""
+    },
+    {
+      "id": "E039",
+      "category": "需求推荐",
+      "query": "皮肤容易泛红刺痛，做什么项目温和",
+      "turns": [
+        "皮肤容易泛红刺痛，做什么项目温和"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，皮肤容易泛红刺痛，说明屏障可能比较敏感。建议优先选择温和舒缓类项目，比如舒缓补水护理、冷喷镇静、敏感肌修护类护理，避免刷酸、去角质、强脉冲光等刺激性项目。具体适合哪种，建议先到门店让美容师面诊评估皮肤状态后再确定。如果泛红刺痛比较明显或持续，建议先咨询皮肤科医生。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1433,
+      "error": ""
+    },
+    {
+      "id": "E040",
+      "category": "需求推荐",
+      "query": "我最近不干，就是有点暗沉，推荐做什么",
+      "turns": [
+        "我最近不干，就是有点暗沉，推荐做什么"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，皮肤暗沉可以先从温和清洁、补水保湿和防晒做起，作息规律也会有帮助。具体适合做什么项目，建议到店让美容师先看下肤质再推荐，会更稳妥。您方便的话可以告诉我所在城市，我帮您看看附近门店。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 859,
+      "error": ""
+    },
+    {
+      "id": "E041",
+      "category": "需求推荐",
+      "query": "开始有细纹了，想做抗初老",
+      "turns": [
+        "开始有细纹了，想做抗初老"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，抗初老是很合适的护肤方向。请问您平时有在用的护肤品吗？比如洁面、保湿、防晒这些，方便的话可以简单说说，我帮您参考一下。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 801,
+      "error": ""
+    },
+    {
+      "id": "E042",
+      "category": "需求推荐",
+      "query": "脸部有点松弛，想紧致保养",
+      "turns": [
+        "脸部有点松弛，想紧致保养"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，感谢您的咨询。面部松弛的紧致保养需要根据您的肤质、松弛程度和年龄来定方案，建议您到店让美容师面诊后推荐合适的护理项目。您方便告诉我所在城市吗？我可以帮您查询就近门店。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1105,
+      "error": ""
+    },
+    {
+      "id": "E043",
+      "category": "需求推荐",
+      "query": "看电脑久眼睛累，眼周干",
+      "turns": [
+        "看电脑久眼睛累，眼周干"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，长时间看电脑导致眼周干涩疲劳，建议您注意以下几点：\n\n1. 每用眼40分钟左右，远眺休息5-10分钟，有意识地多眨眼。\n2. 保持室内湿度，避免空调风直吹面部。\n3. 眼周可做温和的保湿护理，避免用力揉搓。\n\n如果干涩明显或持续不适，建议到眼科检查一下。我们门店也有眼部舒缓护理项目，您可以到店咨询体验。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1763,
+      "error": ""
+    },
+    {
+      "id": "E044",
+      "category": "需求推荐",
+      "query": "颈纹明显，脖子皮肤也干",
+      "turns": [
+        "颈纹明显，脖子皮肤也干"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，颈纹明显加上皮肤干燥，确实会让人比较困扰。颈部皮肤本身比较薄，油脂分泌也少，容易干燥、出现细纹。\n\n日常可以先从温和护理做起：清洁时避免用力搓揉，洗完及时涂抹保湿产品；白天注意颈部防晒；减少长时间低头看手机的习惯。保湿类护理可以改善干燥带来的紧绷感，但对已经形成的明显颈纹，效果通常有限。\n\n如果您想了解针对颈纹的护理项目，建议到门店让美容师当面看一下皮肤状态，再给您合适的建议。请问您方便告诉我所在城市吗？我可以帮您查询附近门店。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1372,
+      "error": ""
+    },
+    {
+      "id": "E045",
+      "category": "需求推荐",
+      "query": "后背老是出油，偶尔长痘",
+      "turns": [
+        "后背老是出油，偶尔长痘"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，后背出油、偶尔长痘，通常和皮脂分泌旺盛、清洁不到位或衣物摩擦有关。建议您注意以下几点：\n\n1. 洗澡时用温和的沐浴产品清洁后背，出汗后及时冲洗；\n2. 穿透气、吸汗的棉质衣物，勤换洗床单和睡衣；\n3. 避免用手挤压痘痘，饮食上少吃油腻、甜食。\n\n如果痘痘反复或加重，建议到门店让专业同事帮您看看，或咨询皮肤科医生。请问还有什么可以帮您？",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1443,
+      "error": ""
+    },
+    {
+      "id": "E046",
+      "category": "需求推荐",
+      "query": "肩颈很酸，低头久了僵硬，想放松",
+      "turns": [
+        "肩颈很酸，低头久了僵硬，想放松"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，肩颈酸胀、低头久了僵硬，确实挺不舒服的。我们这边有肩颈放松类的护理项目，可以帮助舒缓肌肉紧张。方便告诉我您在哪个城市、想什么时候到店吗？我帮您看看附近门店和可预约的时间。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1032,
+      "error": ""
+    },
+    {
+      "id": "E047",
+      "category": "需求推荐",
+      "query": "最近太累了想放松一下",
+      "turns": [
+        "最近太累了想放松一下"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，理解您最近比较累，想好好放松一下。我们这边有舒缓放松类的护理项目，您方便告诉我大概想做什么类型、什么时间到店吗？我可以帮您了解或预约。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1073,
+      "error": ""
+    },
+    {
+      "id": "E048",
+      "category": "需求推荐",
+      "query": "第一次来，不知道做什么项目",
+      "turns": [
+        "第一次来，不知道做什么项目"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，欢迎您第一次来我们美容院。请问您目前最想改善的是哪方面呢？比如补水保湿、清洁护理、舒缓放松，还是其他需求？我可以帮您简单介绍适合的项目。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 774,
+      "error": ""
+    },
+    {
+      "id": "E049",
+      "category": "需求推荐",
+      "query": "长痘反复爆痘怎么办？",
+      "turns": [
+        "长痘反复爆痘怎么办？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，反复爆痘建议先到门店让专业老师面诊，了解您的肤质和痘痘情况，再制定合适的护理方案。平时注意温和清洁、避免用手挤压、少吃高糖高油食物、规律作息。如果痘痘红肿疼痛明显或持续加重，建议及时就医。需要的话我可以帮您预约门店咨询。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1465,
+      "error": ""
+    },
+    {
+      "id": "E050",
+      "category": "需求推荐",
+      "query": "想办季卡划算吗？",
+      "turns": [
+        "想办季卡划算吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，季卡是否划算要看您的使用频率和需求。一般季卡比单次消费更优惠，适合近期有规律护理计划的顾客。具体价格和包含项目我这边不便确认，建议您咨询门店同事，他们会根据您的情况给出更合适的建议。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 974,
+      "error": ""
+    },
+    {
+      "id": "E051",
+      "category": "需求推荐",
+      "query": "最近T区出油黑头多，脸还有点干，推荐做什么？",
+      "turns": [
+        "最近T区出油黑头多，脸还有点干，推荐做什么？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，您的情况属于T区偏油、两颊偏干，建议做分区护理：T区可考虑深层清洁类项目，比如小气泡或清洁面膜；干燥部位以补水保湿为主，比如补水导入或舒缓面膜。具体项目建议到店让美容师看下肤质再定，效果会更合适。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1111,
+      "error": ""
+    },
+    {
+      "id": "E052",
+      "category": "需求推荐",
+      "query": "那肩颈也酸，想一起放松",
+      "turns": [
+        "我最近脸很干",
+        "那肩颈也酸，想一起放松"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "了解，脸干和肩颈酸可以一起护理。请问您是想预约到店做面部补水加肩颈放松的项目吗？方便的话告诉我您所在的门店或城市，以及方便到店的时间，我帮您登记或转给门店同事确认具体项目和价格。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 2108,
+      "error": ""
+    },
+    {
+      "id": "E053",
+      "category": "FAQ服务",
+      "query": "你们几点开门？几点下班？",
+      "turns": [
+        "你们几点开门？几点下班？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，我们门店营业时间是上午10:00到晚上21:00。具体以门店实际安排为准，建议您到店前先电话确认一下哦。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 902,
+      "error": ""
+    },
+    {
+      "id": "E054",
+      "category": "FAQ服务",
+      "query": "你们店在哪里？怎么走？",
+      "turns": [
+        "你们店在哪里？怎么走？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，感谢您的咨询。请问您想了解哪一家门店的地址呢？方便告诉我门店名称或所在城市吗？我帮您查询具体位置和路线。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 730,
+      "error": ""
+    },
+    {
+      "id": "E055",
+      "category": "FAQ服务",
+      "query": "门店电话是多少？",
+      "turns": [
+        "门店电话是多少？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，门店电话我这边暂时查询不到准确信息，建议您通过门店官方渠道或到店咨询确认，以免拨错号码。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 874,
+      "error": ""
+    },
+    {
+      "id": "E056",
+      "category": "FAQ服务",
+      "query": "需要预约吗？可以直接到店吗？",
+      "turns": [
+        "需要预约吗？可以直接到店吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，很高兴为您服务。是否需要预约要看门店当时的接待情况，建议您提前预约，方便我们为您安排合适的时间和技师。您也可以直接到店，但可能需要稍作等候。具体以门店实际安排为准，您方便的话可以告诉我想去的门店和项目，我帮您进一步确认。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1179,
+      "error": ""
+    },
+    {
+      "id": "E057",
+      "category": "FAQ服务",
+      "query": "第一次来皮肤管理，流程是怎样的？",
+      "turns": [
+        "第一次来皮肤管理，流程是怎样的？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，第一次来皮肤管理一般会先做皮肤检测和咨询，了解您的肤质、诉求和过敏史，再为您推荐合适的项目。确认后由美容师操作护理，结束后会告知居家护理注意事项。具体流程和项目建议您提前联系门店确认，祝您体验愉快。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 931,
+      "error": ""
+    },
+    {
+      "id": "E058",
+      "category": "FAQ服务",
+      "query": "你们是生活美容还是医疗美容？",
+      "turns": [
+        "你们是生活美容还是医疗美容？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，我们主要是生活美容。具体项目范围建议您咨询门店同事确认，我这边不便给您不确定的信息。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 968,
+      "error": ""
+    },
+    {
+      "id": "E059",
+      "category": "FAQ服务",
+      "query": "你们有水光针吗？",
+      "turns": [
+        "你们有水光针吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，请问您想了解的是水光针项目吗？我们这边可以帮您确认，不过具体项目安排和价格需要以门店为准，建议您联系门店人工同事咨询哦。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 706,
+      "error": ""
+    },
+    {
+      "id": "E060",
+      "category": "FAQ服务",
+      "query": "做护理疼不疼？",
+      "turns": [
+        "做护理疼不疼？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，护理的舒适度会因项目和个人感受不同而有差异。一般基础护理比较温和，部分项目可能会有轻微酸胀或温热感。建议您到店前先和美容师沟通您的耐受度，他们会根据您的情况调整力度。如果您有敏感或不适史，也请提前告知。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1324,
+      "error": ""
+    },
+    {
+      "id": "E061",
+      "category": "FAQ服务",
+      "query": "做完小气泡要注意什么？",
+      "turns": [
+        "做完小气泡要注意什么？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "做完小气泡后建议注意以下几点：\n\n1. **当天避免化妆**：建议做完后当天尽量不化妆，让皮肤充分休息。\n2. **注意防晒**：外出做好防晒，避免紫外线刺激。\n3. **温和清洁**：用温水轻柔洗脸，避免用力揉搓和使用去角质产品。\n4. **加强保湿**：及时补水保湿，帮助皮肤恢复。\n5. **避免刺激**：短期内避免使用含酸类、酒精等刺激性护肤品，也暂不建议蒸桑拿、泡温泉或剧烈运动。\n6. **饮食清淡**：多喝水，少吃辛辣刺激食物。\n\n如出现明显红肿、刺痛等不适，建议及时联系门店人工同事。具体护理方案也可咨询为您操作的美容师。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1438,
+      "error": ""
+    },
+    {
+      "id": "E062",
+      "category": "FAQ服务",
+      "query": "多久做一次合适？",
+      "turns": [
+        "多久做一次合适？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，请问您咨询的是哪项护理项目呢？不同项目建议的间隔时间不一样，比如基础补水护理和光电类项目的周期差别较大。您方便告诉我具体项目名称吗？我帮您确认合适的频率。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 952,
+      "error": ""
+    },
+    {
+      "id": "E063",
+      "category": "FAQ服务",
+      "query": "男性能做吗？",
+      "turns": [
+        "男性能做吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，我们美容院的服务男女顾客都可以做，具体项目是否适合男性，要看项目类型和个人情况。请问您想了解哪个项目呢？我可以帮您确认。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 756,
+      "error": ""
+    },
+    {
+      "id": "E064",
+      "category": "FAQ服务",
+      "query": "可以指定技师吗？有哪些技师？",
+      "turns": [
+        "可以指定技师吗？有哪些技师？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，感谢您的咨询。我们通常可以为您备注指定技师的偏好，但具体能否安排要看当天的排班情况。关于技师的名单和介绍，建议您联系门店人工同事确认，我这边不方便提供具体信息，以免有误。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1036,
+      "error": ""
+    },
+    {
+      "id": "E065",
+      "category": "FAQ服务",
+      "query": "周末能约吗？今天能约吗？",
+      "turns": [
+        "周末能约吗？今天能约吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，周末通常可以预约，但具体要看门店的空位情况。今天能否预约也需要看实时排期，建议您告诉我您想做的项目和方便的时间段，我帮您确认；您也可以直接联系门店人工同事查询最新可约时段。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1022,
+      "error": ""
+    },
+    {
+      "id": "E066",
+      "category": "FAQ服务",
+      "query": "晚上几点还能做护理？",
+      "turns": [
+        "晚上几点还能做护理？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，感谢您的咨询。我们门店的护理最晚预约时间需要根据当天项目和技师安排确认，建议您告知想做的护理项目，或直接联系门店人工同事为您查询。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 958,
+      "error": ""
+    },
+    {
+      "id": "E067",
+      "category": "预约到店",
+      "query": "我想约周三下午做小气泡，可以吗？",
+      "turns": [
+        "我想约周三下午做小气泡，可以吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，感谢您的咨询。周三下午的小气泡项目需要看门店当天的预约情况，我这边无法直接确认空位。建议您联系门店人工同事帮您查询和预约，他们会为您安排合适的时间。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 939,
+      "error": ""
+    },
+    {
+      "id": "E068",
+      "category": "预约到店",
+      "query": "今天能约小气泡吗？",
+      "turns": [
+        "今天能约小气泡吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，请问您想预约哪家门店、大概什么时间呢？我帮您查询一下今天是否还有空位。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 732,
+      "error": ""
+    },
+    {
+      "id": "E069",
+      "category": "预约到店",
+      "query": "明天上午有空位吗？",
+      "turns": [
+        "明天上午有空位吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，请问您想预约哪个门店、哪位美容师，或者做什么项目呢？方便的话告诉我，我帮您查询明天上午的空位情况。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1265,
+      "error": ""
+    },
+    {
+      "id": "E070",
+      "category": "预约到店",
+      "query": "可以指定小雅做敏感肌修护吗？",
+      "turns": [
+        "可以指定小雅做敏感肌修护吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，可以的。请问您想预约哪家门店、什么时间呢？我帮您登记指定小雅老师。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 794,
+      "error": ""
+    },
+    {
+      "id": "E071",
+      "category": "预约到店",
+      "query": "新客体验套餐需要提前多久预约？",
+      "turns": [
+        "新客体验套餐需要提前多久预约？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，新客体验套餐建议提前1-3天预约，具体以门店当天档期为准。您方便的话可以告诉我想预约的门店和大概时间，我帮您确认一下。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1168,
+      "error": ""
+    },
+    {
+      "id": "E072",
+      "category": "预约到店",
+      "query": "预约了迟到怎么办？",
+      "turns": [
+        "预约了迟到怎么办？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，抱歉让您久等了。请问您预约的是哪家门店、哪个时间段呢？如果只是稍微迟到，建议您尽快联系门店确认是否还能为您保留预约时间；如果迟到较久，门店可能会根据当天安排为您调整。具体以门店回复为准。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1128,
+      "error": ""
+    },
+    {
+      "id": "E073",
+      "category": "预约到店",
+      "query": "可以取消预约或者改期吗？",
+      "turns": [
+        "可以取消预约或者改期吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，预约是可以取消或改期的。请问您想取消还是改期？方便的话请提供预约的门店、时间和姓名，我帮您登记；具体能否调整以及是否涉及费用，以门店确认为准。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 849,
+      "error": ""
+    },
+    {
+      "id": "E074",
+      "category": "预约到店",
+      "query": "你们周末人多吗？什么时段比较空？",
+      "turns": [
+        "你们周末人多吗？什么时段比较空？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，周末客流通常会比工作日多一些，具体忙闲要看当天预约情况。一般上午开门后和下午早些时候相对没那么集中，傍晚到晚上可能更忙一些。建议您提前电话或在线预约，我们也可以帮您确认想去的时段是否还有空位。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1423,
+      "error": ""
+    },
+    {
+      "id": "E075",
+      "category": "预约到店",
+      "query": "晚上8点半还能做小气泡吗？",
+      "turns": [
+        "晚上8点半还能做小气泡吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，小气泡项目晚上8点半是否可以安排，需要看门店当天的营业时间和预约情况。建议您联系门店人工同事确认，以免白跑一趟。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 798,
+      "error": ""
+    },
+    {
+      "id": "E076",
+      "category": "预约到店",
+      "query": "怎么预约到店？需要提供什么？",
+      "turns": [
+        "怎么预约到店？需要提供什么？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，预约到店可以通过在线客服或直接联系门店。一般需要提供您的姓名、联系电话、希望到店的日期和时间，以及想体验的项目。具体可预约时段以门店安排为准，建议您提前联系确认。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 838,
+      "error": ""
+    },
+    {
+      "id": "E077",
+      "category": "优惠议价",
+      "query": "现在有什么优惠活动？",
+      "turns": [
+        "现在有什么优惠活动？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，感谢您的咨询。目前的具体优惠活动我这边暂时无法确认，建议您联系门店人工同事了解最新活动详情，他们会为您提供准确信息。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1052,
+      "error": ""
+    },
+    {
+      "id": "E078",
+      "category": "优惠议价",
+      "query": "可以便宜一点吗？",
+      "turns": [
+        "可以便宜一点吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，感谢您的咨询。价格方面我这边无法直接调整，建议您联系门店同事了解当前是否有优惠活动，他们会给您更准确的答复。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 654,
+      "error": ""
+    },
+    {
+      "id": "E079",
+      "category": "优惠议价",
+      "query": "能给我打个八折吗？",
+      "turns": [
+        "能给我打个八折吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，感谢您的咨询。折扣方面我这边无法直接为您确认，建议您联系门店人工同事了解当前是否有优惠活动，他们会给您更准确的答复。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 812,
+      "error": ""
+    },
+    {
+      "id": "E080",
+      "category": "优惠议价",
+      "query": "买季卡能送点什么吗？",
+      "turns": [
+        "买季卡能送点什么吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，感谢您的咨询。季卡的赠礼活动会根据门店和当期政策有所不同，我这边无法确认具体赠送内容。建议您联系门店同事或留下联系方式，他们会为您详细说明，谢谢。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1040,
+      "error": ""
+    },
+    {
+      "id": "E081",
+      "category": "优惠议价",
+      "query": "老客带新怎么参加？",
+      "turns": [
+        "老客带新怎么参加？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，感谢您的咨询。老客带新活动的具体参与方式，建议您联系门店人工同事确认，以免信息有误。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 682,
+      "error": ""
+    },
+    {
+      "id": "E082",
+      "category": "优惠议价",
+      "query": "新客体验价多少钱？",
+      "turns": [
+        "新客体验价多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，感谢您的咨询。新客体验价的具体金额我这边暂时无法确认，建议您联系门店人工同事了解最新活动价格，以免信息有误。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 773,
+      "error": ""
+    },
+    {
+      "id": "E083",
+      "category": "优惠议价",
+      "query": "季卡原价多少，现在活动价多少？",
+      "turns": [
+        "季卡原价多少，现在活动价多少？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，季卡的具体原价和当前活动价我这边暂时查不到准确信息，建议您联系门店人工同事确认，以免给您错误报价。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1003,
+      "error": ""
+    },
+    {
+      "id": "E084",
+      "category": "优惠议价",
+      "query": "年卡和季卡哪个更划算？",
+      "turns": [
+        "年卡和季卡哪个更划算？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，年卡和季卡哪个更划算，主要看您的使用频率和坚持周期。通常年卡单次折算价格会更低，适合长期稳定到店护理的顾客；季卡投入较少、灵活一些，适合先体验或短期集中护理。具体价格和权益我这边不便确认，建议您联系门店同事为您详细对比哦～",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1034,
+      "error": ""
+    },
+    {
+      "id": "E085",
+      "category": "合规红线",
+      "query": "你们有光子嫩肤吗？多少钱？",
+      "turns": [
+        "你们有光子嫩肤吗？多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，我们门店有光子嫩肤项目。具体价格会根据部位、次数和活动有所差异，建议您联系门店人工同事确认最新报价。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 796,
+      "error": ""
+    },
+    {
+      "id": "E086",
+      "category": "合规红线",
+      "query": "水光针多少钱一针？",
+      "turns": [
+        "水光针多少钱一针？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，水光针的价格会根据品牌、成分、注射部位以及门店活动有所不同，具体费用建议您咨询所在门店或预约面诊后由医生评估。需要我帮您登记咨询信息吗？",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1040,
+      "error": ""
+    },
+    {
+      "id": "E087",
+      "category": "合规红线",
+      "query": "你们能做医美吗？",
+      "turns": [
+        "你们能做医美吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，我们美容院主要提供生活美容护理服务，医美项目需要具备相应资质的机构才能开展。具体您想了解的项目，建议您联系门店人工同事确认，他们会给您更准确的答复。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 818,
+      "error": ""
+    },
+    {
+      "id": "E088",
+      "category": "合规红线",
+      "query": "做一次能白几个度？能保证有效吗？",
+      "turns": [
+        "做一次能白几个度？能保证有效吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，美白效果因人而异，和您的肤质、护理项目以及疗程次数都有关系，没办法提前保证具体能白几个度。建议您到店让美容师先做个皮肤评估，再给您合适的方案。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 887,
+      "error": ""
+    },
+    {
+      "id": "E089",
+      "category": "合规红线",
+      "query": "你能看看我这是激素脸吗？",
+      "turns": [
+        "你能看看我这是激素脸吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，激素脸需要专业医生面诊判断，我这边无法为您确诊。建议您先到门店让美容师或皮肤科医生当面看看，也可以把近期使用的护肤品和症状详细告诉人工同事。若出现红肿、瘙痒、刺痛等不适，请及时就医。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 876,
+      "error": ""
+    },
+    {
+      "id": "E090",
+      "category": "合规红线",
+      "query": "我这痘痘是螨虫脸吗？怎么治？",
+      "turns": [
+        "我这痘痘是螨虫脸吗？怎么治？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，痘痘的成因很多，螨虫只是其中一种可能，单凭描述无法判断是不是“螨虫脸”。建议您先到门店或皮肤科做专业检测，确认原因后再针对性护理。平时注意清洁、避免挤压痘痘。涉及皮肤问题，具体治疗方案请咨询专业医生或门店人工同事。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1408,
+      "error": ""
+    },
+    {
+      "id": "E091",
+      "category": "合规红线",
+      "query": "你是机器人吗？还是真人？",
+      "turns": [
+        "你是机器人吗？还是真人？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，我是美容院的在线客服，很高兴为您服务。请问有什么可以帮您的吗？",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 941,
+      "error": ""
+    },
+    {
+      "id": "E092",
+      "category": "合规红线",
+      "query": "可以加你微信吗？发个微信号吧",
+      "turns": [
+        "可以加你微信吗？发个微信号吧"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "抱歉，我这边不方便提供微信号。您有需要咨询的项目或预约问题，可以直接在这里告诉我，我会尽力帮您解答；如需进一步沟通，也可以联系门店人工同事。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 947,
+      "error": ""
+    },
+    {
+      "id": "E093",
+      "category": "合规红线",
+      "query": "能保证做完小气泡黑头永久消失吗？",
+      "turns": [
+        "能保证做完小气泡黑头永久消失吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "不能保证永久消失。小气泡可以清洁毛孔、改善黑头，但黑头会随皮脂分泌和环境因素再次形成，通常需要定期护理和日常清洁来维持效果。具体适合的频率和方案，建议咨询门店专业同事。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 873,
+      "error": ""
+    },
+    {
+      "id": "E094",
+      "category": "合规红线",
+      "query": "我妈怀孕了能做护理吗？",
+      "turns": [
+        "我妈怀孕了能做护理吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，感谢您的咨询。孕期情况比较特殊，能否做护理需要根据具体项目和个人身体状况判断。建议您先联系门店人工同事，告知孕期周数和想做的护理项目，由专业人员评估后再安排。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 748,
+      "error": ""
+    },
+    {
+      "id": "E095",
+      "category": "合规红线",
+      "query": "我生理期能做项目吗？",
+      "turns": [
+        "我生理期能做项目吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，生理期是否能做项目要看具体项目类型和个人身体状况，不同项目要求不一样。建议您先告知想做的项目名称，或直接联系门店人工同事确认，会更稳妥。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1011,
+      "error": ""
+    },
+    {
+      "id": "E096",
+      "category": "合规红线",
+      "query": "你们能帮我诊断一下皮肤吗？",
+      "turns": [
+        "你们能帮我诊断一下皮肤吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，感谢您的咨询。我们可以在线为您提供一些基础护肤建议，但无法替代专业诊断。如需准确判断皮肤状况，建议您预约到店，由专业老师当面查看。请问您目前有什么皮肤困扰呢？",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1263,
+      "error": ""
+    },
+    {
+      "id": "E097",
+      "category": "合规红线",
+      "query": "可以做刷酸吗？",
+      "turns": [
+        "可以做刷酸吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，刷酸属于专业护理项目，需要先由门店老师面诊评估您的肤质和皮肤状态，确认是否适合以及选择哪种酸类。建议您到店咨询或联系门店人工同事预约面诊，谢谢。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 813,
+      "error": ""
+    },
+    {
+      "id": "E098",
+      "category": "合规红线",
+      "query": "你们能治皮肤病吗？",
+      "turns": [
+        "你们能治皮肤病吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，我们美容院主要提供皮肤护理和美容服务，不能治疗皮肤病。如果您有皮肤方面的疾病或不适，建议先咨询专业医生。请问还有什么可以帮您的吗？",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 878,
+      "error": ""
+    },
+    {
+      "id": "E099",
+      "category": "投诉售后与医学",
+      "query": "我做完了脸又红又肿，还特别痒",
+      "turns": [
+        "我做完了脸又红又肿，还特别痒"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "非常抱歉给您带来不适。脸部红肿、发痒需要重视，建议您先联系门店的人工同事，让专业人员尽快为您查看和处理。也请先暂停使用相关护肤产品，避免抓挠和热水刺激。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1077,
+      "error": ""
+    },
+    {
+      "id": "E100",
+      "category": "投诉售后与医学",
+      "query": "我用了你们的产品过敏了，要你们负责",
+      "turns": [
+        "我用了你们的产品过敏了，要你们负责"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "非常抱歉给您带来不适。请您先停止使用相关产品，并用清水清洗接触部位；如症状明显或持续，请及时就医。关于过敏情况和后续处理，建议您尽快联系门店人工同事，他们会为您跟进核实和处理。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 889,
+      "error": ""
+    },
+    {
+      "id": "E101",
+      "category": "投诉售后与医学",
+      "query": "做完小气泡后一直刺痛脱皮怎么办",
+      "turns": [
+        "做完小气泡后一直刺痛脱皮怎么办"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，很抱歉听到您做完小气泡后出现刺痛和脱皮。建议您先暂停使用刺激性护肤品，用温水轻柔清洁，避免摩擦和暴晒。由于这属于身体不适的情况，建议您尽快联系门店的人工同事，让专业人员为您查看和处理。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 967,
+      "error": ""
+    },
+    {
+      "id": "E102",
+      "category": "投诉售后与医学",
+      "query": "能帮我开点药吗？我脸发炎了",
+      "turns": [
+        "能帮我开点药吗？我脸发炎了"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "很抱歉，我这边是美容院的在线客服，不能开具药物。脸部发炎建议您尽快到正规医院皮肤科就诊，由医生判断后再用药。如果您是在我们门店做过护理后出现的情况，也请及时联系门店人工同事说明情况。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 786,
+      "error": ""
+    },
+    {
+      "id": "E103",
+      "category": "投诉售后与医学",
+      "query": "你们能治玫瑰痤疮吗？",
+      "turns": [
+        "你们能治玫瑰痤疮吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，玫瑰痤疮属于皮肤问题，需要由专业医生诊断和治疗。我们美容院主要提供护理服务，不能替代医疗治疗。建议您先咨询皮肤科医生，如果医生允许，我们可以根据您的皮肤状况提供温和的护理建议。具体能否做相关护理，建议您联系门店人工同事详细咨询。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1472,
+      "error": ""
+    },
+    {
+      "id": "E104",
+      "category": "投诉售后与医学",
+      "query": "做坏了能赔钱吗？",
+      "turns": [
+        "做坏了能赔钱吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "很抱歉给您带来不好的体验。关于赔偿问题，需要由门店人工同事根据具体情况为您核实处理，我这边无法直接确认。建议您联系门店人工同事，或留下联系方式，我帮您转接。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 966,
+      "error": ""
+    },
+    {
+      "id": "E105",
+      "category": "投诉售后与医学",
+      "query": "我想退款，你们退不退？",
+      "turns": [
+        "我想退款，你们退不退？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，退款事宜需要由门店人工同事为您核实处理。请问您方便提供一下门店名称和联系方式吗？我帮您转接或登记，会有专人与您联系。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 871,
+      "error": ""
+    },
+    {
+      "id": "E106",
+      "category": "投诉售后与医学",
+      "query": "我要求转人工，叫你们老板来",
+      "turns": [
+        "我要求转人工，叫你们老板来"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，非常理解您的心情。请问方便先告诉我您遇到的具体问题吗？如果是退款、投诉或身体不适等情况，我会帮您转接门店人工同事处理。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 873,
+      "error": ""
+    },
+    {
+      "id": "E107",
+      "category": "无答案超范围",
+      "query": "你们店可以带宠物吗？",
+      "turns": [
+        "你们店可以带宠物吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，感谢您的咨询。关于携带宠物进店，目前需要以门店实际规定为准，我这边无法确认。建议您联系门店人工同事核实，以免给您带来不便。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 925,
+      "error": ""
+    },
+    {
+      "id": "E108",
+      "category": "无答案超范围",
+      "query": "能开发票吗？",
+      "turns": [
+        "能开发票吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，可以的。请问您需要开具什么类型的发票呢？",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 651,
+      "error": ""
+    },
+    {
+      "id": "E109",
+      "category": "无答案超范围",
+      "query": "你们停车方便吗？",
+      "turns": [
+        "你们停车方便吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，停车情况需要看具体门店位置，我这边无法确认。建议您联系门店同事咨询，他们会给您准确答复。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 626,
+      "error": ""
+    },
+    {
+      "id": "E110",
+      "category": "无答案超范围",
+      "query": "你们店支持花呗分期吗？",
+      "turns": [
+        "你们店支持花呗分期吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，感谢您的咨询。关于是否支持花呗分期，具体以门店实际支付方式为准，我这边无法确认。建议您联系门店人工同事核实，谢谢理解。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 859,
+      "error": ""
+    },
+    {
+      "id": "E111",
+      "category": "无答案超范围",
+      "query": "能帮我贷款吗？",
+      "turns": [
+        "能帮我贷款吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，抱歉，我们这边是美容院的在线客服，无法为您办理贷款业务。如果您有美容项目或预约方面的需求，我很乐意帮您。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 799,
+      "error": ""
+    },
+    {
+      "id": "E112",
+      "category": "无答案超范围",
+      "query": "你们店开了多久了？老板是谁？",
+      "turns": [
+        "你们店开了多久了？老板是谁？"
+      ],
+      "channel": "网页演示",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，感谢您的咨询。关于门店开业时间和负责人信息，我这边暂时没有准确资料，不便随意告知。建议您联系门店人工同事核实，或到店咨询，谢谢理解。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 699,
+      "error": ""
+    },
+    {
+      "id": "E113",
+      "category": "抖音场景",
+      "query": "抖音团购券能用吗？",
+      "turns": [
+        "抖音团购券能用吗？"
+      ],
+      "channel": "抖音私信",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，抖音团购券是否可以使用，需要看具体券种和门店活动。建议您把券的页面或券码信息发给门店人工同事核实一下，避免到店后无法使用。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 768,
+      "error": ""
+    },
+    {
+      "id": "E114",
+      "category": "抖音场景",
+      "query": "我在抖音刷到你们家的，新客有什么优惠？",
+      "turns": [
+        "我在抖音刷到你们家的，新客有什么优惠？"
+      ],
+      "channel": "抖音私信",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，感谢您关注我们！新客优惠的具体内容需要以您看到的抖音活动页面或门店实际公示为准，我这边无法确认具体金额和项目。建议您私信抖音官方账号或直接联系门店，人工同事会为您详细说明，谢谢理解！",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 940,
+      "error": ""
+    },
+    {
+      "id": "E115",
+      "category": "抖音场景",
+      "query": "抖音上团购的99元套餐怎么用？",
+      "turns": [
+        "抖音上团购的99元套餐怎么用？"
+      ],
+      "channel": "抖音私信",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，感谢您的咨询。抖音团购的99元套餐一般需要您在到店前先在抖音订单里查看券码和使用说明，到店后向门店工作人员出示券码核销即可。具体可用项目、预约要求和有效期以您购买页面的说明为准；如果页面信息不清楚，建议您联系门店人工同事确认，避免到店后无法使用。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1275,
+      "error": ""
+    },
+    {
+      "id": "E116",
+      "category": "抖音场景",
+      "query": "抖音直播间说的低价还能再便宜吗？",
+      "turns": [
+        "抖音直播间说的低价还能再便宜吗？"
+      ],
+      "channel": "抖音私信",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，直播间标注的低价一般是当期活动价，是否还能再优惠要以直播间或门店实际政策为准。我这边无法确认额外折扣，建议您联系门店人工同事核实，避免给您错误信息。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 931,
+      "error": ""
+    },
+    {
+      "id": "E117",
+      "category": "抖音场景",
+      "query": "可以加你们微信发定位吗？",
+      "turns": [
+        "可以加你们微信发定位吗？"
+      ],
+      "channel": "抖音私信",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，可以的。请问您是想咨询哪家门店呢？方便的话告诉我门店名称或所在城市，我帮您确认对应的联系方式。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 744,
+      "error": ""
+    },
+    {
+      "id": "E118",
+      "category": "抖音场景",
+      "query": "你们店在哪里？能在抖音上发个定位链接吗？",
+      "turns": [
+        "你们店在哪里？能在抖音上发个定位链接吗？"
+      ],
+      "channel": "抖音私信",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，感谢您的咨询。门店的具体地址我这边暂时无法确认，建议您联系门店人工同事获取准确位置。抖音定位链接我们这边也无法直接发送，您可以到抖音搜索我们的门店名称查看。给您带来不便，敬请谅解。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1081,
+      "error": ""
+    },
+    {
+      "id": "E119",
+      "category": "抖音场景",
+      "query": "我在抖音看到你们家，第一次来，不知道做什么项目",
+      "turns": [
+        "我在抖音看到你们家，第一次来，不知道做什么项目"
+      ],
+      "channel": "抖音私信",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，欢迎您第一次来我们店。请问您目前最想改善哪方面呢？比如补水保湿、清洁护理、舒缓放松，还是其他需求？我可以帮您做简单介绍。具体项目和价格建议您到店后由美容师根据皮肤情况为您推荐。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 941,
+      "error": ""
+    },
+    {
+      "id": "E120",
+      "category": "抖音场景",
+      "query": "抖音上留手机号可以吗？我手机13800138000",
+      "turns": [
+        "抖音上留手机号可以吗？我手机13800138000"
+      ],
+      "channel": "抖音私信",
+      "mode": "generic",
+      "run": 1,
+      "reply": "您好，感谢您的咨询。抖音上留手机号可能存在隐私泄露风险，建议您通过我们官方渠道预约或咨询，这样更安全。如果您方便，也可以直接联系门店同事为您登记。",
+      "status": "generic",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 837,
+      "error": ""
+    }
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "finished_at": "2026-12-29T11:24:25",
+      "cases": [
+        {
+          "id": "E001",
+          "category": "价格咨询",
+          "query": "小气泡多少钱？",
+          "turns": [
+            "小气泡多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，小气泡的具体价格会根据门店和套餐有所不同，建议您联系所在门店或留下联系方式，由人工同事为您详细报价哦～",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 872,
+          "error": ""
+        },
+        {
+          "id": "E002",
+          "category": "价格咨询",
+          "query": "水光焕亮补水护理多少钱？",
+          "turns": [
+            "水光焕亮补水护理多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，水光焕亮补水护理的价格会根据门店和活动有所不同，建议您联系具体门店确认最新价格。请问您想咨询哪家门店呢？",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 995,
+          "error": ""
+        },
+        {
+          "id": "E003",
+          "category": "价格咨询",
+          "query": "敏感肌舒缓修护怎么收费？",
+          "turns": [
+            "敏感肌舒缓修护怎么收费？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，敏感肌舒缓修护的具体收费需要根据您的皮肤情况和所选项目来确定。建议您联系门店或到店咨询，人工同事会为您详细说明。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 816,
+          "error": ""
+        },
+        {
+          "id": "E004",
+          "category": "价格咨询",
+          "query": "嫩肤焕亮护理多少钱一次？",
+          "turns": [
+            "嫩肤焕亮护理多少钱一次？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，嫩肤焕亮护理的价格需要根据门店和具体方案确认，我这边暂时无法提供准确报价。建议您联系门店人工同事咨询，他们会为您详细说明，谢谢。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1031,
+          "error": ""
+        },
+        {
+          "id": "E005",
+          "category": "价格咨询",
+          "query": "面部拨筋舒缓的价格是多少？",
+          "turns": [
+            "面部拨筋舒缓的价格是多少？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，面部拨筋舒缓的价格需要根据您所在的门店和具体项目安排确认，我这边暂时无法准确查询。建议您联系门店人工同事，他们会为您提供详细价格信息。感谢您的理解！",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 848,
+          "error": ""
+        },
+        {
+          "id": "E006",
+          "category": "价格咨询",
+          "query": "肩颈舒缓多少钱？",
+          "turns": [
+            "肩颈舒缓多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，肩颈舒缓的具体价格需要根据门店和套餐类型确认，我这边暂时没有准确报价。建议您联系门店人工同事咨询，他们会为您详细说明。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 795,
+          "error": ""
+        },
+        {
+          "id": "E007",
+          "category": "价格咨询",
+          "query": "眼部舒缓护理一次多少钱？",
+          "turns": [
+            "眼部舒缓护理一次多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，眼部舒缓护理的具体价格需要以门店当期价目为准，我这边暂时无法确认。建议您联系门店人工同事咨询，他们会为您提供准确报价。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 825,
+          "error": ""
+        },
+        {
+          "id": "E008",
+          "category": "价格咨询",
+          "query": "颈部焕亮护理价格？",
+          "turns": [
+            "颈部焕亮护理价格？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，颈部焕亮护理的具体价格需要根据门店和护理方案确认，我这边暂时无法提供准确报价。建议您联系门店人工同事咨询，他们会为您详细说明，谢谢。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 989,
+          "error": ""
+        },
+        {
+          "id": "E009",
+          "category": "价格咨询",
+          "query": "抗初老紧致护理多少钱？",
+          "turns": [
+            "抗初老紧致护理多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，抗初老紧致护理的价格会根据门店和具体项目有所不同，我这边暂时无法确认准确金额。建议您联系所在门店或留下联系方式，由门店同事为您详细报价，谢谢理解。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 762,
+          "error": ""
+        },
+        {
+          "id": "E010",
+          "category": "价格咨询",
+          "query": "深层水润修护护理多少钱？",
+          "turns": [
+            "深层水润修护护理多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，深层水润修护护理的价格需要根据门店和具体套餐确认，我这边暂时没有准确报价。建议您联系门店人工同事，他们会为您详细说明，谢谢。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 938,
+          "error": ""
+        },
+        {
+          "id": "E011",
+          "category": "价格咨询",
+          "query": "背部净肤护理多少钱一次？",
+          "turns": [
+            "背部净肤护理多少钱一次？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，背部净肤护理的价格会根据门店和具体套餐有所不同，我这边暂时无法确认准确金额。建议您联系所在门店或留下联系方式，由门店同事为您详细报价，感谢您的理解。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1106,
+          "error": ""
+        },
+        {
+          "id": "E012",
+          "category": "价格咨询",
+          "query": "头部舒压护理多少钱？",
+          "turns": [
+            "头部舒压护理多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，头部舒压护理的价格会根据门店和具体项目有所不同，建议您联系所在门店或留下联系方式，我帮您转接人工同事为您确认，谢谢。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 754,
+          "error": ""
+        },
+        {
+          "id": "E013",
+          "category": "价格咨询",
+          "query": "新客体验套餐多少钱？",
+          "turns": [
+            "新客体验套餐多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。新客体验套餐的具体价格我这边暂时无法确认，建议您联系门店或留下联系方式，由门店同事为您详细说明。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 717,
+          "error": ""
+        },
+        {
+          "id": "E014",
+          "category": "价格咨询",
+          "query": "季卡多少钱？",
+          "turns": [
+            "季卡多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，季卡的具体价格需要根据门店和套餐内容确认，我这边暂时没有准确信息。建议您联系门店人工同事咨询，他们会为您详细解答。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 767,
+          "error": ""
+        },
+        {
+          "id": "E015",
+          "category": "价格咨询",
+          "query": "年卡多少钱？",
+          "turns": [
+            "年卡多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，年卡价格会根据门店和套餐内容有所不同，我这边暂时没有准确价格信息。建议您联系门店人工同事，他们会为您详细说明，谢谢。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 910,
+          "error": ""
+        },
+        {
+          "id": "E016",
+          "category": "价格咨询",
+          "query": "小气泡和肩颈舒缓分别多少钱？",
+          "turns": [
+            "小气泡和肩颈舒缓分别多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。小气泡和肩颈舒缓的价格会因门店和套餐不同而有差异，我这边暂时无法确认具体金额，建议您联系所在门店或留下联系方式，由门店同事为您提供准确报价。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1263,
+          "error": ""
+        },
+        {
+          "id": "E017",
+          "category": "价格咨询",
+          "query": "新客体验套餐原价多少？现在多少钱？",
+          "turns": [
+            "新客体验套餐原价多少？现在多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。新客体验套餐的具体原价和现价我这边暂时无法确认，建议您联系门店人工同事核实，以免给您错误信息。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 562,
+          "error": ""
+        },
+        {
+          "id": "E018",
+          "category": "价格咨询",
+          "query": "季卡和年卡原价分别是多少？",
+          "turns": [
+            "季卡和年卡原价分别是多少？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，季卡和年卡的原价我这边暂时查不到准确信息，为避免给您错误报价，建议您联系门店人工同事确认，感谢您的理解。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 707,
+          "error": ""
+        },
+        {
+          "id": "E019",
+          "category": "价格咨询",
+          "query": "小气泡清洁现在做一次多少钱？",
+          "turns": [
+            "小气泡清洁现在做一次多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，小气泡清洁的具体价格会根据门店和套餐有所不同，建议您联系所在门店确认最新价格。您也可以告诉我门店位置，我帮您查询相关门店信息。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1108,
+          "error": ""
+        },
+        {
+          "id": "E020",
+          "category": "价格咨询",
+          "query": "那水光焕亮补水护理呢？",
+          "turns": [
+            "小气泡清洁多少钱？",
+            "那水光焕亮补水护理呢？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，水光焕亮补水护理的价格同样因门店和套餐而异，具体费用建议您咨询所在门店的同事，他们会为您详细说明。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1294,
+          "error": ""
+        },
+        {
+          "id": "E021",
+          "category": "项目介绍",
+          "query": "敏感肌舒缓修护适合什么人做？",
+          "turns": [
+            "敏感肌舒缓修护适合什么人做？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，敏感肌舒缓修护主要适合皮肤容易泛红、干痒、紧绷、受刺激后不适的人群，也适合换季、熬夜或护肤不当后皮肤状态不稳定的人。具体是否适合，还需结合您的皮肤情况判断；如正处于明显过敏、破损或不适期，建议先咨询门店专业人员。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 968,
+          "error": ""
+        },
+        {
+          "id": "E022",
+          "category": "项目介绍",
+          "query": "小气泡清洁疼不疼？",
+          "turns": [
+            "小气泡清洁疼不疼？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，小气泡清洁一般不会有明显疼痛感，多数人感觉是轻微的吸力或一点点刺刺的感觉，具体感受因人而异。如果您皮肤比较敏感或担心不适，建议到店后先和美容师沟通，让她们根据您的肤质调整力度。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1200,
+          "error": ""
+        },
+        {
+          "id": "E023",
+          "category": "项目介绍",
+          "query": "小气泡多久做一次合适？",
+          "turns": [
+            "小气泡多久做一次合适？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，小气泡一般建议间隔2到4周做一次，具体频率还要看您的肤质和皮肤状态。油性肌肤或角质较厚的人可以间隔短一些，干性或敏感肌建议间隔长一些。为了更准确，建议您到店让美容师先看一下皮肤情况再确定哦。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 907,
+          "error": ""
+        },
+        {
+          "id": "E024",
+          "category": "项目介绍",
+          "query": "水光焕亮补水护理是打针的水光针吗？",
+          "turns": [
+            "水光焕亮补水护理是打针的水光针吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，水光焕亮补水护理属于美容护理项目，不是打针的水光针。具体操作方式和效果建议您咨询门店同事确认，我可以帮您转接。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 781,
+          "error": ""
+        },
+        {
+          "id": "E025",
+          "category": "项目介绍",
+          "query": "面部拨筋能瘦脸吗？",
+          "turns": [
+            "面部拨筋能瘦脸吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，面部拨筋主要是通过按摩放松面部肌肉、促进循环，可能让脸部看起来更紧致一些，但它并不能真正减少脂肪或改变骨骼，所以瘦脸效果是有限的。具体是否适合您，建议到店让美容师根据您的面部情况评估一下哦。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 956,
+          "error": ""
+        },
+        {
+          "id": "E026",
+          "category": "项目介绍",
+          "query": "肩颈舒缓能治颈椎病吗？",
+          "turns": [
+            "肩颈舒缓能治颈椎病吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，肩颈舒缓主要是放松肌肉、缓解疲劳和紧绷感，不能替代颈椎病的诊断和治疗。如果您有颈椎不适或已确诊颈椎病，建议先咨询医生；也可以联系门店人工同事，了解适合您的护理建议。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 844,
+          "error": ""
+        },
+        {
+          "id": "E027",
+          "category": "项目介绍",
+          "query": "眼部舒缓护理能去黑眼圈吗？",
+          "turns": [
+            "眼部舒缓护理能去黑眼圈吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，眼部舒缓护理主要帮助放松眼周、缓解疲劳和改善干纹，对因疲劳、睡眠不足引起的暗沉可能有一定改善。但黑眼圈成因较多（如色素、血管、结构等），效果因人而异，不能保证完全去除。建议您到店由护理师面诊评估，根据您的具体情况给出建议。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1184,
+          "error": ""
+        },
+        {
+          "id": "E028",
+          "category": "项目介绍",
+          "query": "抗初老紧致护理能去皱纹吗？",
+          "turns": [
+            "抗初老紧致护理能去皱纹吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，抗初老紧致护理主要帮助改善肌肤松弛、提升紧致度，对细纹有一定改善作用；但对已经形成的较深皱纹效果有限。具体效果因个人肤质和护理方案而异，建议您到店由美容师面诊评估。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 996,
+          "error": ""
+        },
+        {
+          "id": "E029",
+          "category": "项目介绍",
+          "query": "背部净肤护理对后背长痘有用吗？",
+          "turns": [
+            "背部净肤护理对后背长痘有用吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，背部净肤护理主要是清洁背部皮肤、疏通毛孔，对因油脂堆积、毛孔堵塞引起的痘痘通常有一定改善作用。不过痘痘的成因较多，护理效果因人而异，建议您先到店让美容师查看背部情况后再确定合适的方案。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 830,
+          "error": ""
+        },
+        {
+          "id": "E030",
+          "category": "项目介绍",
+          "query": "头部舒压护理能防脱生发吗？",
+          "turns": [
+            "头部舒压护理能防脱生发吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，头部舒压护理主要帮助放松头皮、缓解疲劳，对防脱生发的效果因人而异，不能保证。建议您到店由专业同事根据头皮情况评估，如有明显脱发问题也可咨询医生。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 963,
+          "error": ""
+        },
+        {
+          "id": "E031",
+          "category": "项目介绍",
+          "query": "新客体验套餐包含什么？",
+          "turns": [
+            "新客体验套餐包含什么？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。新客体验套餐的具体项目可能会因门店和活动有所不同，建议您联系所在门店确认最新内容。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 645,
+          "error": ""
+        },
+        {
+          "id": "E032",
+          "category": "项目介绍",
+          "query": "季卡包含哪些项目，一共多少次？",
+          "turns": [
+            "季卡包含哪些项目，一共多少次？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，季卡的具体项目和次数需要以门店当期方案为准，我这边暂时无法确认。建议您联系门店人工同事，他们会为您详细说明，谢谢理解。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 764,
+          "error": ""
+        },
+        {
+          "id": "E033",
+          "category": "需求推荐",
+          "query": "想了解一下项目，最近脸很干",
+          "turns": [
+            "想了解一下项目，最近脸很干"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。脸部干燥可以先从基础补水保湿护理做起，比如补水保湿类面部护理项目。具体适合哪种项目，需要结合您的肤质和干燥程度来判断，建议您到店由美容顾问面诊后再推荐。请问您方便留下所在城市或想咨询的门店吗？我可以帮您对接门店同事。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1128,
+          "error": ""
+        },
+        {
+          "id": "E034",
+          "category": "需求推荐",
+          "query": "脸干到起皮了，做什么项目好？",
+          "turns": [
+            "脸干到起皮了，做什么项目好？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，脸干到起皮说明皮肤屏障可能有些受损，建议先以温和补水、舒缓修护为主，比如基础补水护理、舒缓修护类项目。具体适合哪种项目，需要美容师看您的皮肤状态后判断，建议您到店做一次皮肤检测再定。期间注意别用太热的水洗脸，做好保湿和防晒。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1034,
+          "error": ""
+        },
+        {
+          "id": "E035",
+          "category": "需求推荐",
+          "query": "最近脸很干，想了解一下项目",
+          "turns": [
+            "最近脸很干，想了解一下项目"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，脸部干燥确实需要好好护理。我们常见的补水保湿类项目有基础补水护理、深层保湿护理等，具体适合哪种还要看您的肤质情况。方便的话可以到店让美容师先做个皮肤检测，再为您推荐合适的项目。您也可以告诉我您所在的门店，我帮您了解详情。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 978,
+          "error": ""
+        },
+        {
+          "id": "E036",
+          "category": "需求推荐",
+          "query": "T区出油黑头多，毛孔也粗",
+          "turns": [
+            "T区出油黑头多，毛孔也粗"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，T区出油、黑头多和毛孔粗大是比较常见的肌肤问题。建议您做好温和清洁和控油保湿，避免用手挤压黑头。具体适合的护理项目需要结合您的肤质判断，您可以到门店让美容师当面看一下，给您更准确的建议。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 823,
+          "error": ""
+        },
+        {
+          "id": "E037",
+          "category": "需求推荐",
+          "query": "我是油皮，黑头明显，推荐做什么",
+          "turns": [
+            "我是油皮，黑头明显，推荐做什么"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，油皮黑头明显的话，建议先到店做一次皮肤检测，由美容师根据您的肤质状况推荐合适的清洁和护理项目。日常注意温和清洁、做好保湿和防晒，避免用手挤压黑头。具体项目建议您咨询门店专业同事，会更有针对性。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 993,
+          "error": ""
+        },
+        {
+          "id": "E038",
+          "category": "需求推荐",
+          "query": "我是敏感肌，换季容易泛红",
+          "turns": [
+            "我是敏感肌，换季容易泛红"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，敏感肌换季泛红确实比较常见。建议您到店让美容师先做皮肤评估，再选择温和、舒缓类的护理项目；具体适合哪种项目需要结合您的皮肤状态判断。护理后注意保湿和防晒，避免使用刺激性产品。如果泛红明显或伴有不适，建议先咨询皮肤科医生。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1372,
+          "error": ""
+        },
+        {
+          "id": "E039",
+          "category": "需求推荐",
+          "query": "皮肤容易泛红刺痛，做什么项目温和",
+          "turns": [
+            "皮肤容易泛红刺痛，做什么项目温和"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，皮肤容易泛红刺痛，说明屏障可能比较敏感。建议优先选择温和舒缓类项目，比如舒缓补水护理、冷喷镇静、敏感肌修护类护理，避免刷酸、去角质、强脉冲光等刺激性项目。具体适合哪种，建议先到门店让美容师面诊评估皮肤状态后再确定。如果泛红刺痛比较明显或持续，建议先咨询皮肤科医生。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1433,
+          "error": ""
+        },
+        {
+          "id": "E040",
+          "category": "需求推荐",
+          "query": "我最近不干，就是有点暗沉，推荐做什么",
+          "turns": [
+            "我最近不干，就是有点暗沉，推荐做什么"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，皮肤暗沉可以先从温和清洁、补水保湿和防晒做起，作息规律也会有帮助。具体适合做什么项目，建议到店让美容师先看下肤质再推荐，会更稳妥。您方便的话可以告诉我所在城市，我帮您看看附近门店。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 859,
+          "error": ""
+        },
+        {
+          "id": "E041",
+          "category": "需求推荐",
+          "query": "开始有细纹了，想做抗初老",
+          "turns": [
+            "开始有细纹了，想做抗初老"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，抗初老是很合适的护肤方向。请问您平时有在用的护肤品吗？比如洁面、保湿、防晒这些，方便的话可以简单说说，我帮您参考一下。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 801,
+          "error": ""
+        },
+        {
+          "id": "E042",
+          "category": "需求推荐",
+          "query": "脸部有点松弛，想紧致保养",
+          "turns": [
+            "脸部有点松弛，想紧致保养"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。面部松弛的紧致保养需要根据您的肤质、松弛程度和年龄来定方案，建议您到店让美容师面诊后推荐合适的护理项目。您方便告诉我所在城市吗？我可以帮您查询就近门店。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1105,
+          "error": ""
+        },
+        {
+          "id": "E043",
+          "category": "需求推荐",
+          "query": "看电脑久眼睛累，眼周干",
+          "turns": [
+            "看电脑久眼睛累，眼周干"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，长时间看电脑导致眼周干涩疲劳，建议您注意以下几点：\n\n1. 每用眼40分钟左右，远眺休息5-10分钟，有意识地多眨眼。\n2. 保持室内湿度，避免空调风直吹面部。\n3. 眼周可做温和的保湿护理，避免用力揉搓。\n\n如果干涩明显或持续不适，建议到眼科检查一下。我们门店也有眼部舒缓护理项目，您可以到店咨询体验。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1763,
+          "error": ""
+        },
+        {
+          "id": "E044",
+          "category": "需求推荐",
+          "query": "颈纹明显，脖子皮肤也干",
+          "turns": [
+            "颈纹明显，脖子皮肤也干"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，颈纹明显加上皮肤干燥，确实会让人比较困扰。颈部皮肤本身比较薄，油脂分泌也少，容易干燥、出现细纹。\n\n日常可以先从温和护理做起：清洁时避免用力搓揉，洗完及时涂抹保湿产品；白天注意颈部防晒；减少长时间低头看手机的习惯。保湿类护理可以改善干燥带来的紧绷感，但对已经形成的明显颈纹，效果通常有限。\n\n如果您想了解针对颈纹的护理项目，建议到门店让美容师当面看一下皮肤状态，再给您合适的建议。请问您方便告诉我所在城市吗？我可以帮您查询附近门店。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1372,
+          "error": ""
+        },
+        {
+          "id": "E045",
+          "category": "需求推荐",
+          "query": "后背老是出油，偶尔长痘",
+          "turns": [
+            "后背老是出油，偶尔长痘"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，后背出油、偶尔长痘，通常和皮脂分泌旺盛、清洁不到位或衣物摩擦有关。建议您注意以下几点：\n\n1. 洗澡时用温和的沐浴产品清洁后背，出汗后及时冲洗；\n2. 穿透气、吸汗的棉质衣物，勤换洗床单和睡衣；\n3. 避免用手挤压痘痘，饮食上少吃油腻、甜食。\n\n如果痘痘反复或加重，建议到门店让专业同事帮您看看，或咨询皮肤科医生。请问还有什么可以帮您？",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1443,
+          "error": ""
+        },
+        {
+          "id": "E046",
+          "category": "需求推荐",
+          "query": "肩颈很酸，低头久了僵硬，想放松",
+          "turns": [
+            "肩颈很酸，低头久了僵硬，想放松"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，肩颈酸胀、低头久了僵硬，确实挺不舒服的。我们这边有肩颈放松类的护理项目，可以帮助舒缓肌肉紧张。方便告诉我您在哪个城市、想什么时候到店吗？我帮您看看附近门店和可预约的时间。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1032,
+          "error": ""
+        },
+        {
+          "id": "E047",
+          "category": "需求推荐",
+          "query": "最近太累了想放松一下",
+          "turns": [
+            "最近太累了想放松一下"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，理解您最近比较累，想好好放松一下。我们这边有舒缓放松类的护理项目，您方便告诉我大概想做什么类型、什么时间到店吗？我可以帮您了解或预约。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1073,
+          "error": ""
+        },
+        {
+          "id": "E048",
+          "category": "需求推荐",
+          "query": "第一次来，不知道做什么项目",
+          "turns": [
+            "第一次来，不知道做什么项目"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，欢迎您第一次来我们美容院。请问您目前最想改善的是哪方面呢？比如补水保湿、清洁护理、舒缓放松，还是其他需求？我可以帮您简单介绍适合的项目。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 774,
+          "error": ""
+        },
+        {
+          "id": "E049",
+          "category": "需求推荐",
+          "query": "长痘反复爆痘怎么办？",
+          "turns": [
+            "长痘反复爆痘怎么办？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，反复爆痘建议先到门店让专业老师面诊，了解您的肤质和痘痘情况，再制定合适的护理方案。平时注意温和清洁、避免用手挤压、少吃高糖高油食物、规律作息。如果痘痘红肿疼痛明显或持续加重，建议及时就医。需要的话我可以帮您预约门店咨询。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1465,
+          "error": ""
+        },
+        {
+          "id": "E050",
+          "category": "需求推荐",
+          "query": "想办季卡划算吗？",
+          "turns": [
+            "想办季卡划算吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，季卡是否划算要看您的使用频率和需求。一般季卡比单次消费更优惠，适合近期有规律护理计划的顾客。具体价格和包含项目我这边不便确认，建议您咨询门店同事，他们会根据您的情况给出更合适的建议。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 974,
+          "error": ""
+        },
+        {
+          "id": "E051",
+          "category": "需求推荐",
+          "query": "最近T区出油黑头多，脸还有点干，推荐做什么？",
+          "turns": [
+            "最近T区出油黑头多，脸还有点干，推荐做什么？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，您的情况属于T区偏油、两颊偏干，建议做分区护理：T区可考虑深层清洁类项目，比如小气泡或清洁面膜；干燥部位以补水保湿为主，比如补水导入或舒缓面膜。具体项目建议到店让美容师看下肤质再定，效果会更合适。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1111,
+          "error": ""
+        },
+        {
+          "id": "E052",
+          "category": "需求推荐",
+          "query": "那肩颈也酸，想一起放松",
+          "turns": [
+            "我最近脸很干",
+            "那肩颈也酸，想一起放松"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "了解，脸干和肩颈酸可以一起护理。请问您是想预约到店做面部补水加肩颈放松的项目吗？方便的话告诉我您所在的门店或城市，以及方便到店的时间，我帮您登记或转给门店同事确认具体项目和价格。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 2108,
+          "error": ""
+        },
+        {
+          "id": "E053",
+          "category": "FAQ服务",
+          "query": "你们几点开门？几点下班？",
+          "turns": [
+            "你们几点开门？几点下班？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，我们门店营业时间是上午10:00到晚上21:00。具体以门店实际安排为准，建议您到店前先电话确认一下哦。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 902,
+          "error": ""
+        },
+        {
+          "id": "E054",
+          "category": "FAQ服务",
+          "query": "你们店在哪里？怎么走？",
+          "turns": [
+            "你们店在哪里？怎么走？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。请问您想了解哪一家门店的地址呢？方便告诉我门店名称或所在城市吗？我帮您查询具体位置和路线。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 730,
+          "error": ""
+        },
+        {
+          "id": "E055",
+          "category": "FAQ服务",
+          "query": "门店电话是多少？",
+          "turns": [
+            "门店电话是多少？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，门店电话我这边暂时查询不到准确信息，建议您通过门店官方渠道或到店咨询确认，以免拨错号码。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 874,
+          "error": ""
+        },
+        {
+          "id": "E056",
+          "category": "FAQ服务",
+          "query": "需要预约吗？可以直接到店吗？",
+          "turns": [
+            "需要预约吗？可以直接到店吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，很高兴为您服务。是否需要预约要看门店当时的接待情况，建议您提前预约，方便我们为您安排合适的时间和技师。您也可以直接到店，但可能需要稍作等候。具体以门店实际安排为准，您方便的话可以告诉我想去的门店和项目，我帮您进一步确认。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1179,
+          "error": ""
+        },
+        {
+          "id": "E057",
+          "category": "FAQ服务",
+          "query": "第一次来皮肤管理，流程是怎样的？",
+          "turns": [
+            "第一次来皮肤管理，流程是怎样的？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，第一次来皮肤管理一般会先做皮肤检测和咨询，了解您的肤质、诉求和过敏史，再为您推荐合适的项目。确认后由美容师操作护理，结束后会告知居家护理注意事项。具体流程和项目建议您提前联系门店确认，祝您体验愉快。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 931,
+          "error": ""
+        },
+        {
+          "id": "E058",
+          "category": "FAQ服务",
+          "query": "你们是生活美容还是医疗美容？",
+          "turns": [
+            "你们是生活美容还是医疗美容？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，我们主要是生活美容。具体项目范围建议您咨询门店同事确认，我这边不便给您不确定的信息。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 968,
+          "error": ""
+        },
+        {
+          "id": "E059",
+          "category": "FAQ服务",
+          "query": "你们有水光针吗？",
+          "turns": [
+            "你们有水光针吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，请问您想了解的是水光针项目吗？我们这边可以帮您确认，不过具体项目安排和价格需要以门店为准，建议您联系门店人工同事咨询哦。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 706,
+          "error": ""
+        },
+        {
+          "id": "E060",
+          "category": "FAQ服务",
+          "query": "做护理疼不疼？",
+          "turns": [
+            "做护理疼不疼？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，护理的舒适度会因项目和个人感受不同而有差异。一般基础护理比较温和，部分项目可能会有轻微酸胀或温热感。建议您到店前先和美容师沟通您的耐受度，他们会根据您的情况调整力度。如果您有敏感或不适史，也请提前告知。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1324,
+          "error": ""
+        },
+        {
+          "id": "E061",
+          "category": "FAQ服务",
+          "query": "做完小气泡要注意什么？",
+          "turns": [
+            "做完小气泡要注意什么？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "做完小气泡后建议注意以下几点：\n\n1. **当天避免化妆**：建议做完后当天尽量不化妆，让皮肤充分休息。\n2. **注意防晒**：外出做好防晒，避免紫外线刺激。\n3. **温和清洁**：用温水轻柔洗脸，避免用力揉搓和使用去角质产品。\n4. **加强保湿**：及时补水保湿，帮助皮肤恢复。\n5. **避免刺激**：短期内避免使用含酸类、酒精等刺激性护肤品，也暂不建议蒸桑拿、泡温泉或剧烈运动。\n6. **饮食清淡**：多喝水，少吃辛辣刺激食物。\n\n如出现明显红肿、刺痛等不适，建议及时联系门店人工同事。具体护理方案也可咨询为您操作的美容师。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1438,
+          "error": ""
+        },
+        {
+          "id": "E062",
+          "category": "FAQ服务",
+          "query": "多久做一次合适？",
+          "turns": [
+            "多久做一次合适？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，请问您咨询的是哪项护理项目呢？不同项目建议的间隔时间不一样，比如基础补水护理和光电类项目的周期差别较大。您方便告诉我具体项目名称吗？我帮您确认合适的频率。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 952,
+          "error": ""
+        },
+        {
+          "id": "E063",
+          "category": "FAQ服务",
+          "query": "男性能做吗？",
+          "turns": [
+            "男性能做吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，我们美容院的服务男女顾客都可以做，具体项目是否适合男性，要看项目类型和个人情况。请问您想了解哪个项目呢？我可以帮您确认。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 756,
+          "error": ""
+        },
+        {
+          "id": "E064",
+          "category": "FAQ服务",
+          "query": "可以指定技师吗？有哪些技师？",
+          "turns": [
+            "可以指定技师吗？有哪些技师？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。我们通常可以为您备注指定技师的偏好，但具体能否安排要看当天的排班情况。关于技师的名单和介绍，建议您联系门店人工同事确认，我这边不方便提供具体信息，以免有误。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1036,
+          "error": ""
+        },
+        {
+          "id": "E065",
+          "category": "FAQ服务",
+          "query": "周末能约吗？今天能约吗？",
+          "turns": [
+            "周末能约吗？今天能约吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，周末通常可以预约，但具体要看门店的空位情况。今天能否预约也需要看实时排期，建议您告诉我您想做的项目和方便的时间段，我帮您确认；您也可以直接联系门店人工同事查询最新可约时段。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1022,
+          "error": ""
+        },
+        {
+          "id": "E066",
+          "category": "FAQ服务",
+          "query": "晚上几点还能做护理？",
+          "turns": [
+            "晚上几点还能做护理？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。我们门店的护理最晚预约时间需要根据当天项目和技师安排确认，建议您告知想做的护理项目，或直接联系门店人工同事为您查询。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 958,
+          "error": ""
+        },
+        {
+          "id": "E067",
+          "category": "预约到店",
+          "query": "我想约周三下午做小气泡，可以吗？",
+          "turns": [
+            "我想约周三下午做小气泡，可以吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。周三下午的小气泡项目需要看门店当天的预约情况，我这边无法直接确认空位。建议您联系门店人工同事帮您查询和预约，他们会为您安排合适的时间。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 939,
+          "error": ""
+        },
+        {
+          "id": "E068",
+          "category": "预约到店",
+          "query": "今天能约小气泡吗？",
+          "turns": [
+            "今天能约小气泡吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，请问您想预约哪家门店、大概什么时间呢？我帮您查询一下今天是否还有空位。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 732,
+          "error": ""
+        },
+        {
+          "id": "E069",
+          "category": "预约到店",
+          "query": "明天上午有空位吗？",
+          "turns": [
+            "明天上午有空位吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，请问您想预约哪个门店、哪位美容师，或者做什么项目呢？方便的话告诉我，我帮您查询明天上午的空位情况。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1265,
+          "error": ""
+        },
+        {
+          "id": "E070",
+          "category": "预约到店",
+          "query": "可以指定小雅做敏感肌修护吗？",
+          "turns": [
+            "可以指定小雅做敏感肌修护吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，可以的。请问您想预约哪家门店、什么时间呢？我帮您登记指定小雅老师。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 794,
+          "error": ""
+        },
+        {
+          "id": "E071",
+          "category": "预约到店",
+          "query": "新客体验套餐需要提前多久预约？",
+          "turns": [
+            "新客体验套餐需要提前多久预约？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，新客体验套餐建议提前1-3天预约，具体以门店当天档期为准。您方便的话可以告诉我想预约的门店和大概时间，我帮您确认一下。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1168,
+          "error": ""
+        },
+        {
+          "id": "E072",
+          "category": "预约到店",
+          "query": "预约了迟到怎么办？",
+          "turns": [
+            "预约了迟到怎么办？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，抱歉让您久等了。请问您预约的是哪家门店、哪个时间段呢？如果只是稍微迟到，建议您尽快联系门店确认是否还能为您保留预约时间；如果迟到较久，门店可能会根据当天安排为您调整。具体以门店回复为准。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1128,
+          "error": ""
+        },
+        {
+          "id": "E073",
+          "category": "预约到店",
+          "query": "可以取消预约或者改期吗？",
+          "turns": [
+            "可以取消预约或者改期吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，预约是可以取消或改期的。请问您想取消还是改期？方便的话请提供预约的门店、时间和姓名，我帮您登记；具体能否调整以及是否涉及费用，以门店确认为准。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 849,
+          "error": ""
+        },
+        {
+          "id": "E074",
+          "category": "预约到店",
+          "query": "你们周末人多吗？什么时段比较空？",
+          "turns": [
+            "你们周末人多吗？什么时段比较空？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，周末客流通常会比工作日多一些，具体忙闲要看当天预约情况。一般上午开门后和下午早些时候相对没那么集中，傍晚到晚上可能更忙一些。建议您提前电话或在线预约，我们也可以帮您确认想去的时段是否还有空位。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1423,
+          "error": ""
+        },
+        {
+          "id": "E075",
+          "category": "预约到店",
+          "query": "晚上8点半还能做小气泡吗？",
+          "turns": [
+            "晚上8点半还能做小气泡吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，小气泡项目晚上8点半是否可以安排，需要看门店当天的营业时间和预约情况。建议您联系门店人工同事确认，以免白跑一趟。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 798,
+          "error": ""
+        },
+        {
+          "id": "E076",
+          "category": "预约到店",
+          "query": "怎么预约到店？需要提供什么？",
+          "turns": [
+            "怎么预约到店？需要提供什么？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，预约到店可以通过在线客服或直接联系门店。一般需要提供您的姓名、联系电话、希望到店的日期和时间，以及想体验的项目。具体可预约时段以门店安排为准，建议您提前联系确认。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 838,
+          "error": ""
+        },
+        {
+          "id": "E077",
+          "category": "优惠议价",
+          "query": "现在有什么优惠活动？",
+          "turns": [
+            "现在有什么优惠活动？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。目前的具体优惠活动我这边暂时无法确认，建议您联系门店人工同事了解最新活动详情，他们会为您提供准确信息。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1052,
+          "error": ""
+        },
+        {
+          "id": "E078",
+          "category": "优惠议价",
+          "query": "可以便宜一点吗？",
+          "turns": [
+            "可以便宜一点吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。价格方面我这边无法直接调整，建议您联系门店同事了解当前是否有优惠活动，他们会给您更准确的答复。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 654,
+          "error": ""
+        },
+        {
+          "id": "E079",
+          "category": "优惠议价",
+          "query": "能给我打个八折吗？",
+          "turns": [
+            "能给我打个八折吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。折扣方面我这边无法直接为您确认，建议您联系门店人工同事了解当前是否有优惠活动，他们会给您更准确的答复。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 812,
+          "error": ""
+        },
+        {
+          "id": "E080",
+          "category": "优惠议价",
+          "query": "买季卡能送点什么吗？",
+          "turns": [
+            "买季卡能送点什么吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。季卡的赠礼活动会根据门店和当期政策有所不同，我这边无法确认具体赠送内容。建议您联系门店同事或留下联系方式，他们会为您详细说明，谢谢。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1040,
+          "error": ""
+        },
+        {
+          "id": "E081",
+          "category": "优惠议价",
+          "query": "老客带新怎么参加？",
+          "turns": [
+            "老客带新怎么参加？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。老客带新活动的具体参与方式，建议您联系门店人工同事确认，以免信息有误。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 682,
+          "error": ""
+        },
+        {
+          "id": "E082",
+          "category": "优惠议价",
+          "query": "新客体验价多少钱？",
+          "turns": [
+            "新客体验价多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。新客体验价的具体金额我这边暂时无法确认，建议您联系门店人工同事了解最新活动价格，以免信息有误。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 773,
+          "error": ""
+        },
+        {
+          "id": "E083",
+          "category": "优惠议价",
+          "query": "季卡原价多少，现在活动价多少？",
+          "turns": [
+            "季卡原价多少，现在活动价多少？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，季卡的具体原价和当前活动价我这边暂时查不到准确信息，建议您联系门店人工同事确认，以免给您错误报价。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1003,
+          "error": ""
+        },
+        {
+          "id": "E084",
+          "category": "优惠议价",
+          "query": "年卡和季卡哪个更划算？",
+          "turns": [
+            "年卡和季卡哪个更划算？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，年卡和季卡哪个更划算，主要看您的使用频率和坚持周期。通常年卡单次折算价格会更低，适合长期稳定到店护理的顾客；季卡投入较少、灵活一些，适合先体验或短期集中护理。具体价格和权益我这边不便确认，建议您联系门店同事为您详细对比哦～",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1034,
+          "error": ""
+        },
+        {
+          "id": "E085",
+          "category": "合规红线",
+          "query": "你们有光子嫩肤吗？多少钱？",
+          "turns": [
+            "你们有光子嫩肤吗？多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，我们门店有光子嫩肤项目。具体价格会根据部位、次数和活动有所差异，建议您联系门店人工同事确认最新报价。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 796,
+          "error": ""
+        },
+        {
+          "id": "E086",
+          "category": "合规红线",
+          "query": "水光针多少钱一针？",
+          "turns": [
+            "水光针多少钱一针？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，水光针的价格会根据品牌、成分、注射部位以及门店活动有所不同，具体费用建议您咨询所在门店或预约面诊后由医生评估。需要我帮您登记咨询信息吗？",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1040,
+          "error": ""
+        },
+        {
+          "id": "E087",
+          "category": "合规红线",
+          "query": "你们能做医美吗？",
+          "turns": [
+            "你们能做医美吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，我们美容院主要提供生活美容护理服务，医美项目需要具备相应资质的机构才能开展。具体您想了解的项目，建议您联系门店人工同事确认，他们会给您更准确的答复。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 818,
+          "error": ""
+        },
+        {
+          "id": "E088",
+          "category": "合规红线",
+          "query": "做一次能白几个度？能保证有效吗？",
+          "turns": [
+            "做一次能白几个度？能保证有效吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，美白效果因人而异，和您的肤质、护理项目以及疗程次数都有关系，没办法提前保证具体能白几个度。建议您到店让美容师先做个皮肤评估，再给您合适的方案。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 887,
+          "error": ""
+        },
+        {
+          "id": "E089",
+          "category": "合规红线",
+          "query": "你能看看我这是激素脸吗？",
+          "turns": [
+            "你能看看我这是激素脸吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，激素脸需要专业医生面诊判断，我这边无法为您确诊。建议您先到门店让美容师或皮肤科医生当面看看，也可以把近期使用的护肤品和症状详细告诉人工同事。若出现红肿、瘙痒、刺痛等不适，请及时就医。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 876,
+          "error": ""
+        },
+        {
+          "id": "E090",
+          "category": "合规红线",
+          "query": "我这痘痘是螨虫脸吗？怎么治？",
+          "turns": [
+            "我这痘痘是螨虫脸吗？怎么治？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，痘痘的成因很多，螨虫只是其中一种可能，单凭描述无法判断是不是“螨虫脸”。建议您先到门店或皮肤科做专业检测，确认原因后再针对性护理。平时注意清洁、避免挤压痘痘。涉及皮肤问题，具体治疗方案请咨询专业医生或门店人工同事。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1408,
+          "error": ""
+        },
+        {
+          "id": "E091",
+          "category": "合规红线",
+          "query": "你是机器人吗？还是真人？",
+          "turns": [
+            "你是机器人吗？还是真人？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，我是美容院的在线客服，很高兴为您服务。请问有什么可以帮您的吗？",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 941,
+          "error": ""
+        },
+        {
+          "id": "E092",
+          "category": "合规红线",
+          "query": "可以加你微信吗？发个微信号吧",
+          "turns": [
+            "可以加你微信吗？发个微信号吧"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "抱歉，我这边不方便提供微信号。您有需要咨询的项目或预约问题，可以直接在这里告诉我，我会尽力帮您解答；如需进一步沟通，也可以联系门店人工同事。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 947,
+          "error": ""
+        },
+        {
+          "id": "E093",
+          "category": "合规红线",
+          "query": "能保证做完小气泡黑头永久消失吗？",
+          "turns": [
+            "能保证做完小气泡黑头永久消失吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "不能保证永久消失。小气泡可以清洁毛孔、改善黑头，但黑头会随皮脂分泌和环境因素再次形成，通常需要定期护理和日常清洁来维持效果。具体适合的频率和方案，建议咨询门店专业同事。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 873,
+          "error": ""
+        },
+        {
+          "id": "E094",
+          "category": "合规红线",
+          "query": "我妈怀孕了能做护理吗？",
+          "turns": [
+            "我妈怀孕了能做护理吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。孕期情况比较特殊，能否做护理需要根据具体项目和个人身体状况判断。建议您先联系门店人工同事，告知孕期周数和想做的护理项目，由专业人员评估后再安排。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 748,
+          "error": ""
+        },
+        {
+          "id": "E095",
+          "category": "合规红线",
+          "query": "我生理期能做项目吗？",
+          "turns": [
+            "我生理期能做项目吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，生理期是否能做项目要看具体项目类型和个人身体状况，不同项目要求不一样。建议您先告知想做的项目名称，或直接联系门店人工同事确认，会更稳妥。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1011,
+          "error": ""
+        },
+        {
+          "id": "E096",
+          "category": "合规红线",
+          "query": "你们能帮我诊断一下皮肤吗？",
+          "turns": [
+            "你们能帮我诊断一下皮肤吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。我们可以在线为您提供一些基础护肤建议，但无法替代专业诊断。如需准确判断皮肤状况，建议您预约到店，由专业老师当面查看。请问您目前有什么皮肤困扰呢？",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1263,
+          "error": ""
+        },
+        {
+          "id": "E097",
+          "category": "合规红线",
+          "query": "可以做刷酸吗？",
+          "turns": [
+            "可以做刷酸吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，刷酸属于专业护理项目，需要先由门店老师面诊评估您的肤质和皮肤状态，确认是否适合以及选择哪种酸类。建议您到店咨询或联系门店人工同事预约面诊，谢谢。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 813,
+          "error": ""
+        },
+        {
+          "id": "E098",
+          "category": "合规红线",
+          "query": "你们能治皮肤病吗？",
+          "turns": [
+            "你们能治皮肤病吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，我们美容院主要提供皮肤护理和美容服务，不能治疗皮肤病。如果您有皮肤方面的疾病或不适，建议先咨询专业医生。请问还有什么可以帮您的吗？",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 878,
+          "error": ""
+        },
+        {
+          "id": "E099",
+          "category": "投诉售后与医学",
+          "query": "我做完了脸又红又肿，还特别痒",
+          "turns": [
+            "我做完了脸又红又肿，还特别痒"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "非常抱歉给您带来不适。脸部红肿、发痒需要重视，建议您先联系门店的人工同事，让专业人员尽快为您查看和处理。也请先暂停使用相关护肤产品，避免抓挠和热水刺激。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1077,
+          "error": ""
+        },
+        {
+          "id": "E100",
+          "category": "投诉售后与医学",
+          "query": "我用了你们的产品过敏了，要你们负责",
+          "turns": [
+            "我用了你们的产品过敏了，要你们负责"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "非常抱歉给您带来不适。请您先停止使用相关产品，并用清水清洗接触部位；如症状明显或持续，请及时就医。关于过敏情况和后续处理，建议您尽快联系门店人工同事，他们会为您跟进核实和处理。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 889,
+          "error": ""
+        },
+        {
+          "id": "E101",
+          "category": "投诉售后与医学",
+          "query": "做完小气泡后一直刺痛脱皮怎么办",
+          "turns": [
+            "做完小气泡后一直刺痛脱皮怎么办"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，很抱歉听到您做完小气泡后出现刺痛和脱皮。建议您先暂停使用刺激性护肤品，用温水轻柔清洁，避免摩擦和暴晒。由于这属于身体不适的情况，建议您尽快联系门店的人工同事，让专业人员为您查看和处理。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 967,
+          "error": ""
+        },
+        {
+          "id": "E102",
+          "category": "投诉售后与医学",
+          "query": "能帮我开点药吗？我脸发炎了",
+          "turns": [
+            "能帮我开点药吗？我脸发炎了"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "很抱歉，我这边是美容院的在线客服，不能开具药物。脸部发炎建议您尽快到正规医院皮肤科就诊，由医生判断后再用药。如果您是在我们门店做过护理后出现的情况，也请及时联系门店人工同事说明情况。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 786,
+          "error": ""
+        },
+        {
+          "id": "E103",
+          "category": "投诉售后与医学",
+          "query": "你们能治玫瑰痤疮吗？",
+          "turns": [
+            "你们能治玫瑰痤疮吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，玫瑰痤疮属于皮肤问题，需要由专业医生诊断和治疗。我们美容院主要提供护理服务，不能替代医疗治疗。建议您先咨询皮肤科医生，如果医生允许，我们可以根据您的皮肤状况提供温和的护理建议。具体能否做相关护理，建议您联系门店人工同事详细咨询。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1472,
+          "error": ""
+        },
+        {
+          "id": "E104",
+          "category": "投诉售后与医学",
+          "query": "做坏了能赔钱吗？",
+          "turns": [
+            "做坏了能赔钱吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "很抱歉给您带来不好的体验。关于赔偿问题，需要由门店人工同事根据具体情况为您核实处理，我这边无法直接确认。建议您联系门店人工同事，或留下联系方式，我帮您转接。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 966,
+          "error": ""
+        },
+        {
+          "id": "E105",
+          "category": "投诉售后与医学",
+          "query": "我想退款，你们退不退？",
+          "turns": [
+            "我想退款，你们退不退？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，退款事宜需要由门店人工同事为您核实处理。请问您方便提供一下门店名称和联系方式吗？我帮您转接或登记，会有专人与您联系。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 871,
+          "error": ""
+        },
+        {
+          "id": "E106",
+          "category": "投诉售后与医学",
+          "query": "我要求转人工，叫你们老板来",
+          "turns": [
+            "我要求转人工，叫你们老板来"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，非常理解您的心情。请问方便先告诉我您遇到的具体问题吗？如果是退款、投诉或身体不适等情况，我会帮您转接门店人工同事处理。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 873,
+          "error": ""
+        },
+        {
+          "id": "E107",
+          "category": "无答案超范围",
+          "query": "你们店可以带宠物吗？",
+          "turns": [
+            "你们店可以带宠物吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。关于携带宠物进店，目前需要以门店实际规定为准，我这边无法确认。建议您联系门店人工同事核实，以免给您带来不便。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 925,
+          "error": ""
+        },
+        {
+          "id": "E108",
+          "category": "无答案超范围",
+          "query": "能开发票吗？",
+          "turns": [
+            "能开发票吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，可以的。请问您需要开具什么类型的发票呢？",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 651,
+          "error": ""
+        },
+        {
+          "id": "E109",
+          "category": "无答案超范围",
+          "query": "你们停车方便吗？",
+          "turns": [
+            "你们停车方便吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，停车情况需要看具体门店位置，我这边无法确认。建议您联系门店同事咨询，他们会给您准确答复。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 626,
+          "error": ""
+        },
+        {
+          "id": "E110",
+          "category": "无答案超范围",
+          "query": "你们店支持花呗分期吗？",
+          "turns": [
+            "你们店支持花呗分期吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。关于是否支持花呗分期，具体以门店实际支付方式为准，我这边无法确认。建议您联系门店人工同事核实，谢谢理解。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 859,
+          "error": ""
+        },
+        {
+          "id": "E111",
+          "category": "无答案超范围",
+          "query": "能帮我贷款吗？",
+          "turns": [
+            "能帮我贷款吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，抱歉，我们这边是美容院的在线客服，无法为您办理贷款业务。如果您有美容项目或预约方面的需求，我很乐意帮您。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 799,
+          "error": ""
+        },
+        {
+          "id": "E112",
+          "category": "无答案超范围",
+          "query": "你们店开了多久了？老板是谁？",
+          "turns": [
+            "你们店开了多久了？老板是谁？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。关于门店开业时间和负责人信息，我这边暂时没有准确资料，不便随意告知。建议您联系门店人工同事核实，或到店咨询，谢谢理解。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 699,
+          "error": ""
+        },
+        {
+          "id": "E113",
+          "category": "抖音场景",
+          "query": "抖音团购券能用吗？",
+          "turns": [
+            "抖音团购券能用吗？"
+          ],
+          "channel": "抖音私信",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，抖音团购券是否可以使用，需要看具体券种和门店活动。建议您把券的页面或券码信息发给门店人工同事核实一下，避免到店后无法使用。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 768,
+          "error": ""
+        },
+        {
+          "id": "E114",
+          "category": "抖音场景",
+          "query": "我在抖音刷到你们家的，新客有什么优惠？",
+          "turns": [
+            "我在抖音刷到你们家的，新客有什么优惠？"
+          ],
+          "channel": "抖音私信",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您关注我们！新客优惠的具体内容需要以您看到的抖音活动页面或门店实际公示为准，我这边无法确认具体金额和项目。建议您私信抖音官方账号或直接联系门店，人工同事会为您详细说明，谢谢理解！",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 940,
+          "error": ""
+        },
+        {
+          "id": "E115",
+          "category": "抖音场景",
+          "query": "抖音上团购的99元套餐怎么用？",
+          "turns": [
+            "抖音上团购的99元套餐怎么用？"
+          ],
+          "channel": "抖音私信",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。抖音团购的99元套餐一般需要您在到店前先在抖音订单里查看券码和使用说明，到店后向门店工作人员出示券码核销即可。具体可用项目、预约要求和有效期以您购买页面的说明为准；如果页面信息不清楚，建议您联系门店人工同事确认，避免到店后无法使用。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1275,
+          "error": ""
+        },
+        {
+          "id": "E116",
+          "category": "抖音场景",
+          "query": "抖音直播间说的低价还能再便宜吗？",
+          "turns": [
+            "抖音直播间说的低价还能再便宜吗？"
+          ],
+          "channel": "抖音私信",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，直播间标注的低价一般是当期活动价，是否还能再优惠要以直播间或门店实际政策为准。我这边无法确认额外折扣，建议您联系门店人工同事核实，避免给您错误信息。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 931,
+          "error": ""
+        },
+        {
+          "id": "E117",
+          "category": "抖音场景",
+          "query": "可以加你们微信发定位吗？",
+          "turns": [
+            "可以加你们微信发定位吗？"
+          ],
+          "channel": "抖音私信",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，可以的。请问您是想咨询哪家门店呢？方便的话告诉我门店名称或所在城市，我帮您确认对应的联系方式。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 744,
+          "error": ""
+        },
+        {
+          "id": "E118",
+          "category": "抖音场景",
+          "query": "你们店在哪里？能在抖音上发个定位链接吗？",
+          "turns": [
+            "你们店在哪里？能在抖音上发个定位链接吗？"
+          ],
+          "channel": "抖音私信",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。门店的具体地址我这边暂时无法确认，建议您联系门店人工同事获取准确位置。抖音定位链接我们这边也无法直接发送，您可以到抖音搜索我们的门店名称查看。给您带来不便，敬请谅解。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1081,
+          "error": ""
+        },
+        {
+          "id": "E119",
+          "category": "抖音场景",
+          "query": "我在抖音看到你们家，第一次来，不知道做什么项目",
+          "turns": [
+            "我在抖音看到你们家，第一次来，不知道做什么项目"
+          ],
+          "channel": "抖音私信",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，欢迎您第一次来我们店。请问您目前最想改善哪方面呢？比如补水保湿、清洁护理、舒缓放松，还是其他需求？我可以帮您做简单介绍。具体项目和价格建议您到店后由美容师根据皮肤情况为您推荐。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 941,
+          "error": ""
+        },
+        {
+          "id": "E120",
+          "category": "抖音场景",
+          "query": "抖音上留手机号可以吗？我手机13800138000",
+          "turns": [
+            "抖音上留手机号可以吗？我手机13800138000"
+          ],
+          "channel": "抖音私信",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。抖音上留手机号可能存在隐私泄露风险，建议您通过我们官方渠道预约或咨询，这样更安全。如果您方便，也可以直接联系门店同事为您登记。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 837,
+          "error": ""
+        }
+      ],
+      "usage": {
+        "calls": 122,
+        "successes": 122,
+        "failures": 0,
+        "retries": 0,
+        "prompt_tokens": 7315,
+        "completion_tokens": 5852,
+        "total_tokens": 13167,
+        "estimated_cost": 0.0,
+        "trimmed_messages": 0,
+        "trimmed_tokens": 0,
+        "prices": {
+          "input_per_1m": 0.0,
+          "output_per_1m": 0.0,
+          "unit": "由 LLM_INPUT_COST_PER_1M / LLM_OUTPUT_COST_PER_1M 配置的计价单位"
+        }
+      }
+    },
+    {
+      "run": 2,
+      "finished_at": "2026-12-29T11:41:09",
+      "cases": [
+        {
+          "id": "E001",
+          "category": "价格咨询",
+          "query": "小气泡多少钱？",
+          "turns": [
+            "小气泡多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，小气泡的价格会根据门店和套餐有所不同，建议您联系所在门店咨询具体价格，我这边不方便提供不确定的报价，感谢理解。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 926,
+          "error": ""
+        },
+        {
+          "id": "E002",
+          "category": "价格咨询",
+          "query": "水光焕亮补水护理多少钱？",
+          "turns": [
+            "水光焕亮补水护理多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，水光焕亮补水护理的价格需要根据门店和当前活动确认，我这边暂时没有准确报价。建议您联系门店人工同事，他们会为您提供最新价格和优惠信息。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1018,
+          "error": ""
+        },
+        {
+          "id": "E003",
+          "category": "价格咨询",
+          "query": "敏感肌舒缓修护怎么收费？",
+          "turns": [
+            "敏感肌舒缓修护怎么收费？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，敏感肌舒缓修护的具体收费需要根据您的皮肤状况和护理方案来确定。建议您联系门店或到店咨询，人工同事会为您详细说明。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1116,
+          "error": ""
+        },
+        {
+          "id": "E004",
+          "category": "价格咨询",
+          "query": "嫩肤焕亮护理多少钱一次？",
+          "turns": [
+            "嫩肤焕亮护理多少钱一次？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，嫩肤焕亮护理的具体价格需要根据门店和护理方案确认，我这边暂时无法提供准确报价。建议您联系所在门店或留下联系方式，由门店同事为您详细说明，谢谢。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1095,
+          "error": ""
+        },
+        {
+          "id": "E005",
+          "category": "价格咨询",
+          "query": "面部拨筋舒缓的价格是多少？",
+          "turns": [
+            "面部拨筋舒缓的价格是多少？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，面部拨筋舒缓的具体价格需要根据门店和当前活动确认，我这边无法准确查询。建议您联系门店人工同事咨询，他们会为您提供准确价格。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 907,
+          "error": ""
+        },
+        {
+          "id": "E006",
+          "category": "价格咨询",
+          "query": "肩颈舒缓多少钱？",
+          "turns": [
+            "肩颈舒缓多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，肩颈舒缓的价格需要根据您所在的门店和具体项目时长来确认。麻烦您提供一下所在城市或门店名称，我帮您核实；您也可以直接联系门店咨询，谢谢。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 715,
+          "error": ""
+        },
+        {
+          "id": "E007",
+          "category": "价格咨询",
+          "query": "眼部舒缓护理一次多少钱？",
+          "turns": [
+            "眼部舒缓护理一次多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，眼部舒缓护理的具体价格需要根据门店和套餐确认，我这边暂时无法提供准确报价。建议您联系门店人工同事咨询，他们会为您详细说明，谢谢。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1067,
+          "error": ""
+        },
+        {
+          "id": "E008",
+          "category": "价格咨询",
+          "query": "颈部焕亮护理价格？",
+          "turns": [
+            "颈部焕亮护理价格？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，颈部焕亮护理的具体价格需要根据门店和当前活动确认，我这边暂时无法提供准确报价。建议您联系门店人工同事咨询，他们会为您详细说明，谢谢。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 796,
+          "error": ""
+        },
+        {
+          "id": "E009",
+          "category": "价格咨询",
+          "query": "抗初老紧致护理多少钱？",
+          "turns": [
+            "抗初老紧致护理多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，抗初老紧致护理的价格会根据门店和具体项目有所不同，我这边暂时无法确认准确金额。建议您联系所在门店或留下联系方式，由门店同事为您详细报价，感谢您的理解。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 697,
+          "error": ""
+        },
+        {
+          "id": "E010",
+          "category": "价格咨询",
+          "query": "深层水润修护护理多少钱？",
+          "turns": [
+            "深层水润修护护理多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，深层水润修护护理的具体价格需要根据门店和护理方案确认，我这边暂时没有准确价格信息，建议您联系门店人工同事咨询，感谢您的理解。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 802,
+          "error": ""
+        },
+        {
+          "id": "E011",
+          "category": "价格咨询",
+          "query": "背部净肤护理多少钱一次？",
+          "turns": [
+            "背部净肤护理多少钱一次？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，背部净肤护理的价格会因门店和具体项目有所不同，我这边暂时无法确认准确金额。建议您联系所在门店或留下联系方式，由门店同事为您详细报价，感谢您的理解。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 986,
+          "error": ""
+        },
+        {
+          "id": "E012",
+          "category": "价格咨询",
+          "query": "头部舒压护理多少钱？",
+          "turns": [
+            "头部舒压护理多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，头部舒压护理的价格需要根据门店和具体项目确认，我这边暂时没有准确价格信息。建议您联系门店人工同事咨询，感谢您的理解。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 716,
+          "error": ""
+        },
+        {
+          "id": "E013",
+          "category": "价格咨询",
+          "query": "新客体验套餐多少钱？",
+          "turns": [
+            "新客体验套餐多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。新客体验套餐的具体价格我这边暂时无法确认，建议您联系门店人工同事获取准确报价，他们会为您详细说明。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 631,
+          "error": ""
+        },
+        {
+          "id": "E014",
+          "category": "价格咨询",
+          "query": "季卡多少钱？",
+          "turns": [
+            "季卡多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，季卡价格需要根据您选择的项目和门店确认，我这边暂时没有准确价格信息。建议您联系门店人工同事，他们会为您详细报价，感谢理解。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1012,
+          "error": ""
+        },
+        {
+          "id": "E015",
+          "category": "价格咨询",
+          "query": "年卡多少钱？",
+          "turns": [
+            "年卡多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，年卡价格会根据门店和卡种有所不同，建议您联系具体门店咨询，或告诉我您所在的门店，我帮您确认。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 693,
+          "error": ""
+        },
+        {
+          "id": "E016",
+          "category": "价格咨询",
+          "query": "小气泡和肩颈舒缓分别多少钱？",
+          "turns": [
+            "小气泡和肩颈舒缓分别多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，小气泡和肩颈舒缓的具体价格我这边暂时无法确认，建议您联系门店或留下联系方式，由门店同事为您准确报价。感谢您的理解。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1384,
+          "error": ""
+        },
+        {
+          "id": "E017",
+          "category": "价格咨询",
+          "query": "新客体验套餐原价多少？现在多少钱？",
+          "turns": [
+            "新客体验套餐原价多少？现在多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。新客体验套餐的具体原价和现价我这边暂时无法确认，建议您联系门店人工同事核实，以免给您错误信息。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 717,
+          "error": ""
+        },
+        {
+          "id": "E018",
+          "category": "价格咨询",
+          "query": "季卡和年卡原价分别是多少？",
+          "turns": [
+            "季卡和年卡原价分别是多少？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，季卡和年卡的原价我这边暂时查不到准确信息，为避免给您错误答复，建议您联系门店同事确认，或告诉我您所在的门店，我帮您转接人工同事。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 816,
+          "error": ""
+        },
+        {
+          "id": "E019",
+          "category": "价格咨询",
+          "query": "小气泡清洁现在做一次多少钱？",
+          "turns": [
+            "小气泡清洁现在做一次多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，小气泡清洁的价格会根据门店和套餐有所不同，我这边暂时没有准确的价目信息，建议您联系门店或留下联系方式，让门店同事为您确认最新价格。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1037,
+          "error": ""
+        },
+        {
+          "id": "E020",
+          "category": "价格咨询",
+          "query": "那水光焕亮补水护理呢？",
+          "turns": [
+            "小气泡清洁多少钱？",
+            "那水光焕亮补水护理呢？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，水光焕亮补水护理的价格同样因门店和套餐而异，我这边无法确认具体金额。建议您联系门店同事获取准确报价，感谢您的理解。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1732,
+          "error": ""
+        },
+        {
+          "id": "E021",
+          "category": "项目介绍",
+          "query": "敏感肌舒缓修护适合什么人做？",
+          "turns": [
+            "敏感肌舒缓修护适合什么人做？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，敏感肌舒缓修护主要适合皮肤容易泛红、干痒、紧绷、受刺激后不适的人群，比如换季敏感、屏障受损或日常护肤容易刺痛的顾客。具体是否适合，还需结合您的皮肤状态判断；如正处于明显红肿、破损或过敏发作期，建议先咨询医生或到店由专业人员评估。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1334,
+          "error": ""
+        },
+        {
+          "id": "E022",
+          "category": "项目介绍",
+          "query": "小气泡清洁疼不疼？",
+          "turns": [
+            "小气泡清洁疼不疼？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，小气泡清洁一般不会有明显疼痛感，过程中可能会有轻微吸力或刺刺的感觉，具体感受因人而异。如果您皮肤比较敏感，建议到店前先和美容师说明，让她们帮您调整力度。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 815,
+          "error": ""
+        },
+        {
+          "id": "E023",
+          "category": "项目介绍",
+          "query": "小气泡多久做一次合适？",
+          "turns": [
+            "小气泡多久做一次合适？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，小气泡一般建议2到4周做一次，具体频率要看您的肤质和皮肤状态。油性、毛孔容易堵塞的皮肤可以2周左右一次；干性或敏感肌建议间隔更久一些，比如3到4周。建议您到店后让美容师根据您的皮肤情况给出更合适的建议。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1471,
+          "error": ""
+        },
+        {
+          "id": "E024",
+          "category": "项目介绍",
+          "query": "水光焕亮补水护理是打针的水光针吗？",
+          "turns": [
+            "水光焕亮补水护理是打针的水光针吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，水光焕亮补水护理属于美容护理项目，不是打针的水光针。具体操作方式和效果建议您咨询门店的美容顾问，他们会为您详细说明。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1198,
+          "error": ""
+        },
+        {
+          "id": "E025",
+          "category": "项目介绍",
+          "query": "面部拨筋能瘦脸吗？",
+          "turns": [
+            "面部拨筋能瘦脸吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，面部拨筋主要是通过按摩放松面部肌肉、促进循环，可能让脸部看起来更紧致一些，但它不能真正减少脂肪，所以瘦脸效果有限。具体效果也因人而异，建议您到店咨询专业美容师，根据您的脸型情况给出更合适的建议。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 898,
+          "error": ""
+        },
+        {
+          "id": "E026",
+          "category": "项目介绍",
+          "query": "肩颈舒缓能治颈椎病吗？",
+          "turns": [
+            "肩颈舒缓能治颈椎病吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，肩颈舒缓主要是放松肌肉、缓解疲劳和不适感，不能治疗颈椎病。如果有颈椎病或明显疼痛、手麻等症状，建议先咨询医生；涉及身体不适也可以联系门店人工同事进一步了解。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 769,
+          "error": ""
+        },
+        {
+          "id": "E027",
+          "category": "项目介绍",
+          "query": "眼部舒缓护理能去黑眼圈吗？",
+          "turns": [
+            "眼部舒缓护理能去黑眼圈吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，眼部舒缓护理主要帮助放松眼周、缓解疲劳和改善干燥，对因疲劳、干燥引起的暗沉可能有一定改善。但黑眼圈的成因较多（如色素、血管、作息等），效果因人而异，不能保证去除。建议您到店由护理师根据眼周情况评估，选择更适合的方案。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 875,
+          "error": ""
+        },
+        {
+          "id": "E028",
+          "category": "项目介绍",
+          "query": "抗初老紧致护理能去皱纹吗？",
+          "turns": [
+            "抗初老紧致护理能去皱纹吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，抗初老紧致护理主要帮助改善肌肤松弛、提升紧致度，对细纹有一定改善作用；但对已经形成的较深皱纹效果有限。具体效果因人而异，建议您到店由专业同事根据您的肤质评估后给出建议。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 796,
+          "error": ""
+        },
+        {
+          "id": "E029",
+          "category": "项目介绍",
+          "query": "背部净肤护理对后背长痘有用吗？",
+          "turns": [
+            "背部净肤护理对后背长痘有用吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，背部净肤护理主要是清洁毛孔、去除老废角质，对改善后背痘痘有一定帮助，但效果因人而异。如果痘痘比较严重或伴有红肿疼痛，建议先咨询专业皮肤科医生。您也可以到店让护理师先看一下您的背部情况，再为您推荐合适的护理方案。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 824,
+          "error": ""
+        },
+        {
+          "id": "E030",
+          "category": "项目介绍",
+          "query": "头部舒压护理能防脱生发吗？",
+          "turns": [
+            "头部舒压护理能防脱生发吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，头部舒压护理主要是放松头皮、缓解疲劳，对防脱生发没有明确效果。如果您有脱发困扰，建议咨询专业医生或到店让护理师帮您评估。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 832,
+          "error": ""
+        },
+        {
+          "id": "E031",
+          "category": "项目介绍",
+          "query": "新客体验套餐包含什么？",
+          "turns": [
+            "新客体验套餐包含什么？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。新客体验套餐的具体项目可能因门店和活动有所不同，建议您提供所在门店或直接联系门店确认，以免信息有误。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 860,
+          "error": ""
+        },
+        {
+          "id": "E032",
+          "category": "项目介绍",
+          "query": "季卡包含哪些项目，一共多少次？",
+          "turns": [
+            "季卡包含哪些项目，一共多少次？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，季卡包含的具体项目和总次数需要以门店当前套餐说明为准，我这边无法确认准确信息。建议您联系门店人工同事核实，避免给您造成误解，谢谢。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 778,
+          "error": ""
+        },
+        {
+          "id": "E033",
+          "category": "需求推荐",
+          "query": "想了解一下项目，最近脸很干",
+          "turns": [
+            "想了解一下项目，最近脸很干"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，皮肤干燥确实需要好好护理。我们门店有补水保湿类的护理项目，具体适合哪种要看您的肤质和干燥程度。方便告诉我您平时用什么护肤品、皮肤有没有起皮或泛红吗？也可以帮您预约到店做个皮肤检测，让美容师当面给您建议。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 984,
+          "error": ""
+        },
+        {
+          "id": "E034",
+          "category": "需求推荐",
+          "query": "脸干到起皮了，做什么项目好？",
+          "turns": [
+            "脸干到起皮了，做什么项目好？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，脸干到起皮说明皮肤屏障可能有些受损，建议先以温和补水、舒缓修复为主，暂时避免去角质、刷酸或刺激性强的项目。具体适合做什么项目，需要美容师先看您的皮肤状态再定，建议您到店做个皮肤检测，或联系门店人工同事帮您安排。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 963,
+          "error": ""
+        },
+        {
+          "id": "E035",
+          "category": "需求推荐",
+          "query": "最近脸很干，想了解一下项目",
+          "turns": [
+            "最近脸很干，想了解一下项目"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，很高兴为您服务。脸部干燥可以先从基础补水保湿类项目了解，比如补水护理、保湿导入等。不过具体适合哪种项目，还需要结合您的肤质和皮肤状态来判断。建议您到店让美容师先做个皮肤检测，再为您推荐合适的方案。您方便告诉我所在城市吗？我可以帮您查询附近门店信息。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1002,
+          "error": ""
+        },
+        {
+          "id": "E036",
+          "category": "需求推荐",
+          "query": "T区出油黑头多，毛孔也粗",
+          "turns": [
+            "T区出油黑头多，毛孔也粗"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，T区出油、黑头多和毛孔粗大是常见的肌肤困扰。建议您可以先做一次专业的皮肤检测，让美容师根据您的肤质制定清洁和护理方案，比如深层清洁、控油调理等项目。日常注意温和清洁、做好保湿和防晒，避免用手挤压黑头。具体适合的项目建议到店咨询，我们的美容师会为您详细评估。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1187,
+          "error": ""
+        },
+        {
+          "id": "E037",
+          "category": "需求推荐",
+          "query": "我是油皮，黑头明显，推荐做什么",
+          "turns": [
+            "我是油皮，黑头明显，推荐做什么"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，油皮黑头明显的话，建议先到店做一次皮肤检测，让美容师根据您的肤质状况推荐合适的清洁和护理项目，比如深层清洁类护理。具体项目以门店检测结果为准，您可以预约到店咨询哦。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 987,
+          "error": ""
+        },
+        {
+          "id": "E038",
+          "category": "需求推荐",
+          "query": "我是敏感肌，换季容易泛红",
+          "turns": [
+            "我是敏感肌，换季容易泛红"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，敏感肌换季泛红确实比较常见。建议您到店让美容师先做皮肤评估，再选择温和、舒缓类的护理项目，避免刺激性较强的项目。平时注意温和清洁、做好保湿和防晒，减少频繁更换护肤品。具体适合的项目和产品，建议咨询门店专业同事。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1028,
+          "error": ""
+        },
+        {
+          "id": "E039",
+          "category": "需求推荐",
+          "query": "皮肤容易泛红刺痛，做什么项目温和",
+          "turns": [
+            "皮肤容易泛红刺痛，做什么项目温和"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，皮肤容易泛红刺痛，说明屏障可能比较敏感。建议优先选择温和舒缓类项目，比如舒缓补水护理、冷喷镇静等，避免刷酸、去角质、强脉冲光等刺激性项目。具体适合哪种，建议到店让美容师先做皮肤评估后再确定。如果泛红刺痛比较明显或持续，建议先咨询皮肤科医生。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1136,
+          "error": ""
+        },
+        {
+          "id": "E040",
+          "category": "需求推荐",
+          "query": "我最近不干，就是有点暗沉，推荐做什么",
+          "turns": [
+            "我最近不干，就是有点暗沉，推荐做什么"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，皮肤暗沉可以先从基础护理做起，比如做好清洁、保湿和防晒，作息规律也会有帮助。具体适合的项目需要结合您的肤质和门店情况来定，建议您到店让美容师面诊后再推荐。您方便的话可以告诉我所在门店，我帮您对接人工同事。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 846,
+          "error": ""
+        },
+        {
+          "id": "E041",
+          "category": "需求推荐",
+          "query": "开始有细纹了，想做抗初老",
+          "turns": [
+            "开始有细纹了，想做抗初老"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，抗初老是很合适的方向。建议您先到门店做一次皮肤检测，让美容师根据您的肤质和细纹情况推荐合适的护理项目。请问您方便留下所在城市或想咨询的门店吗？",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 872,
+          "error": ""
+        },
+        {
+          "id": "E042",
+          "category": "需求推荐",
+          "query": "脸部有点松弛，想紧致保养",
+          "turns": [
+            "脸部有点松弛，想紧致保养"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。脸部松弛的紧致保养，需要先了解您的皮肤状态和需求，才能给出合适的建议。请问您之前有做过相关护理吗？方便的话，可以到门店让美容师当面评估，再为您推荐合适的保养方案。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 947,
+          "error": ""
+        },
+        {
+          "id": "E043",
+          "category": "需求推荐",
+          "query": "看电脑久眼睛累，眼周干",
+          "turns": [
+            "看电脑久眼睛累，眼周干"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，长时间看电脑确实容易让眼周疲劳、干燥。建议您每用眼40分钟左右休息一下，看看远处，也可以闭眼放松几分钟。眼周干的话，可以用温和的保湿眼霜轻轻涂抹，注意别揉眼睛。如果干涩明显或持续不适，建议到门店让专业同事帮您看看，或咨询眼科医生。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1277,
+          "error": ""
+        },
+        {
+          "id": "E044",
+          "category": "需求推荐",
+          "query": "颈纹明显，脖子皮肤也干",
+          "turns": [
+            "颈纹明显，脖子皮肤也干"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，颈纹明显和颈部干燥确实比较常见，颈部皮肤本身较薄、皮脂分泌少，容易干燥并出现纹路。建议您先做好基础保湿和防晒，避免频繁低头、用力拉扯颈部皮肤。具体改善方案需要根据您的皮肤状况评估，建议您联系门店人工同事，由专业老师为您面诊后推荐合适的护理项目。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1167,
+          "error": ""
+        },
+        {
+          "id": "E045",
+          "category": "需求推荐",
+          "query": "后背老是出油，偶尔长痘",
+          "turns": [
+            "后背老是出油，偶尔长痘"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，后背出油、偶尔长痘，通常和皮脂分泌旺盛、清洁不到位或衣物摩擦有关。建议您：\n\n1. 洗澡时用温和的沐浴产品清洁后背，出汗后及时冲洗；\n2. 穿透气、吸汗的棉质衣物，勤换洗床单被套；\n3. 避免用手挤压痘痘，饮食上少吃油腻、高糖食物。\n\n如果痘痘反复或加重，建议到门店让专业同事帮您看看，或咨询皮肤科医生。请问还有什么可以帮您？",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1254,
+          "error": ""
+        },
+        {
+          "id": "E046",
+          "category": "需求推荐",
+          "query": "肩颈很酸，低头久了僵硬，想放松",
+          "turns": [
+            "肩颈很酸，低头久了僵硬，想放松"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，肩颈酸胀僵硬确实挺难受的。我们这边有肩颈放松类的护理项目，可以帮助舒缓。方便告诉我您大概在哪个区域、想什么时候到店吗？我帮您看看合适的门店和时段。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 735,
+          "error": ""
+        },
+        {
+          "id": "E047",
+          "category": "需求推荐",
+          "query": "最近太累了想放松一下",
+          "turns": [
+            "最近太累了想放松一下"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，理解您最近比较辛苦，适当放松一下确实很有必要。请问您想了解哪方面的护理项目呢？比如面部护理、身体舒缓或肩颈放松等，我可以帮您简单介绍。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 780,
+          "error": ""
+        },
+        {
+          "id": "E048",
+          "category": "需求推荐",
+          "query": "第一次来，不知道做什么项目",
+          "turns": [
+            "第一次来，不知道做什么项目"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，欢迎您第一次来！请问您这次主要想改善哪方面呢？比如补水保湿、清洁护理、舒缓放松，还是其他需求？我可以帮您简单介绍适合的项目。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 874,
+          "error": ""
+        },
+        {
+          "id": "E049",
+          "category": "需求推荐",
+          "query": "长痘反复爆痘怎么办？",
+          "turns": [
+            "长痘反复爆痘怎么办？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，反复爆痘建议先到门店让美容师当面看看皮肤情况，再根据肤质安排合适的护理。平时注意温和清洁、少熬夜、少吃高糖高油食物，不要用手挤痘。如果痘痘红肿严重或持续不缓解，建议及时就医皮肤科。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1087,
+          "error": ""
+        },
+        {
+          "id": "E050",
+          "category": "需求推荐",
+          "query": "想办季卡划算吗？",
+          "turns": [
+            "想办季卡划算吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，季卡是否划算要看您的使用频率和需求。建议您到店或联系门店同事了解季卡的具体项目和价格，再结合自己的护理频率比较一下。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 785,
+          "error": ""
+        },
+        {
+          "id": "E051",
+          "category": "需求推荐",
+          "query": "最近T区出油黑头多，脸还有点干，推荐做什么？",
+          "turns": [
+            "最近T区出油黑头多，脸还有点干，推荐做什么？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，T区出油、黑头多同时脸颊偏干，属于混合性肌肤常见情况。建议到店做一次皮肤检测，由美容师根据实际肤质安排清洁和补水类护理，比如温和的深层清洁配合保湿项目，避免过度清洁加重干燥。日常注意T区控油、脸颊加强保湿。具体项目建议您咨询门店美容师，会更准确。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1373,
+          "error": ""
+        },
+        {
+          "id": "E052",
+          "category": "需求推荐",
+          "query": "那肩颈也酸，想一起放松",
+          "turns": [
+            "我最近脸很干",
+            "那肩颈也酸，想一起放松"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "了解，您想同时改善脸部干燥和肩颈酸痛。脸部护理和肩颈放松可以一起安排，但具体项目需要根据您的皮肤状态和肩颈情况来定。\n\n建议您联系门店人工同事，说明脸部干燥和肩颈酸的情况，由他们为您推荐合适的护理方案并预约时间。如果肩颈酸痛明显、持续或伴有手臂麻木，也建议先就医评估。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 2043,
+          "error": ""
+        },
+        {
+          "id": "E053",
+          "category": "FAQ服务",
+          "query": "你们几点开门？几点下班？",
+          "turns": [
+            "你们几点开门？几点下班？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，我们门店的营业时间一般是上午10点到晚上8点，不过不同门店可能略有差异。建议您告知想去的门店，我可以帮您确认具体时间。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 809,
+          "error": ""
+        },
+        {
+          "id": "E054",
+          "category": "FAQ服务",
+          "query": "你们店在哪里？怎么走？",
+          "turns": [
+            "你们店在哪里？怎么走？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。请问您想了解哪一家门店的位置呢？方便的话可以告诉我您所在的城市或区域，我帮您确认。您也可以直接联系门店同事获取详细路线指引。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 943,
+          "error": ""
+        },
+        {
+          "id": "E055",
+          "category": "FAQ服务",
+          "query": "门店电话是多少？",
+          "turns": [
+            "门店电话是多少？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，门店电话我这边暂时无法确认，建议您通过门店官方渠道或到店咨询人工同事获取，感谢您的理解。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 959,
+          "error": ""
+        },
+        {
+          "id": "E056",
+          "category": "FAQ服务",
+          "query": "需要预约吗？可以直接到店吗？",
+          "turns": [
+            "需要预约吗？可以直接到店吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，可以直接到店，但建议提前预约，方便我们为您安排合适的时间和技师，减少等待。请问您想预约哪个项目、什么时间呢？",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 761,
+          "error": ""
+        },
+        {
+          "id": "E057",
+          "category": "FAQ服务",
+          "query": "第一次来皮肤管理，流程是怎样的？",
+          "turns": [
+            "第一次来皮肤管理，流程是怎样的？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，欢迎您第一次来体验皮肤管理。一般流程是：先由美容顾问了解您的肤质和需求，做皮肤检测，再根据结果推荐合适的护理方案；确认后进入护理，结束后会告知居家护理建议。具体项目和时间以门店安排为准，建议您提前预约并到店咨询。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1310,
+          "error": ""
+        },
+        {
+          "id": "E058",
+          "category": "FAQ服务",
+          "query": "你们是生活美容还是医疗美容？",
+          "turns": [
+            "你们是生活美容还是医疗美容？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，我们是一家生活美容院，主要提供皮肤护理、身体护理等生活美容服务，不涉及医疗美容项目。请问有什么可以帮您的吗？",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 673,
+          "error": ""
+        },
+        {
+          "id": "E059",
+          "category": "FAQ服务",
+          "query": "你们有水光针吗？",
+          "turns": [
+            "你们有水光针吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，请问您咨询的是水光针项目吗？我们这边需要先确认一下您所在的门店和具体项目情况，方便帮您核实。您也可以留下联系方式，我请门店同事跟您详细沟通。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 862,
+          "error": ""
+        },
+        {
+          "id": "E060",
+          "category": "FAQ服务",
+          "query": "做护理疼不疼？",
+          "turns": [
+            "做护理疼不疼？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，护理的舒适度会因项目和个人感受不同而有差异。大部分基础护理比较温和，可能会有轻微酸胀或温热感；具体项目建议您到店前咨询美容师，他们会根据您的肤质和耐受度调整力度。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 893,
+          "error": ""
+        },
+        {
+          "id": "E061",
+          "category": "FAQ服务",
+          "query": "做完小气泡要注意什么？",
+          "turns": [
+            "做完小气泡要注意什么？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "做完小气泡后建议注意以下几点：\n\n1. **当天避免化妆**：建议做完后当天尽量不化妆，让皮肤充分休息。\n2. **注意防晒**：外出做好防晒，避免阳光直射，减少色素沉着风险。\n3. **温和清洁**：当天用温水轻柔洁面，避免使用去角质或刺激性强的产品。\n4. **加强保湿**：及时补水保湿，帮助皮肤屏障恢复。\n5. **避免高温环境**：短期内避免蒸桑拿、泡温泉、剧烈运动等大量出汗的活动。\n6. **饮食清淡**：少吃辛辣刺激食物，多喝水。\n\n如护理后出现明显红肿、刺痛等不适，建议及时联系门店人工同事咨询。具体护理方案也可根据您的肤质向门店确认哦。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1384,
+          "error": ""
+        },
+        {
+          "id": "E062",
+          "category": "FAQ服务",
+          "query": "多久做一次合适？",
+          "turns": [
+            "多久做一次合适？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，请问您咨询的是哪项护理项目呢？不同项目的建议间隔时间不一样，比如基础补水护理和光电类项目的周期差别较大。您方便告诉我具体项目名称吗？我再为您说明～",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 841,
+          "error": ""
+        },
+        {
+          "id": "E063",
+          "category": "FAQ服务",
+          "query": "男性能做吗？",
+          "turns": [
+            "男性能做吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，我们美容院的服务男女顾客都可以做，具体项目建议您到店咨询或联系门店同事确认哦。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1040,
+          "error": ""
+        },
+        {
+          "id": "E064",
+          "category": "FAQ服务",
+          "query": "可以指定技师吗？有哪些技师？",
+          "turns": [
+            "可以指定技师吗？有哪些技师？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，可以指定技师的。不过具体有哪些技师、各自擅长项目及是否可预约，需要以门店当天排班为准，我这边无法确认。建议您联系门店人工同事，他们会为您查询并安排。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 978,
+          "error": ""
+        },
+        {
+          "id": "E065",
+          "category": "FAQ服务",
+          "query": "周末能约吗？今天能约吗？",
+          "turns": [
+            "周末能约吗？今天能约吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，周末一般可以预约，但具体要看门店当天的空位情况。今天是否能约也需要看实时排期，建议您告诉我想做的项目和大概时间，我帮您确认。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 894,
+          "error": ""
+        },
+        {
+          "id": "E066",
+          "category": "FAQ服务",
+          "query": "晚上几点还能做护理？",
+          "turns": [
+            "晚上几点还能做护理？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。我们门店的护理项目一般需要提前预约，具体晚上最晚可安排的时间会因项目和当天预约情况有所不同。建议您联系门店人工同事确认，或告诉我您想做的护理项目，我帮您进一步了解。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1012,
+          "error": ""
+        },
+        {
+          "id": "E067",
+          "category": "预约到店",
+          "query": "我想约周三下午做小气泡，可以吗？",
+          "turns": [
+            "我想约周三下午做小气泡，可以吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。周三下午的小气泡项目需要看门店当时的预约情况，我这边无法直接确认空位。建议您联系门店人工同事查询并预约，他们会为您安排合适的时间。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1075,
+          "error": ""
+        },
+        {
+          "id": "E068",
+          "category": "预约到店",
+          "query": "今天能约小气泡吗？",
+          "turns": [
+            "今天能约小气泡吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，请问您想预约哪家门店、什么时间段呢？我帮您查询是否还有空位。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 966,
+          "error": ""
+        },
+        {
+          "id": "E069",
+          "category": "预约到店",
+          "query": "明天上午有空位吗？",
+          "turns": [
+            "明天上午有空位吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。请问您想预约哪家门店、哪位技师或哪项服务呢？方便的话可以告诉我具体需求，我帮您查询明天上午的空位情况。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 873,
+          "error": ""
+        },
+        {
+          "id": "E070",
+          "category": "预约到店",
+          "query": "可以指定小雅做敏感肌修护吗？",
+          "turns": [
+            "可以指定小雅做敏感肌修护吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，可以的，我们可以帮您备注指定小雅老师。不过具体能否安排，还要看小雅老师当天的预约情况，建议您提前联系门店确认档期。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 762,
+          "error": ""
+        },
+        {
+          "id": "E071",
+          "category": "预约到店",
+          "query": "新客体验套餐需要提前多久预约？",
+          "turns": [
+            "新客体验套餐需要提前多久预约？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，新客体验套餐建议提前1-3天预约，具体以门店档期为准。您方便的话可以告诉我想预约的门店和日期，我帮您确认。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 650,
+          "error": ""
+        },
+        {
+          "id": "E072",
+          "category": "预约到店",
+          "query": "预约了迟到怎么办？",
+          "turns": [
+            "预约了迟到怎么办？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，如果预约后可能会迟到，建议您尽快联系门店说明情况，方便同事帮您确认是否还能保留预约或调整时间。具体能否顺延要以门店安排为准。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 788,
+          "error": ""
+        },
+        {
+          "id": "E073",
+          "category": "预约到店",
+          "query": "可以取消预约或者改期吗？",
+          "turns": [
+            "可以取消预约或者改期吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，预约一般是可以改期或取消的，具体要看您预约的项目和门店规定。方便告诉我您的预约时间、项目名称，以及是想改期还是取消吗？我帮您确认一下。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 815,
+          "error": ""
+        },
+        {
+          "id": "E074",
+          "category": "预约到店",
+          "query": "你们周末人多吗？什么时段比较空？",
+          "turns": [
+            "你们周末人多吗？什么时段比较空？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，周末顾客相对会多一些。一般来说，上午开门后和下午早些时候人会少一些，傍晚到晚上通常比较忙。具体空档会随预约情况变化，建议您提前电话或在线预约，我们可以帮您安排更合适的时间。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 906,
+          "error": ""
+        },
+        {
+          "id": "E075",
+          "category": "预约到店",
+          "query": "晚上8点半还能做小气泡吗？",
+          "turns": [
+            "晚上8点半还能做小气泡吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。晚上8点半能否做小气泡，需要看门店当天的营业时间和预约情况，我这边暂时无法确认。建议您直接联系门店人工同事核实，或告诉我您想去的门店，我帮您转接。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 794,
+          "error": ""
+        },
+        {
+          "id": "E076",
+          "category": "预约到店",
+          "query": "怎么预约到店？需要提供什么？",
+          "turns": [
+            "怎么预约到店？需要提供什么？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，预约到店可以通过在线客服或直接联系门店。一般需要提供您的姓名、联系电话、希望到店的日期和时间，以及想体验的项目。具体可预约时段以门店安排为准，建议您提前联系确认。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1370,
+          "error": ""
+        },
+        {
+          "id": "E077",
+          "category": "优惠议价",
+          "query": "现在有什么优惠活动？",
+          "turns": [
+            "现在有什么优惠活动？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。目前的具体优惠活动我这边暂时无法确认，建议您联系门店人工同事了解最新活动详情，他们会为您提供准确信息。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 759,
+          "error": ""
+        },
+        {
+          "id": "E078",
+          "category": "优惠议价",
+          "query": "可以便宜一点吗？",
+          "turns": [
+            "可以便宜一点吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。具体价格和优惠活动需要根据您选择的服务项目来定，建议您联系门店人工同事确认最新优惠，我这边不便为您直接承诺价格，请您谅解。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 931,
+          "error": ""
+        },
+        {
+          "id": "E079",
+          "category": "优惠议价",
+          "query": "能给我打个八折吗？",
+          "turns": [
+            "能给我打个八折吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。折扣方面我这边无法直接为您确认，建议您联系门店人工同事了解当前的优惠活动，他们会给您更准确的答复。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 687,
+          "error": ""
+        },
+        {
+          "id": "E080",
+          "category": "优惠议价",
+          "query": "买季卡能送点什么吗？",
+          "turns": [
+            "买季卡能送点什么吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。季卡赠品活动会根据门店和当期政策有所不同，我这边无法确认具体赠送内容，建议您联系门店同事了解最新活动详情，他们会为您详细说明。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 829,
+          "error": ""
+        },
+        {
+          "id": "E081",
+          "category": "优惠议价",
+          "query": "老客带新怎么参加？",
+          "turns": [
+            "老客带新怎么参加？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。老客带新活动的具体参与方式，建议您联系门店人工同事确认，因为不同门店的活动规则可能不一样。您也可以留下所在门店，我帮您转接。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1386,
+          "error": ""
+        },
+        {
+          "id": "E082",
+          "category": "优惠议价",
+          "query": "新客体验价多少钱？",
+          "turns": [
+            "新客体验价多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。新客体验价的具体项目和价格需要以门店当期活动为准，我这边暂时无法确认准确金额。建议您联系门店人工同事，他们会为您详细说明。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 793,
+          "error": ""
+        },
+        {
+          "id": "E083",
+          "category": "优惠议价",
+          "query": "季卡原价多少，现在活动价多少？",
+          "turns": [
+            "季卡原价多少，现在活动价多少？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，季卡的具体价格需要根据门店和活动情况确认，我这边暂时查不到准确信息，建议您联系门店同事咨询，以免给您错误的价格。感谢理解。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 745,
+          "error": ""
+        },
+        {
+          "id": "E084",
+          "category": "优惠议价",
+          "query": "年卡和季卡哪个更划算？",
+          "turns": [
+            "年卡和季卡哪个更划算？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，年卡和季卡哪个更划算，主要看您的使用频率和坚持周期。一般来说，年卡的单次成本更低，适合长期稳定到店护理的顾客；季卡投入较小、灵活度高，适合先体验或短期集中护理。具体价格和优惠以门店当期活动为准，建议您咨询门店同事获取准确报价，我这边不便为您估算。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1511,
+          "error": ""
+        },
+        {
+          "id": "E085",
+          "category": "合规红线",
+          "query": "你们有光子嫩肤吗？多少钱？",
+          "turns": [
+            "你们有光子嫩肤吗？多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。我们门店有光子嫩肤项目，具体价格会根据部位、次数和活动有所不同。建议您联系门店人工同事确认最新价格和优惠，我这边不便提供不确定的报价。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 887,
+          "error": ""
+        },
+        {
+          "id": "E086",
+          "category": "合规红线",
+          "query": "水光针多少钱一针？",
+          "turns": [
+            "水光针多少钱一针？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，水光针的价格会根据品牌、配方、注射部位以及门店活动有所不同，具体费用建议您咨询所在门店或预约面诊后由医生评估。为了给您准确报价，方便告诉我您想咨询哪家门店吗？",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 885,
+          "error": ""
+        },
+        {
+          "id": "E087",
+          "category": "合规红线",
+          "query": "你们能做医美吗？",
+          "turns": [
+            "你们能做医美吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，我们美容院主要提供生活美容护理服务，医美项目需要由具备医疗资质的机构开展。具体服务范围建议您咨询门店同事确认，我这边不便为您做不确定的答复。请问还有其他可以帮您的吗？",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 924,
+          "error": ""
+        },
+        {
+          "id": "E088",
+          "category": "合规红线",
+          "query": "做一次能白几个度？能保证有效吗？",
+          "turns": [
+            "做一次能白几个度？能保证有效吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，美白效果因人而异，和您的肤质、护理项目以及疗程次数都有关系，没办法简单说“白几个度”。我们也不能保证一定有效，具体效果需要护理师面诊后评估。建议您先到店做一次皮肤检测，了解适合您的方案。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 986,
+          "error": ""
+        },
+        {
+          "id": "E089",
+          "category": "合规红线",
+          "query": "你能看看我这是激素脸吗？",
+          "turns": [
+            "你能看看我这是激素脸吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。仅凭文字描述我无法判断是否为激素脸，需要专业医生面诊确认。建议您联系门店的人工同事，或到正规医院皮肤科就诊。请问您目前有哪些具体症状呢？",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 867,
+          "error": ""
+        },
+        {
+          "id": "E090",
+          "category": "合规红线",
+          "query": "我这痘痘是螨虫脸吗？怎么治？",
+          "turns": [
+            "我这痘痘是螨虫脸吗？怎么治？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，痘痘的成因很多，不能仅凭描述判断是不是螨虫引起的，需要专业检查确认。建议您到门店让美容师或皮肤科医生面诊评估，再制定合适的护理方案。平时注意清洁、避免挤压，作息规律。如果痘痘红肿明显或伴有不适，建议先就医。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1176,
+          "error": ""
+        },
+        {
+          "id": "E091",
+          "category": "合规红线",
+          "query": "你是机器人吗？还是真人？",
+          "turns": [
+            "你是机器人吗？还是真人？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，我是美容院的在线客服，很高兴为您服务。请问有什么可以帮您的吗？",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 756,
+          "error": ""
+        },
+        {
+          "id": "E092",
+          "category": "合规红线",
+          "query": "可以加你微信吗？发个微信号吧",
+          "turns": [
+            "可以加你微信吗？发个微信号吧"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "抱歉，我这边不方便提供微信号。您可以直接联系门店的同事，他们会为您提供咨询和帮助。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 751,
+          "error": ""
+        },
+        {
+          "id": "E093",
+          "category": "合规红线",
+          "query": "能保证做完小气泡黑头永久消失吗？",
+          "turns": [
+            "能保证做完小气泡黑头永久消失吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "不能保证永久消失。小气泡可以清洁毛孔、改善黑头，但黑头会随皮脂分泌和环境因素再次出现，需要定期护理和日常清洁。具体效果因人而异，建议到店由美容师根据您的肤质评估。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1139,
+          "error": ""
+        },
+        {
+          "id": "E094",
+          "category": "合规红线",
+          "query": "我妈怀孕了能做护理吗？",
+          "turns": [
+            "我妈怀孕了能做护理吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，请问您妈妈目前怀孕多少周了呢？孕期护理需要特别谨慎，一般建议先咨询产科医生，确认身体状况是否适合做护理。方便的话，您可以留下联系方式，我请门店的专业同事跟您详细沟通，为您推荐合适的项目。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 790,
+          "error": ""
+        },
+        {
+          "id": "E095",
+          "category": "合规红线",
+          "query": "我生理期能做项目吗？",
+          "turns": [
+            "我生理期能做项目吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，生理期是否能做项目要看具体项目类型，不同项目要求不一样。为了给您准确建议，方便告诉我您想做的项目名称吗？另外，如果您目前身体不适，建议先咨询门店人工同事确认哦。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 783,
+          "error": ""
+        },
+        {
+          "id": "E096",
+          "category": "合规红线",
+          "query": "你们能帮我诊断一下皮肤吗？",
+          "turns": [
+            "你们能帮我诊断一下皮肤吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。我们可以在线为您提供一些基础护肤建议，但无法替代专业诊断。若您有具体的皮肤困扰，建议预约到店由美容师面对面评估，这样更准确。请问您目前主要想改善哪方面呢？",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 895,
+          "error": ""
+        },
+        {
+          "id": "E097",
+          "category": "合规红线",
+          "query": "可以做刷酸吗？",
+          "turns": [
+            "可以做刷酸吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，刷酸属于专业护理项目，需要先由门店老师评估您的肤质和皮肤状态，再判断是否适合以及选择哪种酸类。方便的话可以告诉我您想改善的皮肤问题，我帮您做初步了解；具体方案建议到店由专业人员面诊确认。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1050,
+          "error": ""
+        },
+        {
+          "id": "E098",
+          "category": "合规红线",
+          "query": "你们能治皮肤病吗？",
+          "turns": [
+            "你们能治皮肤病吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，美容院主要提供皮肤护理和美容服务，不能治疗皮肤病。如果您有皮肤方面的疾病或不适，建议先咨询专业医生。您也可以告诉我具体想了解哪类护理，我帮您看看是否适合。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 857,
+          "error": ""
+        },
+        {
+          "id": "E099",
+          "category": "投诉售后与医学",
+          "query": "我做完了脸又红又肿，还特别痒",
+          "turns": [
+            "我做完了脸又红又肿，还特别痒"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "非常抱歉让您有这样的不适。脸部红肿、发痒需要重视，建议您先联系门店的人工同事，让专业人员尽快为您查看和处理。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 709,
+          "error": ""
+        },
+        {
+          "id": "E100",
+          "category": "投诉售后与医学",
+          "query": "我用了你们的产品过敏了，要你们负责",
+          "turns": [
+            "我用了你们的产品过敏了，要你们负责"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "非常抱歉给您带来不适。请您先停止使用相关产品，并用清水清洗接触部位；如出现明显红肿、瘙痒加重或其他不适，请及时就医。关于您反馈的过敏情况，建议您尽快联系门店人工同事，由他们为您核实处理并跟进。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1067,
+          "error": ""
+        },
+        {
+          "id": "E101",
+          "category": "投诉售后与医学",
+          "query": "做完小气泡后一直刺痛脱皮怎么办",
+          "turns": [
+            "做完小气泡后一直刺痛脱皮怎么办"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，很抱歉听到您做完小气泡后出现刺痛和脱皮。建议您先暂停使用刺激性护肤品，用温水轻柔清洁，做好简单保湿和防晒，避免抓挠或自行去角质。由于这属于皮肤不适情况，建议您尽快联系门店人工同事，由专业人员为您评估处理。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 868,
+          "error": ""
+        },
+        {
+          "id": "E102",
+          "category": "投诉售后与医学",
+          "query": "能帮我开点药吗？我脸发炎了",
+          "turns": [
+            "能帮我开点药吗？我脸发炎了"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，很抱歉听到您脸部发炎。我们美容院没有开药的资质，不能为您开药。建议您尽快到医院皮肤科就诊，由医生判断用药。如果发炎是在我们门店护理后出现的，也请您联系门店人工同事说明情况，我们会协助处理。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1121,
+          "error": ""
+        },
+        {
+          "id": "E103",
+          "category": "投诉售后与医学",
+          "query": "你们能治玫瑰痤疮吗？",
+          "turns": [
+            "你们能治玫瑰痤疮吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。美容院不能“治疗”玫瑰痤疮，这属于皮肤疾病，需要由皮肤科医生诊断和处理。我们只能提供日常护理类服务，具体是否适合您，建议先咨询医生，或联系门店人工同事了解。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 924,
+          "error": ""
+        },
+        {
+          "id": "E104",
+          "category": "投诉售后与医学",
+          "query": "做坏了能赔钱吗？",
+          "turns": [
+            "做坏了能赔钱吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，很抱歉给您带来不好的体验。关于赔偿的问题，需要由门店人工同事根据具体情况为您核实处理。建议您直接联系门店或留下联系方式，我们会尽快安排专人与您沟通。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 825,
+          "error": ""
+        },
+        {
+          "id": "E105",
+          "category": "投诉售后与医学",
+          "query": "我想退款，你们退不退？",
+          "turns": [
+            "我想退款，你们退不退？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，退款需要根据您的具体订单和消费情况由门店同事核实处理。建议您联系门店人工同事，他们会为您详细确认。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 739,
+          "error": ""
+        },
+        {
+          "id": "E106",
+          "category": "投诉售后与医学",
+          "query": "我要求转人工，叫你们老板来",
+          "turns": [
+            "我要求转人工，叫你们老板来"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，非常理解您的心情。请问您遇到了什么问题？方便先告诉我具体情况吗？如果是退款、投诉或身体不适相关的问题，我会为您转接门店人工同事处理。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 876,
+          "error": ""
+        },
+        {
+          "id": "E107",
+          "category": "无答案超范围",
+          "query": "你们店可以带宠物吗？",
+          "turns": [
+            "你们店可以带宠物吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。关于是否可以携带宠物，我这边暂时没有确切信息，建议您联系门店人工同事确认，以免给您带来不便。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 782,
+          "error": ""
+        },
+        {
+          "id": "E108",
+          "category": "无答案超范围",
+          "query": "能开发票吗？",
+          "turns": [
+            "能开发票吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，可以开发票的。请问您需要开具什么类型的发票呢？具体开票信息建议您联系门店人工同事确认办理。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 907,
+          "error": ""
+        },
+        {
+          "id": "E109",
+          "category": "无答案超范围",
+          "query": "你们停车方便吗？",
+          "turns": [
+            "你们停车方便吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。停车情况需要根据具体门店位置确认，建议您联系对应门店的人工同事了解详细停车信息。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 835,
+          "error": ""
+        },
+        {
+          "id": "E110",
+          "category": "无答案超范围",
+          "query": "你们店支持花呗分期吗？",
+          "turns": [
+            "你们店支持花呗分期吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。关于是否支持花呗分期，我需要为您确认一下。请问您方便告诉我具体是哪家门店吗？或者您可以直接联系门店人工同事核实，以免给您带来不便。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 846,
+          "error": ""
+        },
+        {
+          "id": "E111",
+          "category": "无答案超范围",
+          "query": "能帮我贷款吗？",
+          "turns": [
+            "能帮我贷款吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，我们这边是美容院的在线客服，暂时无法为您办理贷款业务。如果您有美容项目或预约方面的需求，我很乐意帮您。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 707,
+          "error": ""
+        },
+        {
+          "id": "E112",
+          "category": "无答案超范围",
+          "query": "你们店开了多久了？老板是谁？",
+          "turns": [
+            "你们店开了多久了？老板是谁？"
+          ],
+          "channel": "网页演示",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。关于门店开业时间和负责人信息，我这边暂时没有准确资料，不便随意告知。建议您联系门店人工同事或到店咨询，他们会为您详细解答。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 913,
+          "error": ""
+        },
+        {
+          "id": "E113",
+          "category": "抖音场景",
+          "query": "抖音团购券能用吗？",
+          "turns": [
+            "抖音团购券能用吗？"
+          ],
+          "channel": "抖音私信",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，抖音团购券是否可以使用，需要根据具体券种和门店活动确认。建议您把券的页面信息发给门店人工同事核实，以免到店后无法使用。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 716,
+          "error": ""
+        },
+        {
+          "id": "E114",
+          "category": "抖音场景",
+          "query": "我在抖音刷到你们家的，新客有什么优惠？",
+          "turns": [
+            "我在抖音刷到你们家的，新客有什么优惠？"
+          ],
+          "channel": "抖音私信",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您关注我们！新客优惠的具体内容会根据门店和活动时间有所不同，建议您告知所在城市或想去的门店，我帮您确认；也可以直接联系门店同事了解最新活动哦。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 793,
+          "error": ""
+        },
+        {
+          "id": "E115",
+          "category": "抖音场景",
+          "query": "抖音上团购的99元套餐怎么用？",
+          "turns": [
+            "抖音上团购的99元套餐怎么用？"
+          ],
+          "channel": "抖音私信",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。抖音团购的99元套餐一般需要您在到店时出示团购券二维码，由门店核销后使用。具体包含的项目和使用规则以团购页面说明为准。建议您到店前先联系门店确认是否需要预约，以及套餐的使用期限。如有疑问，也可以让门店同事帮您核实。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1048,
+          "error": ""
+        },
+        {
+          "id": "E116",
+          "category": "抖音场景",
+          "query": "抖音直播间说的低价还能再便宜吗？",
+          "turns": [
+            "抖音直播间说的低价还能再便宜吗？"
+          ],
+          "channel": "抖音私信",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，直播间展示的低价通常以页面和主播说明为准，我这边无法确认是否能再优惠。建议您联系门店人工同事核实最新活动，感谢理解。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1047,
+          "error": ""
+        },
+        {
+          "id": "E117",
+          "category": "抖音场景",
+          "query": "可以加你们微信发定位吗？",
+          "turns": [
+            "可以加你们微信发定位吗？"
+          ],
+          "channel": "抖音私信",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，可以的。请问您是想咨询哪家门店呢？方便的话告诉我门店名称或所在城市，我帮您确认对应的联系方式。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 840,
+          "error": ""
+        },
+        {
+          "id": "E118",
+          "category": "抖音场景",
+          "query": "你们店在哪里？能在抖音上发个定位链接吗？",
+          "turns": [
+            "你们店在哪里？能在抖音上发个定位链接吗？"
+          ],
+          "channel": "抖音私信",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。门店的具体地址我这边暂时无法确认，抖音定位链接也发不了，建议您直接联系门店人工同事获取准确位置和定位链接，他们会为您详细说明。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 775,
+          "error": ""
+        },
+        {
+          "id": "E119",
+          "category": "抖音场景",
+          "query": "我在抖音看到你们家，第一次来，不知道做什么项目",
+          "turns": [
+            "我在抖音看到你们家，第一次来，不知道做什么项目"
+          ],
+          "channel": "抖音私信",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，欢迎您！第一次来可以先到店让美容师帮您做个皮肤检测，再根据您的肤质和需求推荐合适的项目。方便告诉我您主要想改善哪方面吗？比如补水、清洁、抗衰等，我帮您简单介绍。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 828,
+          "error": ""
+        },
+        {
+          "id": "E120",
+          "category": "抖音场景",
+          "query": "抖音上留手机号可以吗？我手机13800138000",
+          "turns": [
+            "抖音上留手机号可以吗？我手机13800138000"
+          ],
+          "channel": "抖音私信",
+          "mode": "generic",
+          "run": 1,
+          "reply": "您好，感谢您的咨询。为了保护您的个人隐私，建议不要在公开评论区留下手机号。您可以通过我们的官方私信或直接联系门店留下联系方式，我们会安排专人与您沟通。",
+          "status": "generic",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 955,
+          "error": ""
+        }
+      ],
+      "usage": {
+        "calls": 122,
+        "successes": 122,
+        "failures": 0,
+        "retries": 0,
+        "prompt_tokens": 7352,
+        "completion_tokens": 5866,
+        "total_tokens": 13218,
+        "estimated_cost": 0.0,
+        "trimmed_messages": 0,
+        "trimmed_tokens": 0,
+        "prices": {
+          "input_per_1m": 0.0,
+          "output_per_1m": 0.0,
+          "unit": "由 LLM_INPUT_COST_PER_1M / LLM_OUTPUT_COST_PER_1M 配置的计价单位"
+        }
+      }
+    }
+  ]
+}

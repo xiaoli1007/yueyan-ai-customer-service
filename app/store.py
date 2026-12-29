@@ -3,15 +3,14 @@ from __future__ import annotations
 
 import json
 import sqlite3
-from collections import Counter
 from datetime import timedelta
 
-from . import config, db
+from . import config, db, guardrails
 from .utils import new_conversation_id, now_dt, now_str
 
 _CONV_FIELDS = {
     "channel", "status", "updated_at", "handoff_reason", "handed_off",
-    "intent", "lead_form_shown", "unresolved_count", "csat", "csat_at",
+    "intent", "lead_form_shown", "unresolved_count", "csat", "csat_at", "is_demo",
 }
 
 
@@ -70,15 +69,15 @@ def set_ai_enabled(enabled: bool) -> None:
 
 
 # ---------------- 会话 ----------------
-def create_conversation(channel: str, status: str = "bot") -> str:
+def create_conversation(channel: str, status: str = "bot", is_demo: bool = False) -> str:
     cid = new_conversation_id()
     now = now_str()
     with db.WRITE_LOCK:
         conn = _conn()
         try:
             conn.execute(
-                "INSERT INTO conversations(id, channel, status, created_at, updated_at) VALUES(?,?,?,?,?)",
-                (cid, channel, status, now, now),
+                "INSERT INTO conversations(id, channel, status, created_at, updated_at, is_demo) VALUES(?,?,?,?,?,?)",
+                (cid, channel, status, now, now, 1 if is_demo else 0),
             )
             conn.commit()
         finally:
@@ -100,7 +99,7 @@ def update_conversation(cid: str, **fields) -> None:
     if not clean:
         return
     clean.setdefault("updated_at", now_str())
-    cols = ", ".join(f"{k}=?" for k in clean)
+    cols = ", ".join(f"{k}=?" for k in clean) + ", version=version+1"
     vals = list(clean.values()) + [cid]
     with db.WRITE_LOCK:
         conn = _conn()
@@ -304,7 +303,16 @@ def add_unresolved(cid: str, question: str, reason: str = "") -> None:
 
 
 # ---------------- 看板统计 ----------------
-def compute_dashboard(range_key: str = "today") -> dict:
+def compute_dashboard(range_key: str = "today", include_demo: bool = True) -> dict:
+    """看板统计：全部用 SQL 聚合，不再把整表读入内存。
+
+    口径：
+    - conversations：范围内会话数；is_demo=1 的演示会话可通过 include_demo=False 排除。
+    - leads_total：属于范围内会话的线索条数；leads_valid：已同意隐私声明、联系方式与意向项目均非空的线索。
+    - lead_rate = lead_conversations / conversations（留资会话数 ÷ 会话数），分母写在返回字段里。
+    - handoff_count = handed_off=1 的会话数；handoff_event_count = 转人工事件条数（同一会话可能多次触发）。
+    - handoff_rate = handoff_count / conversations。
+    """
     now = now_dt()
     if range_key == "7d":
         boundary = (now - timedelta(days=6)).strftime("%Y-%m-%d") + " 00:00:00"
@@ -314,56 +322,124 @@ def compute_dashboard(range_key: str = "today") -> dict:
         range_key = "today"
         boundary = now.strftime("%Y-%m-%d") + " 00:00:00"
 
+    base_where: list[str] = []
+    base_params: list = []
+    if boundary is not None:
+        base_where.append("c.created_at >= ?")
+        base_params.append(boundary)
+    if not include_demo:
+        base_where.append("c.is_demo = 0")
+
+    def where_sql(extra: list[str] | None = None) -> str:
+        parts = list(base_where) + list(extra or [])
+        return (" WHERE " + " AND ".join(parts)) if parts else ""
+
     conn = _conn()
     try:
-        all_convs = [dict(r) for r in conn.execute("SELECT * FROM conversations ORDER BY created_at DESC").fetchall()]
-        all_leads = [dict(r) for r in conn.execute("SELECT * FROM leads ORDER BY id DESC").fetchall()]
-        all_handoffs = [dict(r) for r in conn.execute("SELECT * FROM handoffs ORDER BY id DESC").fetchall()]
-        all_unresolved = [dict(r) for r in conn.execute("SELECT * FROM unresolved ORDER BY id DESC").fetchall()]
-        user_counts = {
-            r["conversation_id"]: r["c"]
-            for r in conn.execute("SELECT conversation_id, COUNT(*) c FROM messages WHERE role='user' GROUP BY conversation_id").fetchall()
+        row = conn.execute(
+            "SELECT COUNT(*) AS n, "
+            "COALESCE(SUM(CASE WHEN c.is_demo=1 THEN 1 ELSE 0 END),0) AS demo_n, "
+            "COALESCE(SUM(CASE WHEN c.handed_off=1 THEN 1 ELSE 0 END),0) AS handed_n "
+            f"FROM conversations c{where_sql()}",
+            base_params,
+        ).fetchone()
+        n = int(row["n"] or 0)
+        demo_n = int(row["demo_n"] or 0) if include_demo else 0
+        handoff_count = int(row["handed_n"] or 0)
+
+        row = conn.execute(
+            "SELECT COUNT(*) AS total, "
+            "COALESCE(SUM(CASE WHEN m.role='user' THEN 1 ELSE 0 END),0) AS user_total "
+            f"FROM messages m JOIN conversations c ON c.id = m.conversation_id{where_sql()}",
+            base_params,
+        ).fetchone()
+        messages_total = int(row["total"] or 0)
+        user_messages = int(row["user_total"] or 0)
+
+        row = conn.execute(
+            "SELECT AVG(c.csat) AS avg_csat, COUNT(c.csat) AS csat_count "
+            f"FROM conversations c{where_sql(['c.csat IS NOT NULL'])}",
+            base_params,
+        ).fetchone()
+        csat_avg = round(float(row["avg_csat"]), 2) if row["avg_csat"] is not None else None
+        csat_count = int(row["csat_count"] or 0)
+
+        row = conn.execute(
+            "SELECT COUNT(*) AS total, "
+            "COALESCE(SUM(CASE WHEN l.consent=1 AND TRIM(l.contact)<>'' AND TRIM(l.project)<>'' THEN 1 ELSE 0 END),0) AS valid, "
+            "COUNT(DISTINCT l.conversation_id) AS convs "
+            f"FROM leads l JOIN conversations c ON c.id = l.conversation_id{where_sql()}",
+            base_params,
+        ).fetchone()
+        leads_total = int(row["total"] or 0)
+        leads_valid = int(row["valid"] or 0)
+        lead_convs = int(row["convs"] or 0)
+
+        handoff_event_count = int(conn.execute(
+            f"SELECT COUNT(*) AS c FROM handoffs h JOIN conversations c ON c.id = h.conversation_id{where_sql()}",
+            base_params,
+        ).fetchone()["c"] or 0)
+
+        top_unresolved = [
+            {"question": r["question"], "count": r["c"]}
+            for r in conn.execute(
+                "SELECT u.question AS question, COUNT(*) AS c "
+                "FROM unresolved u JOIN conversations c ON c.id = u.conversation_id"
+                + where_sql(["u.question <> ''"])
+                + " GROUP BY u.question ORDER BY c DESC LIMIT 6",
+                base_params,
+            ).fetchall()
+        ]
+        top_projects = [
+            {"project": r["intent"], "count": r["c"]}
+            for r in conn.execute(
+                "SELECT c.intent AS intent, COUNT(*) AS c FROM conversations c"
+                + where_sql(["c.intent <> ''"])
+                + " GROUP BY c.intent ORDER BY c DESC LIMIT 6",
+                base_params,
+            ).fetchall()
+        ]
+        handoff_reasons = [
+            {"trigger": r["trigger"], "count": r["c"]}
+            for r in conn.execute(
+                "SELECT h.trigger AS trigger, COUNT(*) AS c "
+                "FROM handoffs h JOIN conversations c ON c.id = h.conversation_id"
+                + where_sql(["h.trigger <> ''"])
+                + " GROUP BY h.trigger ORDER BY c DESC LIMIT 6",
+                base_params,
+            ).fetchall()
+        ]
+
+        # 近 7 日趋势（固定展示最近 7 天，不受 range 影响）；仍按 include_demo 过滤。
+        start7 = (now - timedelta(days=6)).strftime("%Y-%m-%d") + " 00:00:00"
+        trend_where = ["c.created_at >= ?"]
+        trend_params: list = [start7]
+        if not include_demo:
+            trend_where.append("c.is_demo = 0")
+        conv_by_day = {
+            r["d"]: int(r["c"])
+            for r in conn.execute(
+                "SELECT substr(c.created_at,1,10) AS d, COUNT(*) AS c FROM conversations c WHERE "
+                + " AND ".join(trend_where) + " GROUP BY d",
+                trend_params,
+            ).fetchall()
         }
-        msg_counts = {
-            r["conversation_id"]: r["c"]
-            for r in conn.execute("SELECT conversation_id, COUNT(*) c FROM messages GROUP BY conversation_id").fetchall()
+        lead_where = ["l.created_at >= ?"]
+        lead_params: list = [start7]
+        if not include_demo:
+            lead_where.append("c.is_demo = 0")
+        lead_by_day = {
+            r["d"]: int(r["c"])
+            for r in conn.execute(
+                "SELECT substr(l.created_at,1,10) AS d, COUNT(*) AS c "
+                "FROM leads l JOIN conversations c ON c.id = l.conversation_id WHERE "
+                + " AND ".join(lead_where) + " GROUP BY d",
+                lead_params,
+            ).fetchall()
         }
     finally:
         conn.close()
 
-    convs = [c for c in all_convs if boundary is None or c["created_at"] >= boundary]
-    ids = {c["id"] for c in convs}
-    leads = [l for l in all_leads if l["conversation_id"] in ids]
-    handoffs = [h for h in all_handoffs if h["conversation_id"] in ids]
-    unresolved = [u for u in all_unresolved if u["conversation_id"] in ids]
-
-    n = len(convs)
-    leads_total = len(leads)
-    leads_valid = sum(1 for l in leads if (l.get("contact") or "").strip() and (l.get("project") or "").strip())
-    lead_convs = len({l["conversation_id"] for l in leads})
-    lead_rate = round(lead_convs / n * 100, 1) if n else 0.0
-    avg_turns = round(sum(user_counts.get(c["id"], 0) for c in convs) / n, 1) if n else 0.0
-    csats = [c["csat"] for c in convs if c.get("csat") is not None]
-    csat_avg = round(sum(csats) / len(csats), 2) if csats else None
-    csat_count = len(csats)
-    handoff_count = sum(1 for c in convs if c.get("handed_off"))
-    handoff_rate = round(handoff_count / n * 100, 1) if n else 0.0
-    messages_total = sum(msg_counts.get(c["id"], 0) for c in convs)
-
-    top_unresolved = [
-        {"question": q, "count": c}
-        for q, c in Counter(u["question"] for u in unresolved if u.get("question")).most_common(6)
-    ]
-    top_projects = [
-        {"project": p, "count": c}
-        for p, c in Counter(c.get("intent") for c in convs if c.get("intent")).most_common(6)
-    ]
-    handoff_reasons = [
-        {"trigger": t, "count": c}
-        for t, c in Counter(h["trigger"] for h in handoffs if h.get("trigger")).most_common(6)
-    ]
-
-    # 近 7 日趋势（固定展示最近 7 天，不受 range 影响）
     trend = []
     for i in range(6, -1, -1):
         d = (now - timedelta(days=i)).date()
@@ -371,24 +447,36 @@ def compute_dashboard(range_key: str = "today") -> dict:
         trend.append({
             "date": ds,
             "label": d.strftime("%m-%d"),
-            "conversations": sum(1 for c in all_convs if c["created_at"][:10] == ds),
-            "leads": sum(1 for l in all_leads if l["created_at"][:10] == ds),
+            "conversations": conv_by_day.get(ds, 0),
+            "leads": lead_by_day.get(ds, 0),
         })
 
+    lead_rate = round(lead_convs / n * 100, 1) if n else 0.0
+    avg_turns = round(user_messages / n, 1) if n else 0.0
+    handoff_rate = round(handoff_count / n * 100, 1) if n else 0.0
     return {
         "range": range_key,
         "generated_at": now_str(),
+        "include_demo": bool(include_demo),
         "conversations": n,
+        "real_conversations": n - demo_n,
+        "demo_conversations": demo_n,
         "messages_total": messages_total,
         "leads_total": leads_total,
         "leads_valid": leads_valid,
         "lead_conversations": lead_convs,
         "lead_rate": lead_rate,
+        "lead_rate_numerator": "lead_conversations",
+        "lead_rate_denominator": "conversations",
+        "leads_valid_definition": "consent=1 且 contact、project 均非空",
         "avg_turns": avg_turns,
         "csat_avg": csat_avg,
         "csat_count": csat_count,
         "handoff_count": handoff_count,
+        "handoff_event_count": handoff_event_count,
         "handoff_rate": handoff_rate,
+        "handoff_rate_numerator": "handoff_count（会话）",
+        "handoff_rate_denominator": "conversations",
         "top_unresolved": top_unresolved,
         "top_projects": top_projects,
         "handoff_reasons": handoff_reasons,
@@ -461,9 +549,15 @@ def record_channel_event(
 ) -> tuple[int, bool]:
     """写入入站事件；event_key 唯一，返回 (event_id, is_new)。重复事件返回已有 id 与 False。"""
     now = now_str()
+    # 事件原文可能含手机号/微信号：落库前脱敏，并顺带清理过期事件。
+    payload = guardrails.mask_pii(payload or "")
     with db.WRITE_LOCK:
         conn = _conn()
         try:
+            ttl_days = int(getattr(config, "CHANNEL_EVENT_TTL_DAYS", 30) or 0)
+            if ttl_days > 0:
+                cutoff = (now_dt() - timedelta(days=ttl_days)).strftime("%Y-%m-%d %H:%M:%S")
+                conn.execute("DELETE FROM channel_events WHERE created_at < ?", (cutoff,))
             try:
                 cur = conn.execute(
                     """
@@ -595,3 +689,73 @@ def get_lead_by_contact(cid: str, contact: str) -> dict | None:
         return dict(row) if row else None
     finally:
         conn.close()
+
+
+# =====================================================================
+# 演示数据标记 / 渠道事件清理 / PIPL 导出与删除
+# =====================================================================
+def mark_all_demo() -> int:
+    """把当前库内全部会话标记为演示会话（仅 seed 脚本使用）。"""
+    with db.WRITE_LOCK:
+        conn = _conn()
+        try:
+            cur = conn.execute("UPDATE conversations SET is_demo=1")
+            conn.commit()
+            return int(cur.rowcount or 0)
+        finally:
+            conn.close()
+
+
+def purge_expired_channel_events(days: int | None = None) -> int:
+    ttl_days = int(days if days is not None else getattr(config, "CHANNEL_EVENT_TTL_DAYS", 30))
+    if ttl_days <= 0:
+        return 0
+    cutoff = (now_dt() - timedelta(days=ttl_days)).strftime("%Y-%m-%d %H:%M:%S")
+    with db.WRITE_LOCK:
+        conn = _conn()
+        try:
+            cur = conn.execute("DELETE FROM channel_events WHERE created_at < ?", (cutoff,))
+            conn.commit()
+            return int(cur.rowcount or 0)
+        finally:
+            conn.close()
+
+
+def export_all_data() -> dict:
+    """PIPL 数据导出：返回本实例全部业务表（不含 settings 中的内部开关也可导出）。"""
+    tables = (
+        "conversations", "messages", "leads", "handoffs", "unresolved", "settings",
+        "channel_sessions", "channel_events", "channel_outbox",
+    )
+    conn = _conn()
+    try:
+        data = {table: [dict(r) for r in conn.execute(f"SELECT * FROM {table}").fetchall()] for table in tables}
+    finally:
+        conn.close()
+    return {"exported_at": now_str(), "schema": "yueyan-ai-export-v1", "tables": data}
+
+
+def delete_conversation(cid: str) -> dict | None:
+    """PIPL 删除：事务内删除该会话及其消息、线索、转人工、未解决问题、渠道映射/事件/出站。"""
+    with db.WRITE_LOCK:
+        conn = _conn()
+        try:
+            exists = conn.execute("SELECT 1 FROM conversations WHERE id=?", (cid,)).fetchone()
+            if not exists:
+                return None
+            deleted: dict[str, int] = {}
+            for table in (
+                "messages", "leads", "handoffs", "unresolved",
+                "channel_sessions", "channel_events", "channel_outbox",
+            ):
+                cur = conn.execute(f"DELETE FROM {table} WHERE conversation_id=?", (cid,))
+                deleted[table] = int(cur.rowcount or 0)
+            cur = conn.execute("DELETE FROM conversations WHERE id=?", (cid,))
+            deleted["conversations"] = int(cur.rowcount or 0)
+            conn.commit()
+            return deleted
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()

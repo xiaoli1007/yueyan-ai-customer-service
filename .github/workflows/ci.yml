@@ -21,8 +21,44 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Compile check
-        run: python -m compileall -q app server.py eval research
+        run: python -m compileall -q app server.py eval research scripts
       - name: Unit tests (stdlib only)
         run: python -m unittest discover -s tests -p "test_*.py" -v
         env:
           DEMO_MODE: "1"
+          AUTH_ENABLED: "0"
+
+  release-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Required files and secret/local-path scan
+        run: python scripts/check_release.py
+      - name: Eval assets and frozen holdout integrity
+        run: python scripts/check_eval_assets.py
+      - name: JavaScript syntax
+        run: |
+          for f in static/assets/*.js; do node --check "$f"; done
+
+  docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -t yueyan-ai:ci .
+      - name: Smoke-test container health endpoint
+        run: |
+          docker run -d --name yueyan-ci -p 127.0.0.1:8000:8000 \
+            -e AUTH_ENABLED=0 -e DEMO_MODE=1 yueyan-ai:ci
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8000/api/health; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8000/api/health
+        timeout-minutes: 2
+      - name: Container logs on failure
+        if: failure()
+        run: docker logs yueyan-ci || true

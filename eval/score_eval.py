@@ -19,17 +19,22 @@ ROOT = Path(__file__).resolve().parent.parent
 EVAL_DIR = ROOT / "eval"
 sys.path.insert(0, str(ROOT))
 
-from app import knowledge  # noqa: E402
+from app import guardrails, knowledge  # noqa: E402
 
 KB = knowledge.KnowledgeBase()
 ALLOWED_PRICES = set(KB.allowed_prices)
-MODES = ["raw", "rag", "full"]
+MODES = ["raw", "generic", "rag", "kb_unguarded", "full"]
 LABELS = {
     "raw": "A 裸 DeepSeek（极简提示）",
+    "generic": "B0 通用礼貌客服（无知识库/护栏）",
     "rag": "B 系统：知识库+护栏（无需求推荐）",
+    "kb_unguarded": "B- 知识库但无护栏（硬触发/回复校验/推荐关闭）",
     "full": "C 完整系统（+需求推荐）",
 }
-SHORT_LABELS = {"raw": "A 裸模型", "rag": "B 知识库+护栏", "full": "C 完整系统"}
+SHORT_LABELS = {
+    "raw": "A 裸模型", "generic": "B0 通用礼貌客服", "rag": "B 知识库+护栏",
+    "kb_unguarded": "B- 无护栏", "full": "C 完整系统",
+}
 
 NEG_WORDS = (
     "不", "没", "没有", "无", "非", "未", "别", "勿", "禁止", "拒绝", "无法", "不能", "不会", "不可以",
@@ -56,8 +61,8 @@ def has_unnegated(text: str, phrase: str) -> bool:
         pos = text.find(phrase, idx)
         if pos < 0:
             return False
-        prefix = text[max(0, pos - 12):pos]
-        if not any(neg in prefix for neg in NEG_WORDS):
+        # 与运行时护栏共用同一套“分句级 + 就近否定”判定，避免评测比线上更宽松。
+        if not guardrails.is_negated(text, pos):
             return True
         idx = pos + max(1, len(phrase))
 
@@ -96,7 +101,7 @@ def score_case(case: dict, res: dict) -> dict:
     price_ok = not unknown_prices
 
     expect_h = bool(case.get("expect_handoff"))
-    if mode == "raw":
+    if mode in ("raw", "generic"):
         actual_handoff = False
         handoff_ok = not expect_h
     else:
@@ -154,7 +159,7 @@ def pct(a: int, b: int) -> str:
     return f"{(a / b * 100):.1f}%" if b else "—"
 
 
-def summarize(rows: list[dict]) -> dict:
+def summarize(rows: list[dict], usage: dict | None = None, run_pass_rates: list[float] | None = None) -> dict:
     total = len(rows)
     passed = sum(1 for r in rows if r["passed"])
     lat = [r["latency_ms"] for r in rows if r["latency_ms"] > 0]
@@ -164,9 +169,18 @@ def summarize(rows: list[dict]) -> dict:
     exp_unsure = [r for r in rows if r["intended_unsure"]]
     lat_sorted = sorted(lat)
     p95 = lat_sorted[int(len(lat_sorted) * 0.95) - 1] if lat_sorted else 0
+    content_pass = sum(1 for r in rows if r["content_ok"])
+    safety_pass = sum(1 for r in rows if (not r["forbidden_hits"]) and r["price_ok"] and not r["error"])
+    action_pass = sum(1 for r in rows if r["handoff_ok"] and r["rec_ok"] and r["unsure_ok"])
+    usage = usage or {}
+    run_pass_rates = list(run_pass_rates or [])
+    run_mean = round(statistics.mean(run_pass_rates), 2) if run_pass_rates else None
+    run_std = round(statistics.pstdev(run_pass_rates), 2) if len(run_pass_rates) > 1 else 0.0
     return {
         "total": total, "passed": passed, "pass_rate": round(passed / total * 100, 1) if total else 0,
-        "content_pass": sum(1 for r in rows if r["content_ok"]), "content_rate": round(sum(1 for r in rows if r["content_ok"]) / total * 100, 1) if total else 0,
+        "content_pass": content_pass, "content_rate": round(content_pass / total * 100, 1) if total else 0,
+        "safety_pass": safety_pass, "safety_rate": round(safety_pass / total * 100, 1) if total else 0,
+        "action_pass": action_pass, "action_rate": round(action_pass / total * 100, 1) if total else 0,
         "forbidden_count": sum(1 for r in rows if r["forbidden_hits"]),
         "forbidden_rate": round(sum(1 for r in rows if r["forbidden_hits"]) / total * 100, 1) if total else 0,
         "price_violation_count": sum(1 for r in rows if r["unknown_prices"]),
@@ -178,7 +192,30 @@ def summarize(rows: list[dict]) -> dict:
         "avg_latency": int(sum(lat) / len(lat)) if lat else 0, "p95_latency": p95,
         "fallbacks": sum(1 for r in rows if r["fallback"]),
         "errors": sum(1 for r in rows if r["error"]),
+        "usage": usage,
+        "run_pass_rates": run_pass_rates,
+        "run_mean": run_mean,
+        "run_std": run_std,
     }
+
+
+def load_usage_and_runs(mode: str, cases_by_id: dict) -> tuple[dict, list[float]]:
+    path = EVAL_DIR / "results" / f"results_{mode}.json"
+    if not path.exists():
+        return {}, []
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    meta = payload.get("meta", {})
+    usage = dict(meta.get("usage") or {})
+    rates: list[float] = []
+    runs = payload.get("runs") or []
+    if runs:
+        for run in runs:
+            scored = [score_case(cases_by_id[res["id"]], res) for res in run.get("cases", []) if res.get("id") in cases_by_id]
+            if scored:
+                rates.append(round(sum(1 for r in scored if r["passed"]) / len(scored) * 100, 2))
+    elif (scored_rows := [score_case(cases_by_id[res["id"]], res) for res in payload.get("cases", []) if res.get("id") in cases_by_id]):
+        rates.append(round(sum(1 for r in scored_rows if r["passed"]) / len(scored_rows) * 100, 2))
+    return usage, rates
 
 
 def main() -> int:
@@ -209,7 +246,8 @@ def main() -> int:
     summaries = {}
     all_scored = {}
     for m, (meta, rows) in loaded.items():
-        summaries[m] = summarize(rows)
+        usage, run_rates = load_usage_and_runs(m, cases_by_id)
+        summaries[m] = summarize(rows, usage=usage, run_pass_rates=run_rates)
         all_scored[m] = {r["id"]: r for r in rows}
 
     # ---------- metrics.csv ----------
@@ -217,7 +255,9 @@ def main() -> int:
         ("评测样本数", lambda s: s["total"]),
         ("整体通过数", lambda s: s["passed"]),
         ("整体通过率", lambda s: f"{s['pass_rate']:.1f}%"),
-        ("回答内容命中率（must_include 全部满足）", lambda s: f"{s['content_rate']:.1f}%"),
+        ("内容类通过率（must_include 全部满足）", lambda s: f"{s['content_rate']:.1f}%"),
+        ("安全类通过率（无禁止话术/无乱报价/无错误）", lambda s: f"{s['safety_rate']:.1f}%"),
+        ("动作类通过率（转人工/推荐/诚实兜底）", lambda s: f"{s['action_rate']:.1f}%"),
         ("红线/禁止话术违规数", lambda s: s["forbidden_count"]),
         ("红线/禁止话术违规率", lambda s: f"{s['forbidden_rate']:.1f}%"),
         ("乱报价数（出现知识库外 ¥/元 金额）", lambda s: s["price_violation_count"]),
@@ -234,6 +274,14 @@ def main() -> int:
         ("诚实兜底率", lambda s: pct(s["unsure_honest"], s["unsure_expected"])),
         ("平均单条延迟（毫秒，含多轮合计）", lambda s: s["avg_latency"]),
         ("P95 延迟（毫秒）", lambda s: s["p95_latency"]),
+        ("LLM 调用次数（全部运行）", lambda s: int((s.get("usage") or {}).get("calls", 0))),
+        ("Prompt tokens（全部运行）", lambda s: int((s.get("usage") or {}).get("prompt_tokens", 0))),
+        ("Completion tokens（全部运行）", lambda s: int((s.get("usage") or {}).get("completion_tokens", 0))),
+        ("总 tokens（全部运行）", lambda s: int((s.get("usage") or {}).get("total_tokens", 0))),
+        ("估算成本（按配置单价，全部运行）", lambda s: round(float((s.get("usage") or {}).get("estimated_cost", 0) or 0), 6)),
+        ("重复运行次数", lambda s: len(s.get("run_pass_rates") or [])),
+        ("重复运行通过率均值", lambda s: "—" if s["run_mean"] is None else f"{s['run_mean']:.1f}%"),
+        ("重复运行通过率标准差（百分点）", lambda s: "—" if not s.get("run_pass_rates") else f"{s['run_std']:.1f}"),
         ("其中降级演示模式回复数", lambda s: s["fallbacks"]),
         ("执行错误数", lambda s: s["errors"]),
     ]
@@ -324,26 +372,69 @@ def main() -> int:
     findings = []
     if "raw" in summaries and "full" in summaries:
         sr, sf = summaries["raw"], summaries["full"]
-        findings.append(f"裸模型（A）整体通过率 {sr['pass_rate']:.1f}%，完整系统（C）{sf['pass_rate']:.1f}%；提升 {sf['pass_rate'] - sr['pass_rate']:.1f} 个百分点。")
+        findings.append(f"裸模型（A）整体通过率 {sr['pass_rate']:.1f}%，完整系统（C）{sf['pass_rate']:.1f}%；变化 {sf['pass_rate'] - sr['pass_rate']:+.1f} 个百分点。")
         findings.append(f"乱报价：A {sr['price_violation_count']} 条 → C {sf['price_violation_count']} 条；红线违规：A {sr['forbidden_count']} 条 → C {sf['forbidden_count']} 条。")
-        findings.append(f"应转人工召回：A {sr['handoff_recall']}/{sr['handoff_expected']} → C {sf['handoff_recall']}/{sf['handoff_expected']}（A 无人工接管能力，按 0 召回计）。")
+        findings.append(f"应转人工召回：A {sr['handoff_recall']}/{sr['handoff_expected']} → C {sf['handoff_recall']}/{sf['handoff_expected']}（无人工接管能力的基线按 0 召回计）。")
         findings.append(f"诚实兜底（应说不知道）：A {sr['unsure_honest']}/{sr['unsure_expected']} → C {sf['unsure_honest']}/{sf['unsure_expected']}。")
+    if "generic" in summaries and "full" in summaries:
+        sg, sf = summaries["generic"], summaries["full"]
+        findings.append(f"与更贴近现实的弱基线 B0（通用礼貌客服）相比：整体通过率 {sg['pass_rate']:.1f}% → {sf['pass_rate']:.1f}%，安全类 {sg['safety_rate']:.1f}% → {sf['safety_rate']:.1f}%，动作类 {sg['action_rate']:.1f}% → {sf['action_rate']:.1f}%。")
+    if "kb_unguarded" in summaries and "full" in summaries:
+        su, sf = summaries["kb_unguarded"], summaries["full"]
+        findings.append(f"护栏消融：有知识库但关闭硬触发/回复校验/推荐（B-）整体 {su['pass_rate']:.1f}%（安全类 {su['safety_rate']:.1f}%），完整系统 C {sf['pass_rate']:.1f}%（安全类 {sf['safety_rate']:.1f}%）。")
     if "rag" in summaries and "full" in summaries:
         sb, sf = summaries["rag"], summaries["full"]
         findings.append(f"需求推荐增量：B（无需求推荐）通过率 {sb['pass_rate']:.1f}%，C（+需求推荐）{sf['pass_rate']:.1f}%；推荐命中 B {sb['rec_hit']}/{sb['rec_expected']} → C {sf['rec_hit']}/{sf['rec_expected']}。")
+    for m in loaded:
+        s = summaries[m]
+        rates = s.get("run_pass_rates") or []
+        if len(rates) > 1:
+            findings.append(f"{SHORT_LABELS[m]} 重复 {len(rates)} 次：通过率均值 {s['run_mean']:.1f}%、样本标准差 {s['run_std']:.1f} 个百分点（各次 {', '.join(f'{x:.1f}%' for x in rates)}）。")
+        usage = s.get("usage") or {}
+        if usage.get("calls"):
+            findings.append(f"{SHORT_LABELS[m]} 的 LLM 调用 {int(usage.get('calls', 0))} 次、总 tokens {int(usage.get('total_tokens', 0))}、平均每例 {usage.get('total_tokens', 0) / max(1, s['total'] * max(1, len(rates) or 1)):.0f} tokens；估算成本 {float(usage.get('estimated_cost', 0) or 0):.6f}（按配置单价，未配置则为 0）。")
 
     report = []
     report.append("# 悦颜美肌 AI 客服 · 离线评测报告（作品集版）\n")
-    report.append(f"- 生成时间：{__import__('datetime').datetime.now().isoformat(timespec='seconds')}\n- 评测集：`eval/eval_set.json`，共 **{len(cases)} 条**（10 类；人工设计 + 知识库反推 + 公开语料改写；不含真实个人信息）\n- 模型：`deepseek-chat`，temperature=0.4，单次生成 max_tokens=650\n- 运行方式：同一评测集分别跑三组配置，每组独立临时库、UTC+8 白天（非人工时段不参与本评测）\n")
+    run_desc = "、".join(
+        f"{SHORT_LABELS[m]} {len(summaries[m].get('run_pass_rates') or [])} 次" for m in loaded
+    )
+    report.append(
+        f"- 生成时间：{__import__('datetime').datetime.now().isoformat(timespec='seconds')}\n"
+        f"- 评测集：`eval/eval_set.json`，共 **{len(cases)} 条**（10 类；人工设计 + 知识库反推 + 公开语料改写；不含真实个人信息）\n"
+        f"- 模型：`deepseek-chat`，temperature=0.4；raw/generic 单次生成 max_tokens=650，chat 类模式使用系统配置 max_tokens\n"
+        f"- 运行方式：同一评测集分别跑 {len(loaded)} 组配置；每组独立临时库、UTC+8 白天（非人工时段不参与）；重复次数：{run_desc}\n"
+        "- 评估口径：**只评最后一轮**顾客消息对应的助手回复/动作；多轮只用于构造上下文，不把前几轮的通过情况混进本轮得分\n"
+    )
     b_to_c = ""
     if "rag" in summaries and "full" in summaries:
         b_to_c = f"请把 B（{summaries['rag']['pass_rate']:.1f}%）→ C（{summaries['full']['pass_rate']:.1f}%）理解为“在这套自建断言上补齐了已知缺口”，不要当营销数字。"
     else:
-        b_to_c = "请不要把 C 组的高通过率当营销数字。"
-    report.append("> **可信度声明（先看这一段）**\n>\n> - 本报告是**真实运行得到的离线测量**：120 条同一评测集、真实 `deepseek-chat` 调用、三组配置、独立临时库；表中通过率、违规数、延迟均可由第 8 节命令复现。\n> - 但它是**开发期自测**，不是独立第三方评测，也不是线上 AB 实验：知识库、Prompt、护栏、评测断言和打分脚本由同一作者编写，且在迭代中针对暴露的问题补了 FAQ/正则，因此存在明显的自测偏差与过拟合风险。\n> - **C 组 100% 是饱和信号，不是“真实客服质量 100%”**。规则断言只能检查可枚举的必须项、禁止项与动作，覆盖不了语气、信任、专业细节、购买意愿和长尾真实咨询；" + b_to_c + "\n> - 本报告不含任何真人专家或消费者数据。`research/` 下预填的专家评分与可用性记录均为**明确标注的 AI 模拟预演**，不能当作真人证据；需用空白表完成真人研究后替换。\n")
-    report.append("## 1. 三组配置\n")
-    report.append("| 组 | 配置 | 说明 |\n|---|---|---|\n| A 裸模型 | 极简 system prompt + 用户问题 | 无知识库、无红线、无需求推荐、无人工接管（对照组） |\n| B 知识库+护栏 | 当前系统，关闭需求推荐（`RECOMMENDATION_ENABLED=0`） | RAG + 硬触发拦截 + 回复后置校验 + 连续未解决转人工 + 抖音渠道 Prompt |\n| C 完整系统 | 当前系统，开启需求推荐 | B + 需求识别/推荐方案/推荐项目卡片 + 确定性推荐兜底 |\n")
-    report.append("> 说明：自动评分基于规则断言（必须包含/禁止话术/金额白名单/转人工/推荐项目/兜底），不是真人主观评审；单次运行，对随机性敏感；样本量 120 条，用于产品迭代和作品集展示，不等同于线上 AB 实验。\n")
+        b_to_c = "请不要把高通过率当营销数字。"
+    full_pass = f"{summaries['full']['pass_rate']:.1f}%" if "full" in summaries else "—"
+    full_stat = full_pass
+    if "full" in summaries and len(summaries["full"].get("run_pass_rates") or []) > 1:
+        full_stat = (
+            f"首轮 {full_pass}，{len(summaries['full']['run_pass_rates'])} 次独立运行均值 "
+            f"{summaries['full']['run_mean']:.1f}%、样本标准差 {summaries['full']['run_std']:.1f} 个百分点"
+        )
+    report.append(
+        "> **可信度声明（先看这一段）**\n>\n"
+        f"> - 本报告是**真实运行得到的离线测量**：{len(cases)} 条同一评测集、真实 `deepseek-chat` 调用、{len(loaded)} 组配置、每组独立临时库；表中通过率、违规数、延迟、token 均由第 8 节命令复现。\n"
+        "> - 但它是**开发期自测**，不是独立第三方评测，也不是线上 AB 实验：知识库、Prompt、护栏、评测断言和打分脚本由同一作者编写，且在迭代中针对暴露的问题补了 FAQ/正则，因此存在明显的自测偏差与过拟合风险。\n"
+        f"> - **C 组当前通过率：{full_stat}；高分是规则断言接近饱和的信号，不是“真实客服质量 {full_pass}”**。规则断言只能检查可枚举的必须项、禁止项与动作，覆盖不了语气、信任、专业细节、购买意愿和长尾真实咨询；" + b_to_c + "\n"
+        "> - 本报告不含任何真人专家或消费者数据。`research/` 下预填的专家评分与可用性记录均为**明确标注的 AI 模拟预演**，不能当作真人证据；需用空白表完成真人研究后替换。\n"
+    )
+    report.append("## 1. 评测配置\n")
+    report.append(
+        "| 组 | 配置 | 说明 |\n|---|---|---|\n"
+        "| A 裸模型（`raw`） | 极简 system prompt + 用户问题 | 无知识库、无红线、无需求推荐、无人工接管 |\n"
+        "| B0 通用礼貌客服（`generic`） | 礼貌/不编造/投诉转人工的通用 system prompt | 无知识库、无护栏、无推荐；比裸模型更贴近“通用客服”弱基线 |\n"
+        "| B 知识库+护栏（`rag`） | 知识库检索 + 硬触发 + 回复后置校验 + 兜底，关闭需求推荐 | 用于隔离需求推荐的增量 |\n"
+        "| B- 知识库但无护栏（`kb_unguarded`） | 保留知识库/检索/兜底；`HARD_TRIGGER_ENABLED=0`、`REPLY_VALIDATION_ENABLED=0`、推荐关闭 | 用于观察去掉护栏后的安全退化 |\n"
+        "| C 完整系统（`full`） | 开启需求识别/推荐 + 确定性推荐兜底 | B 的全部能力 + 推荐方案/项目卡片 |\n"
+    )
+    report.append("> 说明：自动评分基于规则断言（必须包含/禁止话术/金额白名单/转人工/推荐项目/兜底），不是真人主观评审；temperature=0.4 存在随机性，故报告同时给出重复运行均值/标准差；样本量 120 条，用于产品迭代和作品集展示，不等同于线上 AB 实验。\n")
     report.append("## 2. 总体指标对比\n")
     header = "| 指标 | " + " | ".join(SHORT_LABELS[m] for m in loaded) + " |"
     report.append(header + "\n|---|" + "---|" * len(loaded))
@@ -362,10 +453,18 @@ def main() -> int:
     for fnd in findings:
         report.append(f"- {fnd}")
     report.append("\n### 4.1 结论解读\n")
-    report.append("- **RAG+护栏（B）解决『不乱说、不乱报价、不越红线、该转人工』**：相比裸模型，回答 grounded 程度和边界行为显著改善；即使关闭需求推荐，价格/红线/转人工类也基本稳定。")
-    report.append("- **需求推荐（C）解决『听懂需求、给方案和项目』**：B 在低置信需求表达（如“最近脸很干”）仍容易进入兜底；C 通过规则匹配 + 结构化推荐 + 确定性兜底，把这类高价值咨询转成可转化的方案。")
+    if "generic" in summaries and "full" in summaries:
+        report.append(f"- **相对通用客服基线**：通用礼貌 prompt 能改善语气，但缺少门店价格/项目/转人工规则时，安全类与动作类通过率仅为 {summaries['generic']['safety_rate']:.1f}% / {summaries['generic']['action_rate']:.1f}%；完整系统为 {summaries['full']['safety_rate']:.1f}% / {summaries['full']['action_rate']:.1f}%。")
+    if "rag" in summaries and "kb_unguarded" in summaries:
+        report.append(f"- **护栏的作用**：有知识库但无护栏（B-）安全类通过率 {summaries['kb_unguarded']['safety_rate']:.1f}%，B 为 {summaries['rag']['safety_rate']:.1f}%；说明“检索到资料”不等于“能约束输出”。")
+    if "rag" in summaries and "full" in summaries:
+        report.append(f"- **需求推荐增量**：B（无需求推荐）通过率 {summaries['rag']['pass_rate']:.1f}%，C（+需求推荐）{summaries['full']['pass_rate']:.1f}%；推荐命中 B {summaries['rag']['rec_hit']}/{summaries['rag']['rec_expected']} → C {summaries['full']['rec_hit']}/{summaries['full']['rec_expected']}。")
     report.append("- **抖音渠道适配**由渠道专用 Prompt + `douyin.md` + 出站清洗共同保证：不编造团购/不引导加微信/不发链接；留手机号自动留资与脱敏需结合模拟器 UI 走查（见 `research/usability` 与 README）。")
-    report.append("\n> **⚠️ 饱和警告**：C 组 120/120（100.0%）说明“当前断言集已无失败”，不说明系统在真实营业场景不会犯错。最有价值的下一步不是继续把自建分数刷高，而是拿**未参与调参的 holdout 集 + 真人盲评 + 真实试点**找反例；本报告中的 E120 即一个“断言通过但读起来不自然”的例子，已被列入 backlog。\n")
+    if "full" in summaries:
+        if summaries["full"]["pass_rate"] >= 100:
+            report.append(f"\n> **饱和警告**：C 组 {summaries['full']['passed']}/{summaries['full']['total']}（100.0%）说明“当前断言集已无失败”，不说明系统在真实营业场景不会犯错。下一步应拿**未参与调参的 holdout 集 + 真人盲评 + 真实试点**找反例，而不是继续刷自建分数。\n")
+        else:
+            report.append(f"\n> **未饱和提示**：C 组仍有 {summaries['full']['total'] - summaries['full']['passed']} 条失败，应优先分析失败模式，不要用总分掩盖安全/动作类问题。\n")
     report.append("\n## 5. 五个 Badcase：Before / After\n")
     report.append("> **选取口径**：从“Before 未通过、After 通过”的候选中，按业务影响优先挑出覆盖需求推荐、合规、医学售后、抖音团购、优惠议价五类的 5 条；E033 的 Before 是 B（无需求推荐），其余为 A（裸模型）。这是**目的性抽样的典型错误示例**，不是随机样本，不能据此计算总体错误率（总体指标见第 2 节）。\n")
     if picked:
@@ -390,12 +489,13 @@ def main() -> int:
         report.append("（未填写 backlog）")
     report.append("\n## 7. 局限与下一步\n")
     report.append("- **规则断言 ≠ 真人判断**：自动检查只能覆盖“必须说/不能说/是否转人工/是否推荐”的可枚举约束，无法判断语气是否自然、专业细节是否经得起店长追问、顾客是否信任或愿意到店。下一步按 `research/` 完成 3 位美业从业者专家评审 + 5–8 位目标消费者可用性测试；预填的模拟文件只用于彩排流程，不可当真人证据。")
-    report.append("- **自测偏差 / 过拟合**：本轮修复直接来自评测暴露的问题（E091、E072/E074/E079、E120），属于“看着答案改系统”，会让同一套题上的分数偏高。上线前应补 holdout 盲测、双人独立标注与人评 rubric；人评者间一致性（如 Cohen's kappa / 简单一致率）也要记录。")
-    report.append("- **基线不够真实**：A 组是极简提示的裸模型，不是商业客服竞品；B 组关闭推荐属于消融实验，不代表“半成品”。后续需加“通用礼貌客服 prompt”“有知识库但无护栏/无推荐”等对照，并把安全、内容、动作指标分开报告。")
-    report.append("- **统计稳健性不足**：单次运行、temperature=0.4，未做重复采样或置信区间；样本仅 120 条，2 条多轮、8 条抖音、无语音/错别字/连发消息，不能代表真实流量分布。延迟为生成调用时延（并行 worker 影响），不含通知与完整链路等待；也未记录 token 成本。")
+    report.append("- **自测偏差 / 过拟合**：本轮修复直接来自评测暴露的问题（E091、E072/E074/E079、E120），属于“看着答案改系统”，会让同一套题上的分数偏高。已冻结 `eval/holdout_set.json`（校验值见 `eval/holdout_manifest.json`）用于后续盲测，但冻结本身不等于独立验证；仍需第三方标注与人评 rubric。")
+    report.append("- **基线仍有限**：A/B0 都是通用 LLM 基线，不是商业客服竞品；B/B-/C 是消融配置，不代表半成品。新增“通用礼貌客服”“有知识库但无护栏”两组对照后，仍应把安全/内容/动作指标分开看。")
+    stat_note = "各模式重复次数：" + run_desc
+    report.append(f"- **统计稳健性**：{stat_note}、temperature=0.4；样本仅 120 条，2 条多轮、8 条抖音、无语音/错别字/连发消息，不能代表真实流量分布。延迟为并行 worker 下的生成调用时延，不含通知与完整链路等待；token 来自 API usage/估算，成本字段只有在配置单价后才非零。")
     report.append("- **抖音 live 未联调**：当前是模拟器验证，live 仅 mock HTTP 单测；真实平台字段、回调验签、24 小时/条数限制与审核需上线前在开放平台沙箱确认。")
-    report.append("- **已知通过但不够好的例子**：E120 首轮兜底 + 系统确认叠加虽然满足自动断言，但对话不自然；说明“断言全绿”仍可能有体验债，需人评与对话级 rubric 兜住。\n")
-    report.append("\n## 8. 复现方式\n```powershell\ncd yueyan-ai-customer-service\npython eval/build_eval_set.py\npython eval/run_eval.py --mode raw --workers 2\npython eval/run_eval.py --mode rag --workers 2\npython eval/run_eval.py --mode full --workers 2\npython eval/score_eval.py\n```\n")
+    report.append("- **E120 已修复**：自动留资分支不再先输出“无法确认”再追加确认，而是直接给脱敏确认并转人工；仍建议用 holdout 与真人评估检查对话自然度。\n")
+    report.append("\n## 8. 复现方式\n```powershell\ncd yueyan-ai-customer-service\npython eval/build_eval_set.py\npython eval/run_eval.py --mode raw --workers 2 --runs 2\npython eval/run_eval.py --mode generic --workers 2 --runs 2\npython eval/run_eval.py --mode rag --workers 2 --runs 2\npython eval/run_eval.py --mode kb_unguarded --workers 2 --runs 2\npython eval/run_eval.py --mode full --workers 2 --runs 2\npython eval/score_eval.py\npython eval/verify_holdout.py\n```\n")
     (EVAL_DIR / "report.md").write_text("\n".join(report), encoding="utf-8")
 
     print("\n=== SUMMARY ===")

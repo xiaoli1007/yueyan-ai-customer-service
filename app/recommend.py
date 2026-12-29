@@ -159,10 +159,19 @@ class Recommender:
             "disclaimer": DISCLAIMER,
         }
 
-    def build(self, text: str) -> dict | None:
-        """优先匹配具体困扰；没有具体困扰但属于“想了解/推荐”意图时返回通用推荐；否则 None。"""
+    def build(self, text: str, context: str = "") -> dict | None:
+        """优先匹配具体困扰；没有具体困扰但属于“想了解/推荐”意图时返回通用推荐；否则 None。
+
+        context 仅用于当前消息本身没有需求线索时的指代/追问（例如上一轮说脸干，
+        这一轮只问“那这个呢”）；当前消息自己的明确需求与点名项目优先。
+        """
         matches = self.detect(text)
         explicit = self.explicit_projects(text)
+        general = self.is_general_intent(text)
+        if not matches and not explicit and not general and (context or "").strip():
+            combined = f"{context.strip()} {text.strip()}"
+            matches = self.detect(combined)
+            general = self.is_general_intent(combined)
         if matches:
             primary = matches[0]["concern"]
             secondaries = [m["concern"] for m in matches[1:3]]
@@ -177,7 +186,7 @@ class Recommender:
                 rec["recommendations"][0]["project"] if rec["recommendations"] else ""
             )
             return rec
-        if self.is_general_intent(text):
+        if general:
             if explicit:
                 # 明确问某个项目 + 泛化“想了解” → 走正常项目问答
                 return None

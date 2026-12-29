@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>员工登录 · 悦颜美肌 AI 客服</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <section class="login-card card">
+      <div class="brand-inline">
+        <div class="logo-mark">悦</div>
+        <div class="brand-copy">
+          <span class="brand-name-sm">悦颜美肌</span>
+          <span class="brand-sub-sm">AI 客服工作台</span>
+        </div>
+      </div>
+      <h1 class="login-title">员工登录</h1>
+      <p id="loginNote" class="login-note">管理员可查看数据看板；坐席可接待会话、查看线索与抖音模拟器。</p>
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginUsername">账号</label>
+          <input id="loginUsername" name="username" type="text" autocomplete="username" maxlength="80" required>
+        </div>
+        <div class="field">
+          <label for="loginPassword">密码</label>
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" maxlength="200" required>
+        </div>
+        <p id="loginError" class="login-error" role="alert"></p>
+        <button id="loginBtn" class="btn primary block" type="submit">登录</button>
+      </form>
+      <p class="login-help">登录状态保存在 HttpOnly Cookie 中；写操作需要 CSRF Token。公共电脑请在使用后退出登录。</p>
+      <div class="login-links">
+        <a href="/">客户对话页</a>
+        <span>·</span>
+        <a href="/dashboard">数据看板</a>
+      </div>
+    </section>
+  </main>
+  <script src="/assets/common.js"></script>
+  <script src="/assets/login.js"></script>
+</body>
+</html>

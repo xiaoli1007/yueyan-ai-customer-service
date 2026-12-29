@@ -1,15 +1,26 @@
-"""HTTP 接口层：标准库 ThreadingHTTPServer + 静态资源 + JSON API。"""
+"""HTTP 接口层：标准库 ThreadingHTTPServer + 静态资源 + JSON API。
+
+安全边界（v1.2）：
+- 管理端（坐席台/看板/线索/设置/知识重载/数据导出）按角色鉴权；
+- 客户对话 API 为公开入口，做 Origin 校验与限流；
+- 抖音 Webhook 独立放行（不要求登录 Cookie），但强制验签；
+- 有会话的写请求需 CSRF 头；无会话的客户公开接口靠 SameSite/Origin/限流降低滥用。
+"""
 from __future__ import annotations
 
 import json
 import logging
 import mimetypes
 import re
+import threading
+import time
+from collections import defaultdict, deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, unquote, urlsplit
+from urllib.parse import parse_qs, quote, unquote, urlsplit
 
-from . import chat, config, douyin, store
+from . import __version__, auth, chat, config, douyin, guardrails, llm, store
+from .utils import now_str
 
 _log = logging.getLogger("yueyan.api")
 
@@ -31,17 +42,36 @@ _CSP = (
     "script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
 )
 
+# ---------- 进程内简单限流（滑动窗口） ----------
+_RATE_LOCK = threading.Lock()
+_RATE_BUCKETS: dict[str, deque[float]] = defaultdict(deque)
+
+
+def _rate_allow(key: str, limit: int) -> bool:
+    if limit <= 0:
+        return True
+    now = time.monotonic()
+    with _RATE_LOCK:
+        q = _RATE_BUCKETS[key]
+        while q and now - q[0] >= 60.0:
+            q.popleft()
+        if len(q) >= limit:
+            return False
+        q.append(now)
+        return True
+
 
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
-    server_version = "YueyanAI/1.1"
+    server_version = "YueyanAI/1.2"
 
-    # ---------- 基础 ----------
+    # ---------- 基础响应 ----------
     def log_message(self, fmt, *args):  # noqa: A003 - BaseHTTPRequestHandler 约定
         if self.command != "GET":
             _log.info("%s %s", self.command, urlsplit(self.path).path)
 
-    def _send(self, status: int, body: bytes | str = b"", content_type: str = "application/json; charset=utf-8") -> None:
+    def _send(self, status: int, body: bytes | str = b"", content_type: str = "application/json; charset=utf-8",
+              extra_headers: list[tuple[str, str]] | None = None) -> None:
         if isinstance(body, str):
             body = body.encode("utf-8")
         self.send_response(status)
@@ -52,15 +82,93 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "same-origin")
         self.send_header("Content-Security-Policy", _CSP)
+        for k, v in extra_headers or []:
+            self.send_header(k, v)
         self.end_headers()
         if body:
             self.wfile.write(body)
 
-    def _json(self, status: int, obj) -> None:
-        self._send(status, json.dumps(obj, ensure_ascii=False, default=str))
+    def _json(self, status: int, obj, extra_headers: list[tuple[str, str]] | None = None) -> None:
+        self._send(status, json.dumps(obj, ensure_ascii=False, default=str), extra_headers=extra_headers)
 
     def _error(self, status: int, message: str) -> None:
         self._json(status, {"error": message})
+
+    def _redirect(self, location: str) -> None:
+        self.send_response(302)
+        self.send_header("Location", location)
+        self.send_header("Content-Length", "0")
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+
+    # ---------- 鉴权 / CSRF / Origin ----------
+    def _client_ip(self) -> str:
+        try:
+            return str(self.client_address[0])
+        except Exception:  # noqa: BLE001
+            return "unknown"
+
+    def _session(self) -> dict | None:
+        cookies = auth.parse_cookie(self.headers.get("Cookie"))
+        return auth.verify_session(cookies.get("yueyan_session"))
+
+    def _auth_role(self) -> tuple[str | None, dict | None]:
+        if not config.AUTH_ENABLED:
+            return "admin", {"role": "admin", "username": "demo", "csrf": "", "bypass": True}
+        sess = self._session()
+        if not sess:
+            return None, None
+        return sess.get("role"), sess
+
+    def _require(self, roles: tuple[str, ...] = ("admin", "agent")) -> dict | None:
+        role, sess = self._auth_role()
+        if role is None:
+            self._error(401, "请先登录")
+            return None
+        if role not in roles:
+            self._error(403, "权限不足")
+            return None
+        return sess
+
+    def _origin_ok(self) -> bool:
+        origin = (self.headers.get("Origin") or "").strip().rstrip("/")
+        if not origin:
+            return True  # 非浏览器/同源请求；浏览器跨站请求会带 Origin
+        host = (self.headers.get("Host") or "").strip()
+        try:
+            o = urlsplit(origin)
+        except Exception:  # noqa: BLE001
+            return False
+        if host and o.scheme in ("http", "https") and o.netloc == host:
+            return True
+        return origin in config.ALLOWED_ORIGINS
+
+    def _csrf_ok(self) -> bool:
+        """
+
+        未启用鉴权时跳过；匿名客户的公开 API 没有会话 Cookie，交给 SameSite + Origin + 限流。
+        只要请求带了有效会话 Cookie，所有非 GET 请求都必须带匹配的 X-CSRF-Token。
+        """
+        if not config.AUTH_ENABLED:
+            return True
+        sess = self._session()
+        if not sess:
+            return True
+        return auth.verify_csrf(sess, self.headers.get("X-CSRF-Token"))
+
+    def _set_session_cookie(self, token: str, csrf: str) -> None:
+        secure = (self.headers.get("X-Forwarded-Proto") or "").split(",")[0].strip().lower() == "https"
+        max_age = int(config.SESSION_TTL_SECONDS)
+        cookies = [
+            f"yueyan_session={token}; Path=/; HttpOnly; SameSite=Strict; Max-Age={max_age}" + ("; Secure" if secure else ""),
+            f"yueyan_csrf={csrf}; Path=/; SameSite=Strict; Max-Age={max_age}" + ("; Secure" if secure else ""),
+        ]
+        for c in cookies:
+            self.send_header("Set-Cookie", c)
+
+    def _clear_session_cookie(self) -> None:
+        for name in ("yueyan_session", "yueyan_csrf"):
+            self.send_header("Set-Cookie", f"{name}=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0")
 
     def _read_json(self) -> dict:
         try:
@@ -99,44 +207,99 @@ class Handler(BaseHTTPRequestHandler):
         candidate = (assets_root / rel).resolve()
         if not candidate.is_relative_to(assets_root) or not candidate.is_file():
             return self._error(404, "Not Found")
-        data = candidate.read_bytes()
+        try:
+            data = candidate.read_bytes()
+        except OSError:
+            return self._error(404, "Not Found")
         ctype = _MIME.get(candidate.suffix.lower()) or mimetypes.guess_type(str(candidate))[0] or "application/octet-stream"
         self._send(200, data, ctype)
+
+    def _serve_protected_page(self, roles: tuple[str, ...], next_path: str, file_name: str) -> None:
+        role, _sess = self._auth_role()
+        if role is None:
+            return self._redirect("/login?next=" + quote(next_path))
+        if role not in roles:
+            return self._redirect("/agent" if role == "agent" else "/login")
+        self._serve_file(config.STATIC_DIR / file_name)
 
     # ---------- GET ----------
     def do_GET(self) -> None:  # noqa: N802
         parsed = urlsplit(self.path)
         path = unquote(parsed.path)
         query = parse_qs(parsed.query)
+        if path.startswith("/api/") and not _rate_allow(f"get:{self._client_ip()}", config.RATE_LIMIT_PER_MINUTE):
+            return self._error(429, "请求过于频繁，请稍后再试")
         try:
             if path in ("/", "/index.html"):
                 return self._serve_file(config.STATIC_DIR / "index.html")
+            if path in ("/login", "/login.html"):
+                return self._serve_file(config.STATIC_DIR / "login.html")
             if path in ("/agent", "/agent/"):
-                return self._serve_file(config.STATIC_DIR / "agent.html")
+                return self._serve_protected_page(("admin", "agent"), "/agent", "agent.html")
             if path in ("/dashboard", "/dashboard/"):
-                return self._serve_file(config.STATIC_DIR / "dashboard.html")
+                return self._serve_protected_page(("admin",), "/dashboard", "dashboard.html")
             if path in ("/douyin-sim", "/douyin-sim/", "/douyin"):
-                return self._serve_file(config.STATIC_DIR / "douyin.html")
+                return self._serve_protected_page(("admin", "agent"), "/douyin-sim", "douyin.html")
             if path == "/favicon.ico":
                 return self._serve_file(config.STATIC_DIR / "assets" / "favicon.svg")
             if path.startswith("/assets/"):
                 return self._serve_asset(path[len("/assets/"):])
 
+            if path == "/api/health":
+                try:
+                    store.get_ai_enabled()
+                    db_ok = True
+                except Exception:  # noqa: BLE001
+                    db_ok = False
+                return self._json(200 if db_ok else 503, {
+                    "ok": db_ok, "status": "ok" if db_ok else "degraded",
+                    "version": __version__, "time": now_str(),
+                    "llm_mode": llm.get_mode(), "auth_enabled": bool(config.AUTH_ENABLED), "db": db_ok,
+                })
+            if path == "/api/auth/me":
+                role, sess = self._auth_role()
+                return self._json(200, {
+                    "auth_enabled": bool(config.AUTH_ENABLED), "authenticated": role is not None,
+                    "role": role, "username": (sess or {}).get("username", "") if sess else "",
+                    "csrf": (sess or {}).get("csrf") if sess else None,
+                })
             if path == "/api/meta":
                 return self._json(200, chat.get_meta())
+            if path == "/api/llm/usage":
+                if self._require(("admin",)) is None:
+                    return None
+                return self._json(200, llm.usage_snapshot())
             if path == "/api/agent/conversations":
+                if self._require(("admin", "agent")) is None:
+                    return None
                 return self._json(200, {"conversations": store.list_conversations(limit=100)})
             m = re.fullmatch(r"/api/conversations/([A-Za-z0-9_]+)", path)
             if m:
                 return self._json(200, chat.get_state(m.group(1)))
             if path == "/api/dashboard":
+                if self._require(("admin",)) is None:
+                    return None
                 rng = (query.get("range") or ["today"])[0]
-                return self._json(200, store.compute_dashboard(rng))
+                include_demo = (query.get("include_demo") or ["1"])[0].strip().lower() not in ("0", "false", "no", "off")
+                return self._json(200, store.compute_dashboard(rng, include_demo=include_demo))
             if path == "/api/dashboard/leads":
-                return self._json(200, {"leads": store.list_leads(limit=100)})
+                if self._require(("admin",)) is None:
+                    return None
+                leads = store.list_leads(limit=100)
+                for lead in leads:
+                    lead["contact"] = guardrails.mask_contact(lead.get("contact_type", ""), lead.get("contact", ""))
+                return self._json(200, {"leads": leads})
+            if path == "/api/data/export":
+                if self._require(("admin",)) is None:
+                    return None
+                return self._json(200, store.export_all_data())
             if path == "/api/douyin/status":
+                if self._require(("admin", "agent")) is None:
+                    return None
                 return self._json(200, douyin.get_status(include_recent=True))
             if path == "/api/douyin/simulate/session":
+                if self._require(("admin", "agent")) is None:
+                    return None
                 user_id = (query.get("user_id") or [""])[0].strip()
                 if not user_id:
                     return self._error(400, "缺少 user_id")
@@ -156,9 +319,50 @@ class Handler(BaseHTTPRequestHandler):
         path = unquote(parsed.path)
         try:
             if path in douyin.WEBHOOK_PATHS:
+                # 独立放行：不要求登录 Cookie；强制验签在 douyin.handle_webhook 内完成
+                if not _rate_allow(f"webhook:{self._client_ip()}", max(600, config.RATE_LIMIT_PER_MINUTE * 2)):
+                    return self._error(429, "请求过于频繁，请稍后再试")
                 return self._handle_douyin_webhook()
+
+            if not self._origin_ok():
+                return self._error(403, "Origin 校验失败")
+            if path != "/api/auth/login" and not _rate_allow(f"post:{self._client_ip()}", config.RATE_LIMIT_PER_MINUTE):
+                return self._error(429, "请求过于频繁，请稍后再试")
+            if path == "/api/auth/login":
+                if not _rate_allow(f"login:{self._client_ip()}", config.LOGIN_RATE_LIMIT_PER_MINUTE):
+                    return self._error(429, "登录尝试过于频繁，请稍后再试")
+                data = self._read_json()
+                username = str(data.get("username", "") or "").strip()[:80]
+                role = auth.login(username, data.get("password", ""))
+                if role is None:
+                    return self._error(401, "用户名或密码错误")
+                token, csrf = auth.create_session(role, username=username)
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                body = json.dumps({"ok": True, "role": role, "csrf": csrf}, ensure_ascii=False).encode("utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.send_header("Cache-Control", "no-store")
+                self._set_session_cookie(token, csrf)
+                self.end_headers()
+                self.wfile.write(body)
+                return None
+            if path == "/api/auth/logout":
+                if not self._csrf_ok():
+                    return self._error(403, "CSRF 校验失败")
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                body = b'{"ok": true}'
+                self.send_header("Content-Length", str(len(body)))
+                self.send_header("Cache-Control", "no-store")
+                self._clear_session_cookie()
+                self.end_headers()
+                self.wfile.write(body)
+                return None
+            if not self._csrf_ok():
+                return self._error(403, "CSRF 校验失败")
             data = self._read_json()
 
+            # ----- 公开客户对话 API -----
             if path == "/api/conversations":
                 return self._json(200, chat.create_conversation(data.get("channel")))
             m = re.fullmatch(r"/api/conversations/([A-Za-z0-9_]+)/(messages|leads|csat|end)", path)
@@ -172,22 +376,31 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json(200, chat.submit_csat(cid, data.get("score")))
                 return self._json(200, chat.end_conversation(cid))
 
+            # ----- 坐席/管理端 API -----
             m = re.fullmatch(r"/api/agent/conversations/([A-Za-z0-9_]+)/(takeover|reply|release|close|learn)", path)
             if m:
                 cid, action = m.group(1), m.group(2)
+                if action == "learn":
+                    if self._require(("admin",)) is None:
+                        return None
+                    return self._json(200, chat.learn_knowledge(data.get("question", ""), data.get("answer", ""), cid))
+                if self._require(("admin", "agent")) is None:
+                    return None
                 if action == "takeover":
                     return self._json(200, chat.takeover(cid))
                 if action == "reply":
                     return self._json(200, chat.agent_reply(cid, data.get("content", "")))
                 if action == "release":
                     return self._json(200, chat.release(cid))
-                if action == "close":
-                    return self._json(200, chat.agent_close(cid))
-                return self._json(200, chat.learn_knowledge(data.get("question", ""), data.get("answer", ""), cid))
+                return self._json(200, chat.agent_close(cid))
 
             if path == "/api/agent/suggest":
+                if self._require(("admin", "agent")) is None:
+                    return None
                 return self._json(200, chat.suggest_reply(data.get("message", ""), data.get("channel") or "微信私信"))
             if path == "/api/settings":
+                if self._require(("admin",)) is None:
+                    return None
                 if "ai_enabled" not in data:
                     raise ValueError("缺少 ai_enabled 参数")
                 value = data.get("ai_enabled")
@@ -195,8 +408,16 @@ class Handler(BaseHTTPRequestHandler):
                     value = value.strip().lower() in ("1", "true", "yes", "on")
                 return self._json(200, chat.set_ai_enabled(bool(value)))
             if path == "/api/notifications/test":
+                if self._require(("admin",)) is None:
+                    return None
                 return self._json(200, chat.send_test_notification())
+            if path == "/api/knowledge/reload":
+                if self._require(("admin",)) is None:
+                    return None
+                return self._json(200, chat.reload_kb())
             if path == "/api/douyin/simulate":
+                if self._require(("admin", "agent")) is None:
+                    return None
                 return self._json(200, douyin.simulate_inbound(
                     data.get("user_id", ""), data.get("text", ""),
                     conversation_id=data.get("conversation_id") or None,
@@ -218,6 +439,32 @@ class Handler(BaseHTTPRequestHandler):
                 return self._error(500, "服务器内部错误，请查看后台日志")
             except (BrokenPipeError, ConnectionResetError):
                 return None
+
+    # ---------- DELETE（PIPL 删除） ----------
+    def do_DELETE(self) -> None:  # noqa: N802
+        parsed = urlsplit(self.path)
+        path = unquote(parsed.path)
+        try:
+            if not self._origin_ok():
+                return self._error(403, "Origin 校验失败")
+            if not _rate_allow(f"delete:{self._client_ip()}", config.RATE_LIMIT_PER_MINUTE):
+                return self._error(429, "请求过于频繁，请稍后再试")
+            if not self._csrf_ok():
+                return self._error(403, "CSRF 校验失败")
+            if self._require(("admin",)) is None:
+                return None
+            m = re.fullmatch(r"/api/conversations/([A-Za-z0-9_]+)", path)
+            if not m:
+                return self._error(404, "接口不存在")
+            result = store.delete_conversation(m.group(1))
+            if not result:
+                return self._error(404, "会话不存在")
+            return self._json(200, {"ok": True, "deleted": result})
+        except (BrokenPipeError, ConnectionResetError):
+            return None
+        except Exception:  # noqa: BLE001
+            _log.exception("DELETE %s failed", path)
+            return self._error(500, "服务器内部错误，请查看后台日志")
 
     def _handle_douyin_webhook(self) -> None:
         """抖音 Webhook：需要原始请求体做 SHA1 验签，不能先按普通 JSON 读取。"""

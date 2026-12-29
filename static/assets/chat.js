@@ -4,6 +4,7 @@
 
   const { apiGet, apiPost, renderRich, formatTime, qs, el, toast } = window.YY;
   const STORAGE_KEY = 'yueyan_conv_v1';
+  let storageKey = STORAGE_KEY;
 
   const els = {
     channelSelect: qs('#channelSelect'),
@@ -60,11 +61,11 @@
   }
 
   function saveConvId(id) {
-    try { localStorage.setItem(STORAGE_KEY, id); } catch (e) { /* ignore */ }
+    try { localStorage.setItem(storageKey, id); } catch (e) { /* ignore */ }
   }
 
   function clearConvId() {
-    try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+    try { localStorage.removeItem(storageKey); } catch (e) { /* ignore */ }
   }
 
   function scrollToBottom() {
@@ -316,7 +317,7 @@
   }
 
   async function refreshConversation() {
-    if (!state.conv || state.sending || state.pollingBusy) return;
+    if (document.hidden || !state.conv || state.sending || state.pollingBusy) return;
     state.pollingBusy = true;
     try {
       const st = await apiGet('/api/conversations/' + encodeURIComponent(state.conv.id));
@@ -719,8 +720,15 @@
   async function init() {
     bindEvents();
     await loadMeta(true);
+    // 共用电脑：登录用户的会话 ID 与账号绑定；未启用鉴权/匿名时沿用演示键，兼容旧数据。
+    try {
+      const me = await apiGet('/api/auth/me');
+      if (me && me.auth_enabled && me.authenticated) {
+        storageKey = STORAGE_KEY + ':' + (me.username || me.role || 'user');
+      }
+    } catch (e) { /* 匿名客户仍可正常使用 */ }
     let saved = null;
-    try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+    try { saved = localStorage.getItem(storageKey); } catch (e) { /* ignore */ }
     if (saved) {
       try {
         const st = await apiGet('/api/conversations/' + encodeURIComponent(saved));

@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import logging
 import re
+import sqlite3
 import threading
+from functools import wraps
 
 from . import __version__, config, demo_bot, guardrails, knowledge, llm, notify, recommend, store, utils
 
@@ -12,6 +14,26 @@ _kb: knowledge.KnowledgeBase | None = None
 _recommender: recommend.Recommender | None = None
 _kb_lock = threading.Lock()
 _learn_lock = threading.Lock()
+_conv_locks_guard = threading.Lock()
+_conv_locks: dict[str, threading.RLock] = {}
+
+
+def _conv_lock(cid: str) -> threading.RLock:
+    with _conv_locks_guard:
+        lock = _conv_locks.get(cid)
+        if lock is None:
+            lock = threading.RLock()
+            _conv_locks[cid] = lock
+        return lock
+
+
+def _serialized(method):
+    """把需要原子性的会话操作串行化（RLock，允许内部再次调用）。"""
+    @wraps(method)
+    def wrapper(cid, *args, **kwargs):
+        with _conv_lock(cid):
+            return method(cid, *args, **kwargs)
+    return wrapper
 
 _INTEREST_RE = re.compile(
     r"多少钱|价格|价位|价目|收费|费用|怎么卖|套餐|体验|能约|可以约|想约|预约|约个|约一下|想订|想定|想做|想试|"
@@ -52,11 +74,12 @@ def get_recommender(kb: knowledge.KnowledgeBase) -> recommend.Recommender:
         return _recommender
 
 
-def reload_kb() -> None:
+def reload_kb() -> dict:
     global _kb, _recommender
     with _kb_lock:
         _kb = knowledge.KnowledgeBase()
         _recommender = None
+        return {"ok": True, "reloaded_at": utils.now_str(), **(_kb.stats() if hasattr(_kb, "stats") else {})}
 
 
 # =====================================================================
@@ -169,6 +192,9 @@ def _notify_handoff_async(cid: str, hid: int, trigger: str, detail: str) -> None
             title, text = format_handoff_notification(conv, trigger, detail, messages, lead)
             result = notify.send_notification(title, text)
             store.update_handoff_notify(hid, 1 if result.get("ok") else 0, "、".join(result.get("channels") or []))
+        except sqlite3.OperationalError as exc:
+            # 例如测试/数据清理时数据库被移除；这不是通知通道错误，降级为告警即可。
+            _log.warning("handoff notify skipped cid=%s hid=%s: %s", cid, hid, exc)
         except Exception:  # noqa: BLE001
             _log.exception("handoff notify failed cid=%s hid=%s", cid, hid)
 
@@ -190,6 +216,8 @@ def _notify_lead_async(lead_id: int, handoff_id: int | None = None) -> None:
             store.update_lead_notify(lead_id, ok, channels)
             if handoff_id:
                 store.update_handoff_notify(handoff_id, ok, channels)
+        except sqlite3.OperationalError as exc:
+            _log.warning("lead notify skipped lead_id=%s: %s", lead_id, exc)
         except Exception:  # noqa: BLE001
             _log.exception("lead notify failed lead_id=%s", lead_id)
 
@@ -236,22 +264,49 @@ def _append_after_hours_note(text: str) -> str:
 
 def _history_messages(cid: str) -> list[dict]:
     msgs = store.get_messages(cid)
-    out: list[dict] = []
-    for m in msgs[-20:]:
+    entries: list[dict] = []
+    for m in msgs[-30:]:
         meta = m.get("meta") or {}
         if meta.get("kind") == "lead_confirmation":
             continue  # 留资确认含联系方式，不发送给模型
         role = m.get("role")
         if role == "user":
             r = "user"
-        elif role in ("assistant", "human"):
+        elif role == "human":
+            r = "assistant"
+        elif role == "assistant":
             r = "assistant"
         else:
             continue
         content = guardrails.mask_pii(m.get("content", ""))[:1200]
+        if role == "human":
+            content = "[人工顾问] " + content
         if content.strip():
-            out.append({"role": r, "content": content})
+            entries.append({"role": r, "content": content})
+    budget = int(getattr(config, "HISTORY_TOKEN_BUDGET", 1800) or 0)
+    out: list[dict] = []
+    used = 0
+    for item in reversed(entries):
+        cost = llm._estimate_tokens(item["content"]) + 8
+        if budget > 0 and out and used + cost > budget:
+            break
+        if budget > 0 and not out and cost > budget:
+            item = {"role": item["role"], "content": llm._truncate_to_tokens(item["content"], max(32, budget - 8))}
+            cost = llm._estimate_tokens(item["content"]) + 8
+        out.append(item)
+        used += cost
+    out.reverse()
     return out[-16:]
+
+
+def _recent_user_context(cid: str) -> str:
+    """取最近 1–2 条历史用户消息作为指代/追问上下文（不含当前正在处理的这条）。"""
+    users = [
+        guardrails.mask_pii(m.get("content", ""))
+        for m in store.get_messages(cid)
+        if m.get("role") == "user"
+    ]
+    return " ".join(users[-2:])[:600]
 
 
 def _dispatch_channel_outbound(cid: str, messages: list[dict]) -> None:
@@ -415,6 +470,8 @@ def handle_message(cid: str, content: str) -> dict:
 
     is_douyin_channel = conv.get("channel") == config.DOUYIN_CHANNEL
     real_douyin = is_douyin_channel and store.get_channel_session_by_conversation(cid) is not None
+    prior_context = _recent_user_context(cid)
+    start_version = int(conv.get("version") or 0)
     store.add_message(cid, "user", content)
     after = utils.is_after_hours()
     actions: list[str] = []
@@ -423,40 +480,64 @@ def handle_message(cid: str, content: str) -> dict:
     if conv["status"] == "human":
         return {"state": _state(cid), "actions": [], "reply": None}
 
+    def superseded(current: dict) -> dict | None:
+        """长耗时生成期间会话被接管/关闭/并发修改：不再写入 AI 回复。"""
+        if current["status"] == "bot" and int(current.get("version") or 0) == start_version:
+            return None
+        return {"state": _state(cid), "actions": [], "reply": None, "superseded": True}
+
     # AI 总开关被关闭（兜底，正常会在关闭时已切换会话）
     if not store.get_ai_enabled():
-        reply = (
-            "AI 自动回复已关闭，已为您记录留言。现在是非人工服务时间（人工在线 10:00–22:00），门店上线后会尽快回复您。"
-            if after else
-            "AI 自动回复已关闭，已为您记录留言，人工顾问会在人工服务时间（10:00–22:00）尽快回复您。"
-        )
-        msg = store.add_message(cid, "assistant", reply, meta={"kind": "ai_disabled"})
-        store.update_conversation(cid, status="human", handed_off=1, handoff_reason="AI 自动回复已关闭", unresolved_count=0)
-        store.create_handoff(cid, "AI 自动回复已关闭", "顾客发消息时 AI 总开关为关闭状态")
-        _dispatch_channel_outbound(cid, [msg])
-        return {"state": _state(cid), "actions": ["handoff"], "reply": reply}
+        with _conv_lock(cid):
+            cur = store.get_conversation(cid)
+            if not cur:
+                raise ChatError(404, "会话不存在")
+            if cur["status"] == "closed":
+                raise ChatError(409, "本次咨询已结束，请开始新的对话")
+            blocked = superseded(cur)
+            if blocked is not None:
+                return blocked
+            reply = (
+                "AI 自动回复已关闭，已为您记录留言。现在是非人工服务时间（人工在线 10:00–22:00），门店上线后会尽快回复您。"
+                if after else
+                "AI 自动回复已关闭，已为您记录留言，人工顾问会在人工服务时间（10:00–22:00）尽快回复您。"
+            )
+            msg = store.add_message(cid, "assistant", reply, meta={"kind": "ai_disabled"})
+            store.update_conversation(cid, status="human", handed_off=1, handoff_reason="AI 自动回复已关闭", unresolved_count=0)
+            store.create_handoff(cid, "AI 自动回复已关闭", "顾客发消息时 AI 总开关为关闭状态")
+            _dispatch_channel_outbound(cid, [msg])
+            return {"state": _state(cid), "actions": ["handoff"], "reply": reply}
 
-    # ---------- 硬触发规则：直接转人工，不调用模型 ----------
-    hard = guardrails.detect_hard_trigger(content)
+    # ---------- 硬触发规则：直接转人工，不调用模型（可被评测消融关闭） ----------
+    hard = guardrails.detect_hard_trigger(content) if config.HARD_TRIGGER_ENABLED else None
     if hard:
-        reply = guardrails.hard_trigger_reply(hard["category"], after)
-        msg = store.add_message(cid, "assistant", reply, meta={"kind": "guardrail", "category": hard["category"], "trigger": hard["trigger"]})
-        store.add_unresolved(cid, guardrails.mask_pii(content)[:120], "规则转人工：" + hard["trigger"])
-        store.update_conversation(cid, unresolved_count=0)
-        _trigger_handoff(cid, hard["trigger"], hard.get("detail", ""))
-        conv_now = store.get_conversation(cid) or conv
-        if (not real_douyin) and (not _has_lead(cid)) and not conv_now.get("lead_form_shown"):
-            store.update_conversation(cid, lead_form_shown=1)
-            actions.append("show_lead_form")
-        actions.append("handoff")
-        _dispatch_channel_outbound(cid, [msg])
-        return {"state": _state(cid), "actions": actions, "reply": reply}
+        with _conv_lock(cid):
+            cur = store.get_conversation(cid)
+            if not cur:
+                raise ChatError(404, "会话不存在")
+            if cur["status"] == "closed":
+                raise ChatError(409, "本次咨询已结束，请开始新的对话")
+            blocked = superseded(cur)
+            if blocked is not None:
+                return blocked
+            reply = guardrails.hard_trigger_reply(hard["category"], after)
+            msg = store.add_message(cid, "assistant", reply, meta={"kind": "guardrail", "category": hard["category"], "trigger": hard["trigger"]})
+            store.add_unresolved(cid, guardrails.mask_pii(content)[:120], "规则转人工：" + hard["trigger"])
+            store.update_conversation(cid, unresolved_count=0)
+            _trigger_handoff(cid, hard["trigger"], hard.get("detail", ""))
+            conv_now = store.get_conversation(cid) or cur
+            if (not real_douyin) and (not _has_lead(cid)) and not conv_now.get("lead_form_shown"):
+                store.update_conversation(cid, lead_form_shown=1)
+                actions.append("show_lead_form")
+            actions.append("handoff")
+            _dispatch_channel_outbound(cid, [msg])
+            return {"state": _state(cid), "actions": actions, "reply": reply}
 
     # ---------- 正常问答：需求识别/推荐 → 检索 → DeepSeek / 演示回复 → 校验 ----------
     kb = get_kb()
     recommender = get_recommender(kb)
     search = kb.search(content, intent=conv.get("intent") or "", top_k=4)
-    rec = recommender.build(content) if config.RECOMMENDATION_ENABLED else None
+    rec = recommender.build(content, context=prior_context) if config.RECOMMENDATION_ENABLED else None
     prompt_search = search
     if rec is not None:
         # 把推荐项目卡放进上下文，并视为 grounded：不再因 BM25 低置信强制兜底
@@ -473,7 +554,7 @@ def handle_message(cid: str, content: str) -> dict:
         system = _build_system_prompt(conv, prompt_search, after, kb, _has_lead(cid), rec, real_douyin=real_douyin)
         messages = [{"role": "system", "content": system}] + _history_messages(cid)
         try:
-            raw = llm.complete(messages, temperature=0.4, max_tokens=750)
+            raw = llm.complete(messages, temperature=0.4, max_tokens=config.LLM_MAX_TOKENS)
             marker = guardrails.parse_markers(raw)
             reply_text = marker["text"]
         except Exception as exc:  # noqa: BLE001
@@ -483,7 +564,7 @@ def handle_message(cid: str, content: str) -> dict:
                 reply_text = recommender.render_reply(rec, douyin=is_douyin_channel)
                 marker = {"text": reply_text, "unsure": False, "lead_form": False, "human": False, "human_reason": ""}
             else:
-                demo = demo_bot.demo_reply(content, search)
+                demo = demo_bot.demo_reply(content, search, kb)
                 reply_text = demo["text"]
                 marker = {"text": reply_text, "unsure": demo["unsure"], "lead_form": False, "human": False, "human_reason": ""}
     else:
@@ -491,42 +572,59 @@ def handle_message(cid: str, content: str) -> dict:
             reply_text = recommender.render_reply(rec, douyin=is_douyin_channel)
             marker = {"text": reply_text, "unsure": False, "lead_form": False, "human": False, "human_reason": ""}
         else:
-            demo = demo_bot.demo_reply(content, search)
+            demo = demo_bot.demo_reply(content, search, kb)
             reply_text = demo["text"]
             marker = {"text": reply_text, "unsure": demo["unsure"], "lead_form": False, "human": False, "human_reason": ""}
 
     low_conf = not prompt_search.get("confident")
     is_small = demo_bot.is_smalltalk(content)
+    safety_fallback = False
+
+    def _validate(text: str) -> tuple[bool, str]:
+        if not config.REPLY_VALIDATION_ENABLED:
+            return True, ""
+        return guardrails.validate_reply(text, kb)
 
     if marker["human"] or marker["unsure"]:
-        ok, reason = guardrails.validate_reply(reply_text, kb)
+        ok, reason = _validate(reply_text)
         if not ok:
             _log.warning("回复校验未通过（%s），替换为安全兜底", reason)
             reply_text = guardrails.safe_fallback(reason)
+            safety_fallback = True
     elif low_conf and not is_small:
         reply_text = guardrails.FALLBACK_UNSURE_TEXT
         marker["unsure"] = True
         marker["lead_form"] = False
+        safety_fallback = True
     else:
-        ok, reason = guardrails.validate_reply(reply_text, kb)
+        ok, reason = _validate(reply_text)
         if not ok:
             _log.warning("回复校验未通过（%s），替换为安全兜底", reason)
             reply_text = guardrails.safe_fallback(reason)
             marker["unsure"] = True
             marker["lead_form"] = False
+            safety_fallback = True
 
-    # 已识别需求/推荐的场景：确保回复确实给出了推荐方案与推荐项目，否则用确定性推荐回复兜底
+    # 已识别需求/推荐的场景：确保回复确实给出了推荐方案与推荐项目，否则用确定性推荐回复兜底。
+    # 但安全兜底优先级最高：已经是 safe_fallback 时不允许被推荐模板覆盖。
     if rec is not None and not marker["human"]:
-        mention_ok = recommender.reply_mentions_projects(reply_text, rec)
-        if marker["unsure"] or not (reply_text or "").strip() or not mention_ok:
-            _log.info("推荐场景：模型回复未包含推荐项目或标记不确定，使用确定性推荐回复（concern=%s）", rec.get("concern_id"))
-            reply_text = recommender.render_reply(rec, douyin=is_douyin_channel)
-            marker["unsure"] = False
-            marker["lead_form"] = True
-            ok, reason = guardrails.validate_reply(reply_text, kb)
-            if not ok:
-                _log.warning("推荐文案校验未通过（%s），替换为安全兜底", reason)
-                reply_text = guardrails.safe_fallback(reason)
+        if safety_fallback:
+            marker["unsure"] = True
+            marker["lead_form"] = False
+        else:
+            mention_ok = recommender.reply_mentions_projects(reply_text, rec)
+            if marker["unsure"] or not (reply_text or "").strip() or not mention_ok:
+                _log.info("推荐场景：模型回复未包含推荐项目或标记不确定，使用确定性推荐回复（concern=%s）", rec.get("concern_id"))
+                reply_text = recommender.render_reply(rec, douyin=is_douyin_channel)
+                marker["unsure"] = False
+                marker["lead_form"] = True
+                ok, reason = _validate(reply_text)
+                if not ok:
+                    _log.warning("推荐文案校验未通过（%s），替换为安全兜底", reason)
+                    reply_text = guardrails.safe_fallback(reason)
+                    marker["unsure"] = True
+                    marker["lead_form"] = False
+                    safety_fallback = True
 
     if not (reply_text or "").strip():
         if marker["unsure"]:
@@ -536,83 +634,94 @@ def handle_message(cid: str, content: str) -> dict:
         else:
             reply_text = "您好～请问有什么可以帮您？"
 
-    # 连续未解决计数（连续 2 次 → 转人工）
-    prev = store.get_conversation(cid) or conv
-    if marker["unsure"]:
-        consecutive = int(prev.get("unresolved_count") or 0) + 1
-    else:
-        consecutive = 0
-    store.update_conversation(cid, unresolved_count=consecutive)
-    if marker["unsure"]:
-        store.add_unresolved(cid, guardrails.mask_pii(content)[:120], "知识库未覆盖或无法确认")
-    if marker["human"]:
-        reason_label = marker.get("human_reason") or "未说明"
-        store.add_unresolved(cid, guardrails.mask_pii(content)[:120], "AI 判断需人工：" + reason_label)
+    # ---------- 原子提交：期间如被坐席接管/关闭，则不发送 AI 回复 ----------
+    with _conv_lock(cid):
+        current_conv = store.get_conversation(cid)
+        if not current_conv:
+            raise ChatError(404, "会话不存在")
+        if current_conv["status"] == "closed":
+            raise ChatError(409, "本次咨询已结束，请开始新的对话")
+        blocked = superseded(current_conv)
+        if blocked is not None:
+            return blocked
 
-    handoff_trigger = None
-    handoff_detail = ""
-    if marker["human"]:
-        reason_label = marker.get("human_reason") or ""
-        handoff_trigger = "AI 判断需人工" + (f"：{reason_label}" if reason_label else "")
-        handoff_detail = "AI 根据对话判断需要人工介入"
-    elif marker["unsure"] and consecutive >= 2:
-        handoff_trigger = "AI 连续 2 次未解决"
-        handoff_detail = "连续两次无法依据知识库确认答案"
-
-    if handoff_trigger:
-        if after:
-            if "非人工服务时间" not in reply_text:
-                reply_text = reply_text.rstrip() + "\n\n现在是非人工服务时间（人工在线 10:00–22:00），我已记录，门店上线后会尽快联系您。"
-        elif ("人工顾问" not in reply_text) and ("转接人工" not in reply_text) and ("转人工" not in reply_text):
-            reply_text = reply_text.rstrip() + "\n\n我已帮您转接人工顾问，请稍等。"
-
-    reply_text = _append_after_hours_note(reply_text)
-
-    show_lead = False
-    if not _has_lead(cid):
-        if real_douyin:
-            want_lead = False
-        elif rec is not None:
-            # 需求推荐场景：不因“想了解/脸干”立刻弹大表单（推荐卡上有预约/留资按钮）；
-            # 只有明确问价/预约/体验或 AI 不确定时才自动弹留资卡。
-            want_lead = bool(marker["unsure"]) or bool(_EXPLICIT_BOOKING_RE.search(content))
+        # 连续未解决计数（连续 2 次 → 转人工）
+        prev = current_conv
+        if marker["unsure"]:
+            consecutive = int(prev.get("unresolved_count") or 0) + 1
         else:
-            want_lead = bool(marker["lead_form"]) or bool(marker["unsure"]) or _is_interest_or_booking(content)
-        current = store.get_conversation(cid) or prev
-        if want_lead and not current.get("lead_form_shown"):
-            show_lead = True
+            consecutive = 0
+        store.update_conversation(cid, unresolved_count=consecutive)
+        if marker["unsure"]:
+            store.add_unresolved(cid, guardrails.mask_pii(content)[:120], "知识库未覆盖或无法确认")
+        if marker["human"]:
+            reason_label = marker.get("human_reason") or "未说明"
+            store.add_unresolved(cid, guardrails.mask_pii(content)[:120], "AI 判断需人工：" + reason_label)
 
-    top_project = next((c.get("project_name") for c in prompt_search.get("chunks") or [] if c.get("type") == "project"), None)
-    intent_project = None
-    if rec is not None:
-        intent_project = rec.get("intent_project") or (
-            rec["recommendations"][0].get("project") if rec.get("recommendations") else None
-        )
-    elif top_project and prompt_search.get("confident"):
-        intent_project = top_project
-    if intent_project:
-        store.update_conversation(cid, intent=intent_project)
+        handoff_trigger = None
+        handoff_detail = ""
+        if marker["human"]:
+            reason_label = marker.get("human_reason") or ""
+            handoff_trigger = "AI 判断需人工" + (f"：{reason_label}" if reason_label else "")
+            handoff_detail = "AI 根据对话判断需要人工介入"
+        elif marker["unsure"] and consecutive >= 2:
+            handoff_trigger = "AI 连续 2 次未解决"
+            handoff_detail = "连续两次无法依据知识库确认答案"
 
-    sources = kb.source_titles(prompt_search.get("chunks") or []) if prompt_search.get("confident") else []
-    meta = {
-        "kind": "ai", "mode": used_mode, "unsure": bool(marker["unsure"]),
-        "confidence": bool(prompt_search.get("confident")),
-    }
-    if rec is not None:
-        meta["recommendation"] = rec
-    msg = store.add_message(cid, "assistant", reply_text, sources=sources, meta=meta)
+        if handoff_trigger:
+            if after:
+                if "非人工服务时间" not in reply_text:
+                    reply_text = reply_text.rstrip() + "\n\n现在是非人工服务时间（人工在线 10:00–22:00），我已记录，门店上线后会尽快联系您。"
+            elif ("人工顾问" not in reply_text) and ("转接人工" not in reply_text) and ("转人工" not in reply_text):
+                reply_text = reply_text.rstrip() + "\n\n我已帮您转接人工顾问，请稍等。"
 
-    if handoff_trigger:
-        _trigger_handoff(cid, handoff_trigger, handoff_detail)
-        actions.append("handoff")
-    if show_lead:
-        store.update_conversation(cid, lead_form_shown=1)
-        actions.append("show_lead_form")
+        reply_text = _append_after_hours_note(reply_text)
 
-    _dispatch_channel_outbound(cid, [msg])
-    return {"state": _state(cid), "actions": actions, "reply": reply_text}
+        show_lead = False
+        if not _has_lead(cid):
+            if real_douyin:
+                want_lead = False
+            elif rec is not None:
+                # 需求推荐场景：不因“想了解/脸干”立刻弹大表单（推荐卡上有预约/留资按钮）；
+                # 只有明确问价/预约/体验或 AI 不确定时才自动弹留资卡。
+                want_lead = bool(marker["unsure"]) or bool(_EXPLICIT_BOOKING_RE.search(content))
+            else:
+                want_lead = bool(marker["lead_form"]) or bool(marker["unsure"]) or _is_interest_or_booking(content)
+            if want_lead and not prev.get("lead_form_shown"):
+                show_lead = True
+
+        top_project = next((c.get("project_name") for c in prompt_search.get("chunks") or [] if c.get("type") == "project"), None)
+        intent_project = None
+        if rec is not None:
+            intent_project = rec.get("intent_project") or (
+                rec["recommendations"][0].get("project") if rec.get("recommendations") else None
+            )
+        elif top_project and prompt_search.get("confident"):
+            intent_project = top_project
+        if intent_project:
+            store.update_conversation(cid, intent=intent_project)
+
+        sources = kb.source_titles(prompt_search.get("chunks") or []) if prompt_search.get("confident") else []
+        meta = {
+            "kind": "ai", "mode": used_mode, "unsure": bool(marker["unsure"]),
+            "confidence": bool(prompt_search.get("confident")),
+        }
+        if rec is not None:
+            meta["recommendation"] = rec
+        msg = store.add_message(cid, "assistant", reply_text, sources=sources, meta=meta)
+
+        if handoff_trigger:
+            _trigger_handoff(cid, handoff_trigger, handoff_detail)
+            actions.append("handoff")
+        if show_lead:
+            store.update_conversation(cid, lead_form_shown=1)
+            actions.append("show_lead_form")
+
+        _dispatch_channel_outbound(cid, [msg])
+        return {"state": _state(cid), "actions": actions, "reply": reply_text}
 
 
+@_serialized
 def _trigger_handoff(cid: str, trigger: str, detail: str = "", notify_flag: bool = True) -> int | None:
     conv = store.get_conversation(cid)
     if not conv or conv["status"] == "closed":
@@ -631,6 +740,7 @@ def _trigger_handoff(cid: str, trigger: str, detail: str = "", notify_flag: bool
 # =====================================================================
 # 留资 / CSAT / 结束咨询
 # =====================================================================
+@_serialized
 def submit_lead(cid: str, payload: dict) -> dict:
     conv = store.get_conversation(cid)
     if not conv:
@@ -672,7 +782,8 @@ def submit_lead(cid: str, payload: dict) -> dict:
     # 若原本已是人工或已结束，则不再新建转人工记录
 
     name_part = f"{name}，" if name else ""
-    confirm = f"好的，已收到{name_part}联系方式：{contact_type} {contact}；意向项目：{project}；方便联系时间：{contact_time}。"
+    masked_contact = guardrails.mask_contact(contact_type, contact)
+    confirm = f"好的，已收到{name_part}联系方式：{contact_type} {masked_contact}；意向项目：{project}；方便联系时间：{contact_time}。"
     if conv["status"] == "closed":
         confirm += "门店同事会在人工服务时间（10:00–22:00）根据您留下的方式联系您。"
     elif after:
@@ -689,30 +800,49 @@ def submit_lead(cid: str, payload: dict) -> dict:
 # =====================================================================
 # 外部渠道（抖音私信）：入站消息、文字留资自动识别、会话映射
 # =====================================================================
-_CONTACT_PHONE_RE = re.compile(r"(?<!\d)(1[3-9]\d{9})(?!\d)")
-_CONTACT_WECHAT_RE = re.compile(r"微信(?:号)?(?:\s*(?:是|为|:|：))?\s*([A-Za-z][-_A-Za-z0-9]{5,19})", re.I)
+_CONTACT_PHONE_RE = re.compile(r"(?<!\d)(1[3-9]\d)[\s\-]?(\d{4})[\s\-]?(\d{4})(?!\d)")
+_CONTACT_WECHAT_RE = re.compile(
+    r"(?:微信(?:号)?|vx号?|v信|wx号?|weixin)(?:\s*(?:号|是|为|:|：))?\s*([A-Za-z][-_A-Za-z0-9]{5,19})",
+    re.I,
+)
+_SELF_CONTACT_RE = re.compile(r"(?:我的?|本人的?)\s*(?:手机号?|电话|联系方式|微信号?|微信|vx|v信)|我(?:手机|电话|微信|vx|v信)", re.I)
+_THIRD_PARTY_RE = re.compile(
+    r"朋友|同事|家人|亲戚|别人|他人|男朋友|女朋友|老公|老婆|孩子|(?:^|[，,。；;！？!\s])(?:他|她)(?:的)?(?:手机号|手机|电话|微信|联系方式)"
+)
+_CLAUSE_BOUNDARY_RE = re.compile(r"[。！？!?；;\n，,]")
+
+
+def _clause_at(text: str, pos: int) -> str:
+    left = 0
+    for m in _CLAUSE_BOUNDARY_RE.finditer(text[:pos]):
+        left = m.end()
+    m = _CLAUSE_BOUNDARY_RE.search(text, pos)
+    right = m.start() if m else len(text)
+    return text[left:right]
+
+
+def _is_other_person_contact(text: str, pos: int) -> bool:
+    """避免把“我朋友/同事的手机号”误当成顾客本人联系方式。"""
+    clause = _clause_at(text, pos)
+    return bool(_THIRD_PARTY_RE.search(clause)) and not bool(_SELF_CONTACT_RE.search(clause))
 
 
 def _extract_contact_from_text(text: str) -> tuple[str, str] | None:
     raw = text or ""
-    normalized = re.sub(r"(?<=\d)[\s\-]+(?=\d)", "", raw)
-    m = _CONTACT_PHONE_RE.search(normalized)
+    m = _CONTACT_PHONE_RE.search(raw)
     if m:
-        return "手机号", m.group(1)
+        if _is_other_person_contact(raw, m.start()):
+            return None
+        return "手机号", "".join(m.groups())
     m = _CONTACT_WECHAT_RE.search(raw)
     if m:
+        if _is_other_person_contact(raw, m.start()):
+            return None
         return "微信号", m.group(1)
     return None
 
 
-def _mask_contact(contact_type: str, contact: str) -> str:
-    if contact_type == "手机号" and len(contact) == 11:
-        return contact[:3] + "****" + contact[-4:]
-    if len(contact) <= 2:
-        return "***"
-    return contact[:2] + "***" + contact[-2:]
-
-
+@_serialized
 def _auto_create_lead_from_text(cid: str, contact_type: str, contact: str, raw_text: str, external_user_name: str = "") -> dict | None:
     """抖音等外部渠道：顾客在私信文字里主动留下手机号/微信号时自动登记线索并通知门店。"""
     conv = store.get_conversation(cid)
@@ -745,7 +875,7 @@ def _auto_create_lead_from_text(cid: str, contact_type: str, contact: str, raw_t
 
     after = utils.is_after_hours()
     project_part = f"意向项目：{project}；" if project else ""
-    confirm = f"好的，已收到您的{contact_type}（{_mask_contact(contact_type, contact)}）。{project_part}"
+    confirm = f"好的，已收到您的{contact_type}（{guardrails.mask_contact(contact_type, contact)}）。{project_part}"
     if after:
         confirm += "现在是非人工服务时间（人工在线 10:00–22:00），门店同事上线后会尽快与您联系，仅用于本次预约/咨询。"
     else:
@@ -760,7 +890,11 @@ def ingest_channel_message(
     channel: str, external_user_id: str, external_conversation_id: str, text: str,
     message_id: str, external_user_name: str = "",
 ) -> dict:
-    """处理外部渠道（如抖音私信）的一条入站文本消息：会话映射 → AI 编排 → 文字留资识别 → 返回状态。"""
+    """处理外部渠道（如抖音私信）的一条入站文本消息。
+
+    如果顾客主动留下本人手机号/微信号且尚未建线索：先存用户消息，直接自动留资并确认，
+    不再让普通问答先输出“无法确认”再追加确认（修复 E120 重复回复）。
+    """
     text = (text or "").strip()
     if not text:
         return {"ignored": True, "reason": "empty"}
@@ -777,9 +911,28 @@ def ingest_channel_message(
         external_user_name=external_user_name or "", last_inbound_message_id=message_id or "",
         event_time=utils.now_str(),
     )
+
+    contact = _extract_contact_from_text(text)
+    if contact and not store.get_lead_by_contact(cid, contact[1]):
+        store.add_message(cid, "user", text)
+        lead_info = None
+        try:
+            lead_info = _auto_create_lead_from_text(cid, contact[0], contact[1], text, external_user_name)
+        except Exception:  # noqa: BLE001
+            _log.exception("auto lead creation failed cid=%s", cid)
+        state = _state(cid)
+        last = state["messages"][-1] if state.get("messages") else {}
+        reply = last.get("content") if last.get("role") == "assistant" else None
+        actions = ["lead_submitted"]
+        if state["conversation"].get("status") == "human":
+            actions.append("handoff")
+        return {
+            "ignored": False, "conversation_id": cid, "reply": reply, "actions": actions,
+            "lead": lead_info, "state": state,
+        }
+
     res = handle_message(cid, text)
     lead_info = None
-    contact = _extract_contact_from_text(text)
     if contact and not store.get_lead_by_contact(cid, contact[1]):
         try:
             lead_info = _auto_create_lead_from_text(cid, contact[0], contact[1], text, external_user_name)
@@ -791,10 +944,11 @@ def ingest_channel_message(
         "reply": res.get("reply"),
         "actions": res.get("actions", []),
         "lead": lead_info,
-        "state": _state(cid),
+        "state": res.get("state") or _state(cid),
     }
 
 
+@_serialized
 def submit_csat(cid: str, score) -> dict:
     conv = store.get_conversation(cid)
     if not conv:
@@ -805,10 +959,13 @@ def submit_csat(cid: str, score) -> dict:
         raise ChatError(400, "评分必须是 1–5 的整数")
     if value < 1 or value > 5:
         raise ChatError(400, "评分必须是 1–5 的整数")
+    if conv.get("csat") is not None:
+        raise ChatError(409, "本次会话已评价过，不能重复提交")
     store.update_conversation(cid, csat=value, csat_at=utils.now_str())
     return {"state": _state(cid)}
 
 
+@_serialized
 def end_conversation(cid: str) -> dict:
     conv = store.get_conversation(cid)
     if not conv:
@@ -830,6 +987,7 @@ def end_conversation(cid: str) -> dict:
 # =====================================================================
 # 坐席工作台
 # =====================================================================
+@_serialized
 def takeover(cid: str) -> dict:
     conv = store.get_conversation(cid)
     if not conv:
@@ -845,6 +1003,7 @@ def takeover(cid: str) -> dict:
     return _state(cid)
 
 
+@_serialized
 def agent_reply(cid: str, content: str) -> dict:
     content = (content or "").strip()
     if not content:
@@ -864,6 +1023,7 @@ def agent_reply(cid: str, content: str) -> dict:
     return _state(cid)
 
 
+@_serialized
 def release(cid: str) -> dict:
     conv = store.get_conversation(cid)
     if not conv:
@@ -881,6 +1041,7 @@ def release(cid: str) -> dict:
     return _state(cid)
 
 
+@_serialized
 def agent_close(cid: str) -> dict:
     conv = store.get_conversation(cid)
     if not conv:
@@ -902,18 +1063,20 @@ def set_ai_enabled(enabled: bool) -> dict:
         after = utils.is_after_hours()
         convs = store.list_conversations(limit=1000)
         for c in convs:
-            if c["status"] != "bot":
-                continue
-            store.update_conversation(c["id"], status="human", handed_off=1, handoff_reason="AI 自动回复已关闭", unresolved_count=0)
-            store.create_handoff(c["id"], "AI 自动回复已关闭", "店主在工作台关闭了 AI 自动回复")
-            notice = "AI 自动回复已关闭，接下来由人工顾问为您服务。"
-            notice += (
-                "现在是非人工服务时间（人工在线 10:00–22:00），您可以先留言，门店上线后会尽快回复。"
-                if after else "请稍候。"
-            )
-            notice_msg = store.add_message(c["id"], "assistant", notice, meta={"kind": "ai_disabled"})
-            _dispatch_channel_outbound(c["id"], [notice_msg])
-            switched += 1
+            with _conv_lock(c["id"]):
+                cur = store.get_conversation(c["id"]) or c
+                if cur["status"] != "bot":
+                    continue
+                store.update_conversation(c["id"], status="human", handed_off=1, handoff_reason="AI 自动回复已关闭", unresolved_count=0)
+                store.create_handoff(c["id"], "AI 自动回复已关闭", "店主在工作台关闭了 AI 自动回复")
+                notice = "AI 自动回复已关闭，接下来由人工顾问为您服务。"
+                notice += (
+                    "现在是非人工服务时间（人工在线 10:00–22:00），您可以先留言，门店上线后会尽快回复。"
+                    if after else "请稍候。"
+                )
+                notice_msg = store.add_message(c["id"], "assistant", notice, meta={"kind": "ai_disabled"})
+                _dispatch_channel_outbound(c["id"], [notice_msg])
+                switched += 1
     return {"ok": True, "ai_enabled": enabled, "switched": switched, "meta": get_meta()}
 
 
@@ -963,7 +1126,7 @@ def suggest_reply(message: str, channel: str = "微信私信") -> dict:
                 reply_text = recommender.render_reply(rec, douyin=(channel == config.DOUYIN_CHANNEL))
                 marker = {"text": reply_text, "unsure": False, "lead_form": False, "human": False, "human_reason": ""}
             else:
-                demo = demo_bot.demo_reply(message, search)
+                demo = demo_bot.demo_reply(message, search, kb)
                 reply_text = demo["text"]
                 marker = {"text": reply_text, "unsure": demo["unsure"], "lead_form": False, "human": False, "human_reason": ""}
     else:
@@ -971,28 +1134,35 @@ def suggest_reply(message: str, channel: str = "微信私信") -> dict:
             reply_text = recommender.render_reply(rec, douyin=(channel == config.DOUYIN_CHANNEL))
             marker = {"text": reply_text, "unsure": False, "lead_form": False, "human": False, "human_reason": ""}
         else:
-            demo = demo_bot.demo_reply(message, search)
+            demo = demo_bot.demo_reply(message, search, kb)
             reply_text = demo["text"]
             marker = {"text": reply_text, "unsure": demo["unsure"], "lead_form": False, "human": False, "human_reason": ""}
 
+    safety_fallback = False
     if not marker["human"]:
         if not marker["unsure"] and not prompt_search.get("confident") and not demo_bot.is_smalltalk(message):
             reply_text = guardrails.FALLBACK_UNSURE_TEXT
             marker["unsure"] = True
+            safety_fallback = True
         else:
-            ok, reason = guardrails.validate_reply(reply_text, kb)
+            ok, reason = guardrails.validate_reply(reply_text, kb) if config.REPLY_VALIDATION_ENABLED else (True, "")
             if not ok:
                 _log.warning("Agent 建议回复校验未通过（%s），替换为安全兜底", reason)
                 reply_text = guardrails.safe_fallback(reason)
                 marker["unsure"] = True
+                safety_fallback = True
 
     if rec is not None and not marker["human"]:
-        if marker["unsure"] or not (reply_text or "").strip() or not recommender.reply_mentions_projects(reply_text, rec):
+        if safety_fallback:
+            marker["unsure"] = True
+        elif marker["unsure"] or not (reply_text or "").strip() or not recommender.reply_mentions_projects(reply_text, rec):
             reply_text = recommender.render_reply(rec, douyin=(channel == config.DOUYIN_CHANNEL))
             marker["unsure"] = False
-            ok, reason = guardrails.validate_reply(reply_text, kb)
+            ok, reason = guardrails.validate_reply(reply_text, kb) if config.REPLY_VALIDATION_ENABLED else (True, "")
             if not ok:
                 reply_text = guardrails.safe_fallback(reason)
+                marker["unsure"] = True
+                safety_fallback = True
 
     if not (reply_text or "").strip():
         reply_text = guardrails.FALLBACK_UNSURE_TEXT
@@ -1020,17 +1190,31 @@ def learn_knowledge(question: str, answer: str, conv_id: str | None = None) -> d
         raise ChatError(400, "问题和回答都不能为空")
     if len(q) > 500 or len(a) > 2000:
         raise ChatError(400, "内容过长（问题 ≤ 500 字，回答 ≤ 2000 字）")
+    # 待审核知识也要先过护栏与 PII：不能把顾客手机号、幻觉价格、疗效承诺写进文件。
+    q = guardrails.mask_pii(q)
+    parsed = guardrails.parse_markers(a)
+    a = guardrails.mask_pii(parsed["text"]).strip()
+    if not a:
+        raise ChatError(400, "回答不能为空")
+    ok, reason = guardrails.validate_reply(a, get_kb())
+    if not ok:
+        raise ChatError(400, f"回答未通过护栏校验：{reason}")
     entry = (
         f"\n## 待审核 {utils.now_str()}（来源会话：{conv_id or '未指定'}）\n\n"
         f"**问：** {q}\n\n**答：** {a}\n\n---\n"
     )
     with _learn_lock:
         path = config.LEARNED_PATH
+        path.parent.mkdir(parents=True, exist_ok=True)
         if not path.exists():
             path.write_text("# 待审核知识（人工坐席「收录为知识」追加）\n", encoding="utf-8")
         with open(path, "a", encoding="utf-8") as f:
             f.write(entry)
-    return {"ok": True, "path": "knowledge/learned_pending.md"}
+    try:
+        display_path = path.resolve().relative_to(config.ROOT_DIR.resolve()).as_posix()
+    except ValueError:
+        display_path = path.name
+    return {"ok": True, "path": display_path, "length": len(q) + len(a)}
 
 
 def send_test_notification() -> dict:

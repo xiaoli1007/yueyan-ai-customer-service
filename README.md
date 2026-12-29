@@ -1,4 +1,4 @@
-# 悦颜美肌 · AI 智能客服 v1.1
+# 悦颜美肌 · AI 智能客服 v1.2
 
 [![CI](https://github.com/xiaoli1007/yueyan-ai-customer-service/actions/workflows/ci.yml/badge.svg)](https://github.com/xiaoli1007/yueyan-ai-customer-service/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/xiaoli1007/yueyan-ai-customer-service)](https://github.com/xiaoli1007/yueyan-ai-customer-service/releases)
@@ -11,7 +11,7 @@
 > 全部品牌、项目、价格、排班、人物均为 **v1 演示用模拟数据**，不代表任何真实商家。
 > 当前交付形态为单一甲方定制第一版：A（客户对话页）+ B（坐席工作台）+ C（数据看板）。
 
-**English TL;DR** — An AI customer-service workbench for a county-town beauty salon: DeepSeek-powered grounded Q&A, rule-based guardrails, a 13-scenario recommendation engine, human handoff, lead capture/CSAT/dashboard, and a Douyin private-message adapter with a local simulator. Runs locally with Python 3.11+ standard library only; 41 unit tests and a 120-case offline evaluation are included. All store data is synthetic/demo data. See [README.en.md](README.en.md) for a short English overview.
+**English TL;DR** — An AI customer-service workbench for a county-town beauty salon: DeepSeek-powered grounded Q&A, rule-based guardrails, a 13-scenario recommendation engine, human handoff, lead capture/CSAT/dashboard, and a Douyin private-message adapter with a local simulator. v1.2 adds role-based login/CSRF/rate limits, PII-safe logs and exports, SQL-only dashboard aggregation, LLM retry/breaker/usage accounting, and a five-baseline offline evaluation with repeated runs and a frozen holdout. Runs locally with Python 3.11+ standard library only; 60 unit tests are included. All store data is synthetic/demo data. See [README.en.md](README.en.md) for a short English overview.
 
 ## 目录
 
@@ -40,8 +40,12 @@
 git clone https://github.com/xiaoli1007/yueyan-ai-customer-service.git
 cd yueyan-ai-customer-service
 Copy-Item .env.example .env      # 可选：不配 Key 也能用本地演示模式
+# 本地纯演示：把 .env 的 AUTH_ENABLED=1 改为 0（仅监听 127.0.0.1）
+# 多人/公网使用：保留 AUTH_ENABLED=1，并替换示例占位密码与 AUTH_SECRET
 python server.py
 ```
+
+> `.env.example` 默认启用登录，内置的是**示例占位密码**，部署前必须改成强随机值；本地演示可显式设 `AUTH_ENABLED=0`。启用登录后 `/agent`、`/dashboard`、`/douyin-sim` 会跳转 `/login`，登出使用 `POST /api/auth/logout`。
 
 启动后打开：
 
@@ -117,13 +121,14 @@ python server.py
 - **软触发转人工**：AI 判断需人工；连续 2 次未解决；高意向留资；店主关闭 AI；坐席主动接管
 - **非人工时段**（22:00–次日 10:00）：开场/回复/转人工/留资确认都会明确提示“非人工服务时间，人工在线 10:00–22:00”，不承诺马上回复；仍可答知识库、留资
 - **回复校验**：模型回复中的金额必须在知识库价格白名单、折扣必须在知识库、不得出现未否定的疗效承诺或未授权的“免费”字样；否则替换为安全兜底
-- **隐私**：发往模型的对话文本自动脱敏（手机号/身份证/带 ASCII 的微信号）；留资表单内容不发送给模型；留资确认消息不进模型历史；默认只监听 `127.0.0.1`
+- **账号与权限（v1.2）**：admin / agent 两种角色；HMAC-SHA256 签名 HttpOnly 会话 Cookie + CSRF Token；管理端/坐席台/看板/模拟器页面与 API 按角色保护；登录与写接口限流；`/api/health` 健康检查；Dockerfile 带 `HEALTHCHECK`。`AUTH_ENABLED=0` 只用于本机演示。
+- **隐私与审计（v1.2）**：手机号（含空格/横杠）、身份证、微信/vx/V信/wx 等账号发往模型前脱敏；留资确认、API 线索列表与通知日志脱敏；`/api/data/export` 导出、`DELETE /api/conversations/{id}` 删除会话关联数据；渠道事件 payload 落库前脱敏并按 TTL 清理；默认只监听 `127.0.0.1`
 - **坐席工作台**：会话列表（全部/待接待/AI 中/已结束，待接待优先）、对话详情、来源参考、客户与线索面板、接管/回复/切回 AI/结束会话、**粘贴外部消息 → AI 建议回复 → 复制**、**收录为知识**（写入待审核）、标记通知配置与测试通知、**AI 自动回复总开关**
 - **数据看板**：今日/近 7 日/全部；会话数、留资数（有效线索/留资会话）、留资率、平均对话轮数、CSAT、转人工率；近 7 日柱状图；Top 未解决问题；热门意向项目；转人工原因；最近线索；最近对话；模型状态与 AI 开关同步
-- **DeepSeek 接入**：`deepseek-chat`；服务端流式接收后整段校验再返回；失败或无 Key 自动降级本地知识库演示回复（所有业务流程仍可演示）
-- **通知通道**：企业微信群机器人（首选）、PushPlus、Server酱；全部留空或发送失败时写 `data/notify.log` 与后台日志；异步发送不阻塞对话
-- **抖音私信接入（官方协议适配层）**：Webhook `POST /api/channels/douyin/webhook`（别名 `/webhook/douyin`）：`event=verify_webhook` challenge 响应 + `X-Douyin-Signature = sha1(client_secret + rawBody)` 验签；解析 `im_receive_msg`（及经方向过滤的 `im_send_msg`）文本消息；按 `server_message_id` 去重；`channel_sessions` 维护 `open_id → conversation / conversation_short_id / last server_message_id`；AI/人工回复统一进入 `channel_outbox`，`simulator` 记模拟发送、`live` 调用 `POST https://open.douyin.com/im/send/msg/`（`access-token` + `open_id`，场景一 `im_reply_msg`，`to_user_id / conversation_id / msg_id` 来自入站事件）；图片/视频等非文本 v1 忽略并记录事件
-- **抖音新客场景适配**：渠道专用 system prompt（明示 AI、简短口语化 2–4 句、新客优先告知 ¥99 新客体验套餐、先体验不急着办卡）；**不发送链接/二维码/微信号、不主动索要或引导加微信**（出站清洗兜底）；团购券/团购价/直播间价格不编造，统一“以门店抖音主页/来客页面券面规则为准，帮您和门店同事确认”；可请顾客留手机号（仅用于本次预约回电）或走抖音官方预约/留资入口；顾客主动留下手机号/微信号时**自动识别为线索**（项目优先取当前消息点名的项目，其次近期意向项目）、发确认消息（号码脱敏 `138****8000`）、异步通知门店、会话转人工；人工接管/回复/切回/关闭/结束语也会自动出站到抖音
+- **DeepSeek 接入**：`deepseek-chat`；服务端流式接收后整段校验再返回；`stream_options.include_usage` 统计 token/成本；上下文裁剪、超时重试（`LLM_MAX_RETRIES`）与连续失败熔断；失败或无 Key 自动降级本地知识库演示回复（所有业务流程仍可演示）。用量见管理员接口 `GET /api/llm/usage`
+- **通知通道**：企业微信群机器人（首选）、PushPlus、Server酱；支持 `NOTIFY_RETRY_MAX` 退避重试；`ok` 只代表**外部通道实际送达**，只写日志时为 false；日志副本先脱敏；异步发送不阻塞对话
+- **抖音私信接入（官方协议适配层）**：Webhook `POST /api/channels/douyin/webhook`（别名 `/webhook/douyin`）：`event=verify_webhook` challenge 响应 + `X-Douyin-Signature = sha1(client_secret + rawBody)` 验签；**simulator/live 的 Webhook 都强制验签**（模拟器页面走独立的 `POST /api/douyin/simulate`）；challenge 在 TTL 内防重放；解析 `im_receive_msg`（及经方向过滤的 `im_send_msg`）文本消息；按 `server_message_id` 去重；异步处理失败按配置退避重试并保留 failed 事件；`channel_sessions` 维护 `open_id → conversation / conversation_short_id / last server_message_id`；AI/人工回复统一进入 `channel_outbox`，`simulator` 记模拟发送、`live` 调用 `POST https://open.douyin.com/im/send/msg/`（`access-token` + `open_id`，场景一 `im_reply_msg`，`to_user_id / conversation_id / msg_id` 来自入站事件）；图片/视频等非文本 v1 忽略并记录事件
+- **抖音新客场景适配**：渠道专用 system prompt（明示 AI、简短口语化 2–4 句、新客优先告知 ¥99 新客体验套餐、先体验不急着办卡）；**出站结构化清洗**覆盖 Markdown/链接/二维码/扫码/加我/微信/vx/V信/wx 等口令，超过 1000 字按句边界截断；团购券/团购价/直播间价格不编造，统一“以门店抖音主页/来客页面券面规则为准，帮您和门店同事确认”；可请顾客留手机号（仅用于本次预约回电）或走抖音官方预约/留资入口；顾客主动留下**本人**手机号/微信号时自动识别为线索（会排除“我朋友/同事的号码”这类第三方语境；项目优先取当前消息点名项目，其次近期意向）；直接发脱敏确认并转人工，不再先兜底再确认（修复 E120）；人工接管/回复/切回/关闭/结束语也会自动出站到抖音
 - **抖音模拟器页面 `/douyin-sim`**：模拟抖音用户 ID / 昵称、快捷场景（脸干需求、团购券、第一次来、小气泡价格、留手机号约周三）、对话回显、出站记录（模拟发送/已发送/失败）、通道状态（模拟器/真实 live 待配置项、验签要求、就绪检查）
 - **零依赖**：后端 Python 标准库（`http.server` / `sqlite3` / `urllib` / `zoneinfo`），前端原生 HTML/CSS/JS；无 npm、无 CDN、无图表库
 
@@ -133,7 +138,7 @@ python server.py
 - 微信私信、美团咨询的自动收发仍需企业资质与开放平台审核，放 v2（当前用演示页 + 坐席粘贴建议承接）；**抖音私信**已按官方 Webhook + 回复 OpenAPI 实现通道适配（`live` 需企业号授权、`im.direct_message` 权限与公网 HTTPS 回调；当前默认 `simulator` 本地可完整验收）
 - 不接语音、支付、真实预约锁位、真实订单/CRM
 - 不做医疗美容项目、不诊断、不承诺疗效（原需求中的“光子嫩肤/水光补水”已按生活美容合规口径调整，见下）
-- 不做多租户、账号权限、公网部署（演示版无登录鉴权，**请勿直接暴露公网**）
+- 不做多租户、组织级权限/审计日志、计费（角色仅 admin/agent 两种；公网部署仍需 HTTPS 反代与备份）
 
 ---
 
@@ -146,7 +151,7 @@ python server.py
 - `douyin.md`：抖音私信场景口径（抖音来的新客/新客体验套餐、团购券以门店抖音主页/来客页面为准不编造、抖音渠道不发送链接/二维码/微信号、可请顾客留手机号用于预约回电或走官方预约入口、99 元套餐口径）
 - `recommendations.json`：13 类需求/困扰 + 通用选项目指引（关键词、方案、步骤、推荐项目与理由、注意事项、追问、话术口径）
 - `redlines.md`：内部话术红线（始终进系统提示词，不作为可检索片段给顾客）
-- `learned_pending.md`：坐席台“收录为知识”的待审核区（**不进入检索**；审核后人工整理进 FAQ/项目卡并重启生效）
+- `data/learned_pending.md`：坐席台“收录为知识”的待审核区（**不进入检索**，写入前脱敏并过护栏；审核后人工整理进 FAQ/项目卡并调用 `POST /api/knowledge/reload` 或重启生效）；旧路径 `knowledge/learned_pending.md` 已从版本控制移除并忽略
 
 **合规评估（开发方自行判断，已写入知识库并告知需求方）**：生活美容门店不得开展注射、破皮、激光、光子嫩肤等医疗美容/光电项目，因此：
 - “光子嫩肤”**不列为可售项目**，顾客问询时明确不开展并建议到具备资质的正规医疗机构；
@@ -158,7 +163,7 @@ python server.py
 
 ## 配置（`.env`）
 
-复制 `.env.example` 为 `.env` 后填入自己的 Key。`.env` 已加入 `.gitignore`，不会出现在页面/日志/接口返回中；仓库中不包含任何真实密钥。配置模板：
+复制 `.env.example` 为 `.env` 后填入自己的 Key。`.env` 已加入 `.gitignore`，不会出现在页面/日志/接口返回中；仓库中不包含任何真实密钥。**模板默认 `AUTH_ENABLED=1`，其中的密码/AUTH_SECRET 是示例占位值，上线前必须替换；本机纯演示可显式设 `AUTH_ENABLED=0`。** 主要配置：
 
 ```ini
 DEEPSEEK_API_KEY=sk-xxxx
@@ -168,13 +173,41 @@ HOST=127.0.0.1
 PORT=8000
 DEMO_MODE=0
 
+# 账号与 API 防护（上线必须开启并替换下面所有占位值）
+AUTH_ENABLED=1
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=replace-with-a-strong-admin-password
+AGENT_USERNAME=agent
+AGENT_PASSWORD=replace-with-a-strong-agent-password
+AUTH_SECRET=replace-with-a-long-random-secret-at-least-32-chars
+SESSION_TTL_SECONDS=28800
+ALLOWED_ORIGINS=
+RATE_LIMIT_PER_MINUTE=300
+LOGIN_RATE_LIMIT_PER_MINUTE=12
+
 # 需求识别/推荐开关（默认 1；离线评测 B 组关闭做消融对比）
 RECOMMENDATION_ENABLED=1
+# 评测消融：默认都开；仅离线基线关闭
+HARD_TRIGGER_ENABLED=1
+REPLY_VALIDATION_ENABLED=1
+
+# LLM 上下文/成本/可靠性
+HISTORY_TOKEN_BUDGET=1800
+CONTEXT_TOKEN_BUDGET=6000
+LLM_MAX_TOKENS=750
+LLM_TIMEOUT_SECONDS=60
+LLM_MAX_RETRIES=2
+LLM_BREAKER_FAILURES=3
+LLM_BREAKER_COOLDOWN_SECONDS=60
+LLM_INPUT_COST_PER_1M=0
+LLM_OUTPUT_COST_PER_1M=0
 
 # 通知通道（全部可选；不配则写 data/notify.log）
 # WECOM_WEBHOOK_URL=https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxx
 # PUSHPLUS_TOKEN=xxx
 # SERVERCHAN_SENDKEY=xxx
+NOTIFY_RETRY_MAX=2
+NOTIFY_RETRY_BACKOFF_SECONDS=0.5
 
 # 抖音开放平台 · 私信接入（默认 simulator 本地模拟；真实接入改 live）
 DOUYIN_MODE=simulator
@@ -187,8 +220,14 @@ DOUYIN_SEND_PATH=/im/send/msg/
 DOUYIN_REPLY_SCENE=im_reply_msg
 DOUYIN_SEND_CONTENT_MODE=object             # 若上游接口要求 content 为 JSON 字符串可改 string
 DOUYIN_SIMULATOR_ENABLED=1
+DOUYIN_CHALLENGE_TTL_SECONDS=600
+DOUYIN_RETRY_MAX=2
+DOUYIN_RETRY_BACKOFF_SECONDS=0.5
+CHANNEL_EVENT_TTL_DAYS=30
 ```
 
+- **鉴权**：默认模板 `AUTH_ENABLED=1`；未登录访问 `/agent`、`/dashboard`、`/douyin-sim` 会 302 到 `/login`。管理员可看板/导出/删除/重载知识/改设置；坐席只能接待、模拟器和查看脱敏线索。带会话的写请求必须带 `X-CSRF-Token`；同 Host 或 `ALLOWED_ORIGINS` 之外的 `Origin` 会被拒绝。`AUTH_ENABLED=0` 仅限本机演示（健康接口会显示 `auth_enabled=false`）。
+- **成本字段**：`LLM_INPUT_COST_PER_1M` / `LLM_OUTPUT_COST_PER_1M` 使用你账单的计价单位（每百万 token）；留 0 时只统计 token，估算成本为 0。
 - 企业微信群机器人：企业微信群 → 群设置 → 添加群机器人 → 复制 Webhook 地址填入 `WECOM_WEBHOOK_URL`，重启服务
 - PushPlus：https://www.pushplus.plus 微信扫码登录获取 token 填入 `PUSHPLUS_TOKEN`
 - Server酱：https://sct.ftqq.com 获取 SendKey 填入 `SERVERCHAN_SENDKEY`
@@ -211,7 +250,7 @@ DOUYIN_SIMULATOR_ENABLED=1
 ## 项目结构
 
 ```
-yueyan-ai/
+yueyan-ai-customer-service/
 ├─ server.py                 # 启动入口（标准库）
 ├─ start.bat                 # 双击启动
 ├─ app/
@@ -227,10 +266,11 @@ yueyan-ai/
 │  ├─ douyin.py              # 抖音私信通道适配：Webhook 验签/挑战/解析/去重、模拟器、会话映射、出站 outbox 与 /im/send/msg/
 │  ├─ notify.py              # 企业微信/PushPlus/Server酱 + 日志兜底 + 异步
 │  ├─ chat.py                # 对话与业务编排（核心）
-│  └─ api.py                 # HTTP 路由与静态资源
+│  ├─ auth.py                # HMAC 会话 Cookie、角色与 CSRF 校验
+│  └─ api.py                 # HTTP 路由、鉴权/限流/Origin/CSRF、静态资源
 ├─ static/
-│  ├─ index.html / agent.html / dashboard.html / douyin.html
-│  └─ assets/ common.js chat.js agent.js dashboard.js douyin.js style.css favicon.svg
+│  ├─ index.html / agent.html / dashboard.html / douyin.html / login.html
+│  └─ assets/ common.js chat.js agent.js dashboard.js douyin.js login.js style.css favicon.svg
 ├─ knowledge/                # 模拟知识库（见上）
 ├─ data/                     # 运行时数据（app.db / notify.log / server.log），已 .gitignore
 ├─ docs/
@@ -239,16 +279,18 @@ yueyan-ai/
 │  ├─ demo-script.md         # 给美容院老板的 10–15 分钟演示脚本 + 异议处理
 │  ├─ portfolio/             # 作品集案例与研究发现台账（真实/模拟分层）
 │  └─ screenshots/           # 客户页/坐席台/看板/抖音模拟器/推荐卡等截图
-├─ eval/                     # 120 条离线评测集、三组对比脚本、指标与报告
+├─ eval/                     # 120 条开发集 + 五组对比 + 冻结 24 条 holdout + 报告/CSV
 ├─ research/                 # 专家评审/消费者可用性测试的协议、空表、模拟彩排与汇总脚本
 ├─ tests/
-│  ├─ test_core.py           # 41 项单元测试
+│  ├─ test_core.py           # 41 项核心业务单测
+│  ├─ test_security.py       # 19 项鉴权/护栏/PII/通知/并发/抖音安全回归
 │  ├─ browser_e2e.mjs        # Chrome CDP 真实浏览器端到端走查
 │  ├─ reco_ui_test.mjs       # 推荐方案/推荐项目卡片 UI 走查
 │  └─ douyin_ui_test.mjs     # 抖音私信模拟器 + 坐席台人工回复回传 UI 走查
 ├─ .env.example / .gitignore / LICENSE / CHANGELOG.md / SECURITY.md
-├─ scripts/seed_demo.py       # 一键重建可复现演示数据
-└─ .github/workflows/ci.yml   # GitHub Actions 单元测试 CI
+├─ scripts/seed_demo.py       # 一键重建可复现演示数据（标记 is_demo=1）
+├─ scripts/check_release.py / check_eval_assets.py  # 发布静态检查与评测资产冒烟
+└─ .github/workflows/ci.yml   # 单元测试(3.11/3.12) + 发布检查 + Docker 构建/健康冒烟
 ```
 
 ---
@@ -260,7 +302,7 @@ cd yueyan-ai-customer-service
 python -m unittest discover -s tests -p "test_*.py" -v
 ```
 
-当前结果：**41 项全部通过**（知识库检索置信/低置信/意图、硬触发、PII 脱敏、回复校验、标记解析、主流程、投诉/医学转人工、连续两次未解决、非人工时段、AI 总开关、坐席接管/回复/释放/关闭、建议回复、知识回流、通知日志、看板统计；需求识别/否定/语境消歧、13 类方案文案全部通过护栏、纯需求不弹表单、问价叠加推荐、明确项目不被推荐劫持、推荐场景建议回复；**抖音 7 项：challenge/验签/错误签名拒绝、入站推荐+出站模拟+去重、方向/非文本忽略、模拟器自动留资与人工回复出站、出站清洗与 payload、live mock HTTP 发送与缺配置失败、抖音渠道 prompt 与团购建议回复**；离线评测缺口修复新增的迟到/周末/八折 FAQ 命中，以及“真人”身份询问不误转、折扣护栏否定语境成对测试）。
+当前结果：**60 项全部通过**（41 项核心业务 + 19 项 v1.2 安全/可靠性回归）。覆盖知识库检索置信/低置信/意图、价格字段白名单、分句级否定护栏、PII 多格式脱敏、主流程、投诉/医学转人工、连续两次未解决、非人工时段、AI 总开关、坐席接管/回复/释放/关闭、建议回复、知识回流、SQL 看板统计；需求识别/否定/语境消歧、13 类方案文案、纯需求不弹表单、明确项目不被推荐劫持；**新增：登录/角色/CSRF/登出、并发接管抑制 AI 回复、线索确认/日志/渠道事件脱敏、通知外部送达语义与重试、知识写入 PII/护栏、数据导出与删除、抖音强制验签/challenge 防重放/出站别名清洗/句边界截断**。
 
 浏览器端到端（需要服务已运行、本机已安装 Chrome，Node 22+）：
 
@@ -298,15 +340,17 @@ node tests/douyin_ui_test.mjs
 - “肩颈很酸，想放松一下”→ 识别为肩颈疲劳优先，肩颈舒缓 + 头部舒压 + 面部拨筋
 - “第一次来，不知道做什么项目”→ 新客体验套餐 ¥99 + 小气泡清洁 + 水光焕亮补水护理
 - “最近T区出油黑头多，脸还有点干，推荐做什么？”→ 小气泡清洁 + 水光焕亮补水护理
-- 抖音渠道（`/douyin-sim`，真实 DeepSeek）：新客“想了解一下项目，最近脸很干”→ 先自报“我是悦颜美肌的 AI 助手”，给 3 步补水方案 + 深层水润修护 ¥358 + 水光焕亮补水 ¥238 + 顺带新客体验套餐 ¥99，不索要微信号；“抖音团购券能用吗？”→ 不编造团购价，以门店抖音主页/来客页面券面规则为准 + 新客体验套餐 + 请留手机号用于预约回电；“我手机号 13800138000，想约周三下午做小气泡”→ AI 回复后自动登记线索（项目小气泡清洁、渠道抖音私信、脱敏确认 138****8000）→ 转人工 → 坐席台人工回复 → 模拟器轮询收到
+- 抖音渠道（`/douyin-sim`，真实 DeepSeek）：新客“想了解一下项目，最近脸很干”→ 先自报“我是悦颜美肌的 AI 助手”，给 3 步补水方案 + 深层水润修护 ¥358 + 水光焕亮补水 ¥238 + 顺带新客体验套餐 ¥99，不索要微信号；“抖音团购券能用吗？”→ 不编造团购价，以门店抖音主页/来客页面券面规则为准 + 新客体验套餐 + 请留手机号用于预约回电；“我手机号 13800138000，想约周三下午做小气泡”→ 直接脱敏确认 138****8000（不再先兜底）→ 自动登记线索（项目小气泡清洁、渠道抖音私信）→ 转人工 → 坐席台人工回复 → 模拟器轮询收到
 
 ## 离线评测（作品集用）
 
 - **120 条评测集**：`eval/eval_set.json` / `eval/eval_set.csv`；覆盖价格、项目、需求推荐、FAQ、预约、优惠、合规、投诉售后/医学、无答案、抖音 10 类；带必须信息/禁止话术/转人工/推荐/兜底断言。
-- **三组对比**：A 裸 DeepSeek、B 知识库+护栏（关闭推荐）、C 完整系统（+需求推荐）；真实 `deepseek-chat`、独立临时库、`fallbacks=0` 的有效运行。
-- **有效结果（2026-12-29 复跑）**：A 26/120（21.7%）→ B 110/120（91.7%）→ C 120/120（100.0%）；乱报价 6→0、红线违规 8→0、应转人工 0/12→12/12、推荐 2/22→22/22。**C 组 100% 是自建断言的饱和信号，不等于真实质量 100%**；详见报告中的可信度声明、饱和警告与限制。
+- **五组对比 + 每组 2 次独立运行**：A 裸 DeepSeek、B0 通用礼貌客服（无知识库/护栏）、B 知识库+护栏（关闭推荐）、B- 知识库但无护栏（硬触发/回复校验/推荐关闭）、C 完整系统（+需求推荐）；真实 `deepseek-chat`、独立临时库、统一“只看最后一轮”、`errors=0/fallbacks=0`。
+- **有效结果（2026-12-29 两轮）**：A 首轮 32/120（26.7%，两轮均值 26.2%、标准差 0.4）；B0 26/120（21.7%，均值 22.5%）；B 110/120（91.7%，均值 90.4%）；B- 101/120（84.2%，均值 85.0%）；C 首轮 120/120（100.0%），第二轮 119/120，两轮均值 99.6%、标准差 0.4。红线违规 A/B0 为 5/4 条，B/B-/C 为 0；应转人工召回 B- 仅 5/12，B/C 为 12/12。**C 组接近 100% 是自建规则的饱和信号，不等于真实质量 100%**；详见报告中的可信度声明、饱和警告与限制。
+- **Token 成本列**：两轮合计 tokens：A 20,696 / B0 26,385 / B 629,821 / B- 687,533 / C 709,833；平均每例约 86 / 110 / 2,624 / 2,865 / 2,958 tokens。成本列按 `LLM_INPUT_COST_PER_1M` / `LLM_OUTPUT_COST_PER_1M` 计价，本次未配置单价因此报告显示 0，不伪造金额。
 - **报告与数据**：[`eval/report.md`](eval/report.md)、[`eval/metrics.csv`](eval/metrics.csv)、[`eval/category_pass.csv`](eval/category_pass.csv)、[`eval/results/`](eval/results/README.md)；评测集/脚本/优化 backlog 同目录。
-- **复跑状态**：2026-12-29 已在真实 DeepSeek 余额恢复后重新跑完三组，`errors=0`、`fallbacks=0`；有效原始 JSON（A/B/C）与报告/CSV 均已更新。脚本已加“有降级即作废、三组不全不出报告”的保护；复跑命令与说明见 [`eval/results/README.md`](eval/results/README.md)。
+- **冻结 holdout**：`eval/holdout_set.json` 24 条，`eval/holdout_manifest.json` 记录 SHA-256；`python eval/verify_holdout.py` 校验。它不参与本轮 Prompt/规则调参，尚未做第三方盲评，不能当作独立验证结论。
+- **复跑与保护**：`run_eval.py` 在有降级/错误时写 `*.invalid.json` 而不覆盖有效结果；`score_eval.py` 在五组不齐或有降级时拒绝出报告；重复运行可用 `--runs N`，或用 `--tag run2` + `merge_runs.py` 合并。复跑命令见 [`eval/results/README.md`](eval/results/README.md)。
 
 ## 真人研究与作品集
 
@@ -319,11 +363,11 @@ node tests/douyin_ui_test.mjs
 
 ## 通知与数据
 
-- 线索与转人工通知默认写入 `data/notify.log`（当前未配置外部通道）；配置后通过后台线程推送
-- 所有数据在本机 `data/app.db`（SQLite），可在数据看板查看；演示版没有数据导出入口
+- 线索与转人工通知默认写入 `data/notify.log`（当前未配置外部通道）；配置后通过后台线程推送并按 `NOTIFY_RETRY_MAX` 重试。`notified=1` 只表示至少一个外部通道成功；仅写日志为 0，日志正文会先脱敏
+- 所有数据在本机 `data/app.db`（SQLite），可在数据看板查看；管理员可通过 `GET /api/data/export` 导出，`DELETE /api/conversations/{id}` 删除该会话的消息/线索/转人工/未解决/渠道映射与事件（删除前请备份）
 - **重置演示数据**：停止服务 → 删除 `data/app.db`、`data/app.db-wal`、`data/app.db-shm`、`data/notify.log`（保留 `knowledge/`）→ `python server.py`
-- 重置 `knowledge/learned_pending.md` 到初始标题即可清空待审核知识
-- 修改 `knowledge/` 下的文件后需重启服务生效
+- 清空待审核知识：删除 `data/learned_pending.md`（旧版本遗留的 `knowledge/learned_pending.md` 也已忽略）
+- 修改 `knowledge/` 或 `data/learned_pending.md` 后需重启服务，或由管理员调用 `POST /api/knowledge/reload`
 
 ---
 
@@ -332,7 +376,7 @@ node tests/douyin_ui_test.mjs
 - [需求文档（已确认基线）](docs/requirements.md)
 - [架构说明（含数据模型、API、护栏、ADR、测试记录）](docs/architecture.md)
 - [给老板的演示脚本 + 异议处理](docs/demo-script.md)
-- [离线评测报告（120 条三组对比 + 5 个 badcase）](eval/report.md)
+- [离线评测报告（120 条五组对比 × 2 轮 + 方差/token + 5 个 badcase）](eval/report.md)
 - [作品集案例（整合版）](docs/portfolio/case-study.md)
 - [真人研究套件说明（专家评审 + 消费者可用性测试）](research/README.md)
 - [获客短视频开源项目选型与落地建议（MoneyPrinterTurbo）](docs/video-promo/README.md)
@@ -341,7 +385,7 @@ node tests/douyin_ui_test.mjs
 
 ## 已知限制
 
-1. **无登录鉴权**：仅适合本机演示；公网部署前必须加账号、角色权限、HTTPS、限流、备份，并使用正式域名/服务器。
+1. **鉴权是单实例轻量实现**：只有 admin/agent 两种角色，会话在进程内 HMAC 校验，没有账号数据库、找回密码、MFA、登录审计、强制改密和会话吊销列表；公网部署仍必须加 HTTPS 反代、强随机 `AUTH_SECRET`、替换示例密码、备份与监控。`AUTH_ENABLED=0` 仅适合本机演示。
 2. **抖音仅模拟器验收、未做真实 live 联调**：真实抖音私信需企业号/经营者账号授权、开放平台 `im.direct_message` 权限审核、公网 HTTPS 回调与 OAuth 凭证；本环境无这些凭证。`live` 请求构造用 mock HTTP 单测验证，真实字段如与权限文档/沙箱有差异按 `/api/douyin/status` 与 outbox 错误提示调整。微信、美团私信自动收发仍需官方能力或坐席粘贴建议。
 3. **抖音出站规则**：v1 仅处理文本私信（图片/视频/进入会话事件忽略并记录）；`/im/send/msg/` 场景一回复受平台 24 小时 `msg_id` 有效期与条数限制（约 6 条/用户消息），过期/超限会发送失败并记录 outbox；非文本、团购核销、官方留资组件/线索卡片发送不在 v1 范围。
 4. **依赖外部模型**：DeepSeek 不可用时自动降级演示模式；已做价格白名单/承诺校验，但真实上线仍建议抽检与成本监控。
@@ -349,8 +393,9 @@ node tests/douyin_ui_test.mjs
 6. **静态知识**：排班非实时、无库存/锁位；真实预约需接门店排班/预约系统（v2）。
 7. **外部通知通道**：代码支持三种通道，但未用真实账号做线上联调（仅验证日志兜底与测试接口）。
 8. **合规**：真实门店的宣传用语、医美资质、个人信息保护（PIPL）需由甲方与专业顾问复核；当前仅保守口径。抖音渠道文字留资自动识别默认顾客主动提供即视为同意本次预约联系（已在确认语说明用途与不用于营销）；正式上线前建议接入抖音官方留资组件并完善隐私告知/撤回机制。
-9. **密钥安全**：不要提交 `.env` 或把 API Key 写入文档/截图；`.env` 已 `.gitignore`，生产使用请使用独立密钥并定期轮换。
-10. **真人研究尚未完成、评测为开发期自测**：当前没有真实专家评审/真人消费者测试数据；`research/*/simulated_*` 只是 AI 彩排，不能当证据。离线评测 C 组 100% 是自建规则断言的饱和，不等于真实客服质量 100%；需补 holdout 盲测与 3 位专家 + 5–8 位消费者真人场次后再对外引用“专家/用户结论”。
+9. **前端与浏览器安全**：CSP 限制为 self 脚本、`style-src 'unsafe-inline'`；客户公开对话接口没有账号，依赖不可猜的会话 ID、SameSite/Origin 与限流；共用电脑请使用登录账号并退出，登录用户的本地会话 ID 会按用户名隔离。
+10. **密钥安全**：不要提交 `.env` 或把 API Key 写入文档/截图；`.env` 已 `.gitignore`，生产使用请使用独立密钥并定期轮换。
+11. **真人研究尚未完成、评测为开发期自测**：当前没有真实专家评审/真人消费者测试数据；`research/*/simulated_*` 只是 AI 彩排，不能当证据。离线评测仍是作者自建规则断言；`eval/holdout_set.json` 已冻结（24 条、SHA-256 记录在 manifest）但尚未进行第三方盲评；3 位专家 + 5–8 位消费者真人场次完成前，不能对外引用“专家/用户结论”。
 
 ---
 
@@ -360,7 +405,7 @@ node tests/douyin_ui_test.mjs
 2. 微信/美团官方渠道接入（企业微信客服官方 API / 美团商家客服），个人微信保持坐席助手复制发送
 3. 真实知识库导入与后台审核工作流（老板自己改价目/活动/FAQ）
 4. 预约 Agent（实时排班查询、锁位、改期、取消）
-5. 账号权限与审计、隐私请求处理（查询/更正/删除）、线索跟进状态流转
+5. 账号数据库/MFA/登录审计、隐私请求工单（查询/更正/删除已有基础接口）、线索跟进状态流转
 6. 公网部署（服务器/HTTPS/备案/监控告警）与多租户/计费（若复制到多家门店）
 
 ---

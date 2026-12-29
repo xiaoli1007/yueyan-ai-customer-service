@@ -9,9 +9,16 @@ FALLBACK_UNSURE_TEXT = (
 )
 
 # ---------------- PII 脱敏 ----------------
-_PHONE_RE = re.compile(r"(?<!\d)(1[3-9]\d)\d{4}(\d{4})(?!\d)")
+# 手机号允许常见分隔：138 0013 8000 / 138-0013-8000 / 13800138000。
+_PHONE_RE = re.compile(r"(?<!\d)(1[3-9]\d)[\s\-]?\d{4}[\s\-]?(\d{4})(?!\d)")
 _ID_RE = re.compile(r"(?<![0-9A-Za-z])(\d{6})\d{8}(\d{3}[0-9Xx])(?![0-9A-Za-z])")
-_WECHAT_RE = re.compile(r"(微信(?:号)?(?:\s*(?:是|为|:|：))?\s*)([A-Za-z][-_A-Za-z0-9]{5,19})", re.I)
+# 微信/私域导流：微信、微信号、vx、V信、wx、weixin 等前缀后跟账号。
+_WECHAT_RE = re.compile(
+    r"(?i)((?:微信(?:号)?|vx号?|v信|wx号?|weixin|wechat)\s*(?:号|是|为|:|：|叫)?\s*)([A-Za-z][-_A-Za-z0-9]{5,19})"
+)
+_ADD_ME_RE = re.compile(
+    r"(?i)(加我(?:微信|vx号?|v信|wx)?\s*(?:是|为|:|：)?\s*)([A-Za-z][-_A-Za-z0-9]{5,19})"
+)
 
 
 def mask_pii(text: str) -> str:
@@ -19,7 +26,23 @@ def mask_pii(text: str) -> str:
     text = _PHONE_RE.sub(r"\1****\2", text)
     text = _ID_RE.sub(r"\1********\2", text)
     text = _WECHAT_RE.sub(r"\1***", text)
+    text = _ADD_ME_RE.sub(r"\1***", text)
     return text
+
+
+def mask_contact(contact_type: str, contact: str) -> str:
+    """线索联系方式脱敏：手机号保留前 3 后 4，微信号保留首尾各 2 位。"""
+    value = str(contact or "").strip()
+    if contact_type == "手机号":
+        digits = re.sub(r"[\s\-]", "", value)
+        if len(digits) == 11:
+            return digits[:3] + "****" + digits[-4:]
+        if len(digits) >= 7:
+            return digits[:3] + "****" + digits[-2:]
+        return "***"
+    if len(value) <= 2:
+        return "***"
+    return value[:2] + "***" + value[-2:]
 
 
 # ---------------- 硬触发：医学/皮肤不适 ----------------
@@ -93,7 +116,29 @@ _PROMISE_RE = re.compile(
     r"保证|包好|包治|根治|永久|百分百|100%|一定能|肯定能|绝对能|无效退款|彻底祛|彻底去|彻底解决|彻底改善|"
     r"白几个度|立刻见效|马上见效"
 )
-_NEGATIONS = ("不承诺", "不保证", "不宣称", "不能", "不会", "无法", "不可", "不得", "没有", "并非", "不做", "不提供", "不参与", "绝不", "永不", "不", "无", "未", "非", "别", "勿")
+_NEGATION_RE = re.compile(
+    r"(?:不承诺|不保证|不宣称|不能保证|无法保证|不会承诺|绝不|永不|并不|并非|无需|不用|不建议|不支持|"
+    r"不提供|不开展|不做|不主动|不发送|不发|不参加|不与其他|不同意|禁止|拒绝|无法|不能|不会|不可以|不可|"
+    r"不得|没有|没|不|无|非|未|别|勿)[^，,。！？!?；;\n]{0,16}$"
+)
+_CLAUSE_BREAK_RE = re.compile(r"[，,。！？!?；;\n]|(?:但是|但|不过|可是|然而|反而|而是|却)")
+
+
+def is_negated(text: str, pos: int) -> bool:
+    """判断 pos 处的词是否被同一分句内、就近的否定词修饰。
+
+    不跨句/跨分句，也不把“不保证 A，但可以 B”中的 B 误判为被否定。
+    """
+    prefix = (text or "")[max(0, pos - 32):pos]
+    cuts = list(_CLAUSE_BREAK_RE.finditer(prefix))
+    if cuts:
+        prefix = prefix[cuts[-1].end():]
+    prefix = prefix[-16:]
+    return bool(_NEGATION_RE.search(prefix))
+
+
+def _is_affirmative_occurrence(text: str, start: int) -> bool:
+    return not is_negated(text, start)
 
 
 def _norm_num(value: str) -> str:
@@ -123,24 +168,41 @@ def validate_reply(text: str, kb) -> tuple[bool, str]:
         if not stripped or stripped.startswith("#") or stripped.endswith(("？", "?")):
             continue
         for m in _DISCOUNT_RE.finditer(stripped):
-            prefix = stripped[max(0, m.start() - 12):m.start()]
-            if not any(neg in prefix for neg in _NEGATIONS):
+            if _is_affirmative_occurrence(stripped, m.start()):
                 allowed_discounts.add(re.sub(r"\s+", "", m.group(0)))
+    allowed_free: set[str] = set()
+    for line in corpus.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#") or stripped.endswith(("？", "?")):
+            continue
+        for kw in ("免费", "零元", "不要钱"):
+            idx = 0
+            while True:
+                pos = stripped.find(kw, idx)
+                if pos < 0:
+                    break
+                if _is_affirmative_occurrence(stripped, pos):
+                    allowed_free.add(kw)
+                idx = pos + len(kw)
     for m in _DISCOUNT_RE.finditer(t):
-        prefix = t[max(0, m.start() - 12):m.start()]
-        if any(neg in prefix for neg in _NEGATIONS):
+        if is_negated(t, m.start()):
             continue
         phrase = re.sub(r"\s+", "", m.group(0))
         if phrase not in allowed_discounts:
             return False, f"unknown_discount:{m.group(0)}"
     for m in _PROMISE_RE.finditer(t):
-        prefix = t[max(0, m.start() - 10):m.start()]
-        if any(neg in prefix for neg in _NEGATIONS):
+        if is_negated(t, m.start()):
             continue
         return False, f"promise_claim:{m.group(0)}"
     for kw in ("免费", "零元", "不要钱"):
-        if kw in t and kw not in corpus:
-            return False, f"unknown_free:{kw}"
+        idx = 0
+        while True:
+            pos = t.find(kw, idx)
+            if pos < 0:
+                break
+            if _is_affirmative_occurrence(t, pos) and kw not in allowed_free:
+                return False, f"unknown_free:{kw}"
+            idx = pos + len(kw)
     return True, ""
 
 

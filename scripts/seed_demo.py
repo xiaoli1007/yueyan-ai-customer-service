@@ -90,6 +90,9 @@ def main() -> int:
     douyin.simulate_inbound("dy_new_001", "我手机号 13800138000，想约周三下午做小气泡", nickname="抖音新客·小美")
     chat.agent_reply(c5, "您好，我是门店顾问小雅～已收到您的预约，稍后电话和您确认时间。")
 
+    # 明确标记为演示会话：看板可区分演示/真实数据，并支持 include_demo=0 排除。
+    store.mark_all_demo()
+
     # 等待异步通知写完日志（仅用于演示日志；不会发送外部通知）
     time.sleep(0.8)
 

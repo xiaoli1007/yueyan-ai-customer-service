@@ -26,7 +26,9 @@ CREATE TABLE IF NOT EXISTS conversations (
   lead_form_shown INTEGER NOT NULL DEFAULT 0,
   unresolved_count INTEGER NOT NULL DEFAULT 0,
   csat INTEGER,
-  csat_at TEXT
+  csat_at TEXT,
+  is_demo INTEGER NOT NULL DEFAULT 0,
+  version INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS messages (
@@ -151,6 +153,12 @@ def ensure_db() -> None:
         try:
             conn.execute("PRAGMA journal_mode=WAL")
             conn.executescript(SCHEMA)
+            # 轻量迁移：兼容 v1.1 已存在的 data/app.db。
+            cols = {row["name"] for row in conn.execute("PRAGMA table_info(conversations)").fetchall()}
+            if "is_demo" not in cols:
+                conn.execute("ALTER TABLE conversations ADD COLUMN is_demo INTEGER NOT NULL DEFAULT 0")
+            if "version" not in cols:
+                conn.execute("ALTER TABLE conversations ADD COLUMN version INTEGER NOT NULL DEFAULT 0")
             conn.execute("INSERT OR IGNORE INTO settings(key, value) VALUES('ai_enabled', '1')")
             conn.commit()
         finally:

@@ -111,6 +111,9 @@ class Page {
     writeFileSync(join(SHOTS, name), Buffer.from(res.data, 'base64'));
     log('  screenshot -> docs/screenshots/' + name);
   }
+  async bringToFront() {
+    await this.send('Page.bringToFront');
+  }
   async click(selector) {
     const ok = await this.evaluate(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el) return false; el.click(); return true; })()`);
     if (!ok) throw new Error('click: not found ' + selector);
@@ -234,6 +237,8 @@ async function main() {
   await agent.screenshot('agent-1-reply.png');
 
   log('--- 5) 客户页轮询收到人工回复 ---');
+  // v1.2：页面隐藏时会暂停轮询以省资源；切回客户页触发可见性刷新后再等待人工回复。
+  await cust.bringToFront();
   await cust.waitFor(`document.querySelector('#transcript').textContent.includes('门店顾问小雅') && !!document.querySelector('.msg-row.human')`, 12000, 'customer receives human reply');
   await sleep(300);
   await cust.screenshot('customer-4-reply.png');

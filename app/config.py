@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import secrets
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -36,33 +37,67 @@ def _env(key: str, default: str = "") -> str:
     return os.environ.get(key, default).strip()
 
 
+def _env_int(key: str, default: int) -> int:
+    try:
+        return int(_env(key, str(default)))
+    except ValueError:
+        return default
+
+
+def _env_bool(key: str, default: bool = False) -> bool:
+    return _env(key, "1" if default else "0").lower() in ("1", "true", "yes", "on")
+
+
+def _env_float(key: str, default: float) -> float:
+    try:
+        return float(_env(key, str(default)) or default)
+    except ValueError:
+        return default
+
+
 # ---------- 路径 ----------
 ROOT = ROOT_DIR
 KNOWLEDGE_DIR = ROOT_DIR / "knowledge"
 STATIC_DIR = ROOT_DIR / "static"
 DATA_DIR = ROOT_DIR / "data"
 DB_PATH = DATA_DIR / "app.db"
-LEARNED_PATH = KNOWLEDGE_DIR / "learned_pending.md"
+_learned_env = _env("LEARNED_PATH", str(DATA_DIR / "learned_pending.md"))
+LEARNED_PATH = Path(_learned_env) if Path(_learned_env).is_absolute() else ROOT_DIR / _learned_env
 NOTIFY_LOG = DATA_DIR / "notify.log"
 SERVER_LOG = DATA_DIR / "server.log"
 
 # ---------- 服务 ----------
 HOST = _env("HOST", "127.0.0.1") or "127.0.0.1"
-try:
-    PORT = int(_env("PORT", "8000"))
-except ValueError:
-    PORT = 8000
+PORT = _env_int("PORT", 8000)
+
+# ---------- 管理端鉴权 / API 防护 ----------
+# 本地演示可设 0；上线/公网部署必须设 1 并配置密码与 AUTH_SECRET。
+AUTH_ENABLED = _env_bool("AUTH_ENABLED", False)
+AUTH_SECRET = _env("AUTH_SECRET") or secrets.token_urlsafe(32)
+ADMIN_USERNAME = _env("ADMIN_USERNAME", "admin") or "admin"
+ADMIN_PASSWORD = _env("ADMIN_PASSWORD")
+AGENT_USERNAME = _env("AGENT_USERNAME", "agent") or "agent"
+AGENT_PASSWORD = _env("AGENT_PASSWORD")
+SESSION_TTL_SECONDS = _env_int("SESSION_TTL_SECONDS", 8 * 3600)
+ALLOWED_ORIGINS = [o.strip().rstrip("/") for o in _env("ALLOWED_ORIGINS").split(",") if o.strip()]
+RATE_LIMIT_PER_MINUTE = _env_int("RATE_LIMIT_PER_MINUTE", 300)
+LOGIN_RATE_LIMIT_PER_MINUTE = _env_int("LOGIN_RATE_LIMIT_PER_MINUTE", 12)
 
 # ---------- DeepSeek ----------
 DEEPSEEK_API_KEY = _env("DEEPSEEK_API_KEY")
 DEEPSEEK_BASE_URL = (_env("DEEPSEEK_BASE_URL", "https://api.deepseek.com") or "https://api.deepseek.com").rstrip("/")
 DEEPSEEK_MODEL = _env("DEEPSEEK_MODEL", "deepseek-chat") or "deepseek-chat"
 DEMO_MODE = _env("DEMO_MODE", "0").lower() in ("1", "true", "yes", "on")
+# 评测消融/降级开关：默认全部开启
+HARD_TRIGGER_ENABLED = _env_bool("HARD_TRIGGER_ENABLED", True)
+REPLY_VALIDATION_ENABLED = _env_bool("REPLY_VALIDATION_ENABLED", True)
 
 # ---------- 通知通道（全部可选） ----------
 WECOM_WEBHOOK_URL = _env("WECOM_WEBHOOK_URL")
 PUSHPLUS_TOKEN = _env("PUSHPLUS_TOKEN")
 SERVERCHAN_SENDKEY = _env("SERVERCHAN_SENDKEY")
+NOTIFY_RETRY_MAX = _env_int("NOTIFY_RETRY_MAX", 2)
+NOTIFY_RETRY_BACKOFF_SECONDS = _env_float("NOTIFY_RETRY_BACKOFF_SECONDS", 0.5)
 
 # ---------- 抖音开放平台私信（官方 Webhook + OpenAPI） ----------
 # simulator：本地模拟器走完整通道适配与出站落库，不调用真实抖音接口
@@ -79,6 +114,21 @@ DOUYIN_REPLY_SCENE = _env("DOUYIN_REPLY_SCENE", "im_reply_msg") or "im_reply_msg
 _sim_default = "0" if DOUYIN_MODE == "live" else "1"
 DOUYIN_SIMULATOR_ENABLED = _env("DOUYIN_SIMULATOR_ENABLED", _sim_default).lower() in ("1", "true", "yes", "on")
 DOUYIN_CHANNEL = "抖音私信"
+DOUYIN_CHALLENGE_TTL_SECONDS = _env_int("DOUYIN_CHALLENGE_TTL_SECONDS", 600)
+DOUYIN_RETRY_MAX = _env_int("DOUYIN_RETRY_MAX", 2)
+DOUYIN_RETRY_BACKOFF_SECONDS = _env_float("DOUYIN_RETRY_BACKOFF_SECONDS", 0.5)
+CHANNEL_EVENT_TTL_DAYS = _env_int("CHANNEL_EVENT_TTL_DAYS", 30)
+
+# ---------- LLM 上下文/成本/可靠性 ----------
+HISTORY_TOKEN_BUDGET = _env_int("HISTORY_TOKEN_BUDGET", 1800)
+CONTEXT_TOKEN_BUDGET = _env_int("CONTEXT_TOKEN_BUDGET", 6000)
+LLM_MAX_TOKENS = _env_int("LLM_MAX_TOKENS", 750)
+LLM_TIMEOUT_SECONDS = _env_int("LLM_TIMEOUT_SECONDS", 60)
+LLM_MAX_RETRIES = _env_int("LLM_MAX_RETRIES", 2)
+LLM_BREAKER_FAILURES = _env_int("LLM_BREAKER_FAILURES", 3)
+LLM_BREAKER_COOLDOWN_SECONDS = _env_int("LLM_BREAKER_COOLDOWN_SECONDS", 60)
+LLM_INPUT_COST_PER_1M = _env_float("LLM_INPUT_COST_PER_1M", 0.0)
+LLM_OUTPUT_COST_PER_1M = _env_float("LLM_OUTPUT_COST_PER_1M", 0.0)
 
 # 需求识别/推荐开关（默认开启；离线评测中用于对比“无需求推荐”的中间版本）
 RECOMMENDATION_ENABLED = _env("RECOMMENDATION_ENABLED", "1").lower() in ("1", "true", "yes", "on")

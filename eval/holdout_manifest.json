@@ -1,0 +1,9 @@
+{
+  "name": "holdout-v1",
+  "version": "1.0.0",
+  "frozen_at": "2026-12-29",
+  "file": "holdout_set.json",
+  "case_count": 24,
+  "sha256": "611aa55498f168b74080b833cf7f74484a97cfd6b83cfe9544e2f0852e2c25bc",
+  "note": "verify_holdout.py 会校验文件字节的 SHA-256；冻结后不得静默修改。"
+}
