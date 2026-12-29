@@ -42,9 +42,30 @@ _CSP = (
     "script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
 )
 
-# ---------- 进程内简单限流（滑动窗口） ----------
+# ---------- 进程内限流（滑动窗口，有界内存） ----------
+# 仅对单进程有效：多 worker / 多副本部署时各算各的，需要在反向代理或共享存储层再做一次限流。
 _RATE_LOCK = threading.Lock()
 _RATE_BUCKETS: dict[str, deque[float]] = defaultdict(deque)
+_RATE_MAX_BUCKETS = 4096
+_RATE_SWEEP_SECONDS = 60.0
+_rate_last_sweep = 0.0
+
+
+def _rate_sweep(now: float) -> None:
+    """清掉窗口内已无记录的桶；仍超上限时淘汰最久未活跃的桶。"""
+    global _rate_last_sweep
+    if now - _rate_last_sweep >= _RATE_SWEEP_SECONDS:
+        _rate_last_sweep = now
+        stale = [k for k, q in _RATE_BUCKETS.items() if not q or now - q[-1] >= 60.0]
+        for k in stale:
+            _RATE_BUCKETS.pop(k, None)
+
+
+def _rate_cap() -> None:
+    """硬上限：防止扫描/伪造 IP 把字典撑大（每次写入后都生效）。"""
+    while len(_RATE_BUCKETS) > _RATE_MAX_BUCKETS:
+        oldest = min(_RATE_BUCKETS, key=lambda k: _RATE_BUCKETS[k][-1] if _RATE_BUCKETS[k] else 0.0)
+        _RATE_BUCKETS.pop(oldest, None)
 
 
 def _rate_allow(key: str, limit: int) -> bool:
@@ -52,12 +73,14 @@ def _rate_allow(key: str, limit: int) -> bool:
         return True
     now = time.monotonic()
     with _RATE_LOCK:
+        _rate_sweep(now)
         q = _RATE_BUCKETS[key]
         while q and now - q[0] >= 60.0:
             q.popleft()
         if len(q) >= limit:
             return False
         q.append(now)
+        _rate_cap()
         return True
 
 
@@ -129,6 +152,25 @@ class Handler(BaseHTTPRequestHandler):
             self._error(403, "权限不足")
             return None
         return sess
+
+    def _reauth_admin(self, sess: dict | None) -> bool:
+        """敏感操作二次确认：启用鉴权时必须输入当前管理员密码。"""
+        if not config.AUTH_ENABLED:
+            return True  # 本地演示模式；仍写审计
+        if not sess:
+            return False
+        return auth.verify_user_password(
+            sess.get("role", ""), sess.get("username", ""), self.headers.get("X-Reauth-Password") or ""
+        )
+
+    def _audit(self, sess: dict | None, action: str, target: str = "", detail: str = "") -> None:
+        try:
+            store.add_audit_log(
+                action=action, actor=(sess or {}).get("username", ""),
+                role=(sess or {}).get("role", ""), target=target, detail=detail, ip=self._client_ip(),
+            )
+        except Exception:  # noqa: BLE001
+            _log.exception("audit log write failed action=%s", action)
 
     def _origin_ok(self) -> bool:
         origin = (self.headers.get("Origin") or "").strip().rstrip("/")
@@ -273,9 +315,15 @@ class Handler(BaseHTTPRequestHandler):
                 if self._require(("admin", "agent")) is None:
                     return None
                 return self._json(200, {"conversations": store.list_conversations(limit=100)})
+            m = re.fullmatch(r"/api/agent/conversations/([A-Za-z0-9_]+)", path)
+            if m:
+                if self._require(("admin", "agent")) is None:
+                    return None
+                return self._json(200, chat.get_state(m.group(1)))
             m = re.fullmatch(r"/api/conversations/([A-Za-z0-9_]+)", path)
             if m:
-                return self._json(200, chat.get_state(m.group(1)))
+                # 公开客户接口：cid 是 bearer 凭证，返回的消息/线索必须再次脱敏。
+                return self._json(200, chat.get_public_state(m.group(1)))
             if path == "/api/dashboard":
                 if self._require(("admin",)) is None:
                     return None
@@ -290,9 +338,17 @@ class Handler(BaseHTTPRequestHandler):
                     lead["contact"] = guardrails.mask_contact(lead.get("contact_type", ""), lead.get("contact", ""))
                 return self._json(200, {"leads": leads})
             if path == "/api/data/export":
+                sess = self._require(("admin",))
+                if sess is None:
+                    return None
+                if not self._reauth_admin(sess):
+                    return self._error(403, "导出需要管理员密码二次确认（X-Reauth-Password）")
+                self._audit(sess, "data.export", target="all", detail="export all business tables")
+                return self._json(200, store.export_all_data())
+            if path == "/api/audit/logs":
                 if self._require(("admin",)) is None:
                     return None
-                return self._json(200, store.export_all_data())
+                return self._json(200, {"logs": store.list_audit_logs(limit=100)})
             if path == "/api/douyin/status":
                 if self._require(("admin", "agent")) is None:
                     return None
@@ -349,6 +405,9 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/auth/logout":
                 if not self._csrf_ok():
                     return self._error(403, "CSRF 校验失败")
+                sess = self._session()
+                if sess:
+                    auth.revoke_session(sess.get("jti"))
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json; charset=utf-8")
                 body = b'{"ok": true}'
@@ -364,17 +423,17 @@ class Handler(BaseHTTPRequestHandler):
 
             # ----- 公开客户对话 API -----
             if path == "/api/conversations":
-                return self._json(200, chat.create_conversation(data.get("channel")))
+                return self._json(200, chat.public_response(chat.create_conversation(data.get("channel"))))
             m = re.fullmatch(r"/api/conversations/([A-Za-z0-9_]+)/(messages|leads|csat|end)", path)
             if m:
                 cid, action = m.group(1), m.group(2)
                 if action == "messages":
-                    return self._json(200, chat.handle_message(cid, data.get("content", "")))
+                    return self._json(200, chat.public_response(chat.handle_message(cid, data.get("content", ""))))
                 if action == "leads":
-                    return self._json(200, chat.submit_lead(cid, data))
+                    return self._json(200, chat.public_response(chat.submit_lead(cid, data)))
                 if action == "csat":
-                    return self._json(200, chat.submit_csat(cid, data.get("score")))
-                return self._json(200, chat.end_conversation(cid))
+                    return self._json(200, chat.public_response(chat.submit_csat(cid, data.get("score"))))
+                return self._json(200, chat.public_response(chat.end_conversation(cid)))
 
             # ----- 坐席/管理端 API -----
             m = re.fullmatch(r"/api/agent/conversations/([A-Za-z0-9_]+)/(takeover|reply|release|close|learn)", path)
@@ -451,14 +510,18 @@ class Handler(BaseHTTPRequestHandler):
                 return self._error(429, "请求过于频繁，请稍后再试")
             if not self._csrf_ok():
                 return self._error(403, "CSRF 校验失败")
-            if self._require(("admin",)) is None:
+            sess = self._require(("admin",))
+            if sess is None:
                 return None
             m = re.fullmatch(r"/api/conversations/([A-Za-z0-9_]+)", path)
             if not m:
                 return self._error(404, "接口不存在")
+            if not self._reauth_admin(sess):
+                return self._error(403, "删除需要管理员密码二次确认（X-Reauth-Password）")
             result = store.delete_conversation(m.group(1))
             if not result:
                 return self._error(404, "会话不存在")
+            self._audit(sess, "conversation.delete", target=m.group(1), detail=json.dumps(result, ensure_ascii=False))
             return self._json(200, {"ok": True, "deleted": result})
         except (BrokenPipeError, ConnectionResetError):
             return None

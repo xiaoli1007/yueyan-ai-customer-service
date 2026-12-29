@@ -119,9 +119,13 @@ _PROMISE_RE = re.compile(
 _NEGATION_RE = re.compile(
     r"(?:不承诺|不保证|不宣称|不能保证|无法保证|不会承诺|绝不|永不|并不|并非|无需|不用|不建议|不支持|"
     r"不提供|不开展|不做|不主动|不发送|不发|不参加|不与其他|不同意|禁止|拒绝|无法|不能|不会|不可以|不可|"
-    r"不得|没有|没|不|无|非|未|别|勿)[^，,。！？!?；;\n]{0,16}$"
+    r"不得|没有|没|不|无|非|未|别|勿)"
 )
 _CLAUSE_BREAK_RE = re.compile(r"[，,。！？!?；;\n]|(?:但是|但|不过|可是|然而|反而|而是|却)")
+# 这些词含“不/无”，但语义不是否定；先屏蔽，避免“不仅免费”“不但可以”被误判为否定。
+_NON_NEGATION_RE = re.compile(
+    r"不仅|不但|不只|不光|不单|不错|不少|不断|不久|不同|不管|不论|无论|不禁|不免|不妨|不乏|不啻|不时|不惟|不唯|不特|不独|无条件"
+)
 
 
 def is_negated(text: str, pos: int) -> bool:
@@ -134,7 +138,10 @@ def is_negated(text: str, pos: int) -> bool:
     if cuts:
         prefix = prefix[cuts[-1].end():]
     prefix = prefix[-16:]
-    return bool(_NEGATION_RE.search(prefix))
+    # 屏蔽“不仅/不但/不错”等含“不/无”的非否定词，再按同分句内否定词个数的奇偶判断：
+    # 1 个否定=否定；2 个否定（如“没有不保证”）=双重否定，按肯定处理。
+    cleaned = _NON_NEGATION_RE.sub(lambda m: "□" * len(m.group(0)), prefix)
+    return len(_NEGATION_RE.findall(cleaned)) % 2 == 1
 
 
 def _is_affirmative_occurrence(text: str, start: int) -> bool:

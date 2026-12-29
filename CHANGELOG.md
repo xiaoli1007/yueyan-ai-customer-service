@@ -2,6 +2,33 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project uses [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] - 2026-12-29
+
+### Added
+
+- **服务端可吊销会话**：SQLite `sessions` 表 + `jti`；logout 立即失效，修改密码/删除账号会让旧会话自动失效；会话过期清理。
+- **PBKDF2 密码哈希**：`ADMIN_PASSWORD_HASH` / `AGENT_PASSWORD_HASH`，`python -m app.auth hash-password` 生成；明文密码默认不参与登录（`ALLOW_PLAINTEXT_PASSWORDS=1` 显式兼容旧配置）。
+- **启动安全校验**：`AUTH_ENABLED=1` 时要求 `AUTH_SECRET` ≥32 字符且非占位值、至少一个管理员哈希、拒绝示例/弱口令哈希。
+- **公开接口脱敏 + 坐席接口鉴权**：`GET /api/conversations/{id}` 返回消息/meta/线索联系方式全部脱敏；完整线索改走 `GET /api/agent/conversations/{id}`（需 admin/agent）；会话 ID 提升为 128-bit 随机。
+- **敏感操作二次确认 + 审计**：`GET /api/data/export` 与 `DELETE /api/conversations/{id}` 需要 `X-Reauth-Password`（管理员密码），并写入 `audit_logs`；`GET /api/audit/logs` 可查。
+- **通知默认脱敏**：`NOTIFY_INCLUDE_PII=0` 时外部通知只带掩码联系方式 + 坐席台链接；设为 1 才带完整号码。
+- **否定词极性修复**：排除“不仅/不但/不错/不断/不同/无论”等含“不/无”的非否定词；同分句按否定次数奇偶判断，双重否定（如“没有不保证”）按肯定处理。
+- **有界内存结构**：限流桶硬上限 + 定期清理；会话锁改为固定 256 段分段锁。
+- **冻结 holdout 打分**：`eval/score_holdout.py` + `eval/holdout_report.md`；`scripts/check_eval_assets.py` 校验 holdout 结果与报告。
+
+### Changed
+
+- Prompt 结构优化：稳定指令/红线/门店资料前置，动态时间/状态/检索/推荐后置，利于服务端前缀缓存。
+- 报告成本列未配置单价时显示“—（未配置单价）”，不再显示 0.0；B0 表述改为“谨慎型弱基线”并解释总分是合取指标。
+- 单元/安全回归测试从 60 项增加到 **70 项**。
+
+### Fixed
+
+- `GET /api/conversations/{id}` 无鉴权返回明文手机号（公开接口现在脱敏，坐席接口才返回完整）。
+- 会话无法吊销、明文密码比较、AUTH_SECRET 缺失时静默生成随机值（现在启动即拒绝）。
+- “不仅免费送 / 不但可以打折 / 没有不保证”等否定护栏绕过。
+- 通知正文把完整联系方式发给第三方 SaaS 与“日志脱敏”矛盾（默认正文也脱敏）。
+
 ## [1.2.0] - 2026-12-29
 
 ### Added
@@ -63,3 +90,4 @@ All notable changes to this project are documented here. The format follows [Kee
 
 [1.1.0]: https://github.com/xiaoli1007/yueyan-ai-customer-service/releases/tag/v1.1.0
 [1.2.0]: https://github.com/xiaoli1007/yueyan-ai-customer-service/releases/tag/v1.2.0
+[1.3.0]: https://github.com/xiaoli1007/yueyan-ai-customer-service/releases/tag/v1.3.0

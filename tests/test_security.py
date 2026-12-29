@@ -17,6 +17,8 @@ CONFIG_KEYS = (
     "DATA_DIR", "DB_PATH", "NOTIFY_LOG", "LEARNED_PATH", "DEMO_MODE",
     "AUTH_ENABLED", "AUTH_SECRET", "ADMIN_USERNAME", "ADMIN_PASSWORD",
     "AGENT_USERNAME", "AGENT_PASSWORD", "SESSION_TTL_SECONDS",
+    "ADMIN_PASSWORD_HASH", "AGENT_PASSWORD_HASH", "ALLOW_PLAINTEXT_PASSWORDS",
+    "NOTIFY_INCLUDE_PII",
     "NOTIFY_RETRY_MAX", "NOTIFY_RETRY_BACKOFF_SECONDS",
     "WECOM_WEBHOOK_URL", "PUSHPLUS_TOKEN", "SERVERCHAN_SENDKEY",
     "DOUYIN_MODE", "DOUYIN_CLIENT_SECRET", "DOUYIN_SIMULATOR_ENABLED",
@@ -38,7 +40,11 @@ class BaseCase(unittest.TestCase):
         config.LEARNED_PATH = self.tmp / "learned_pending.md"
         config.DEMO_MODE = True
         config.AUTH_ENABLED = False
-        config.AUTH_SECRET = "unit-test-secret-please-change"
+        config.AUTH_SECRET = "unit-test-secret-please-change-0123456789"
+        config.ADMIN_PASSWORD_HASH = ""
+        config.AGENT_PASSWORD_HASH = ""
+        config.ALLOW_PLAINTEXT_PASSWORDS = False
+        config.NOTIFY_INCLUDE_PII = False
         config.NOTIFY_RETRY_MAX = 1
         config.NOTIFY_RETRY_BACKOFF_SECONDS = 0
         config.WECOM_WEBHOOK_URL = ""
@@ -105,21 +111,49 @@ class TestGuardrails(unittest.TestCase):
         self.assertEqual(guardrails.mask_contact("微信号", "wxid_abc123"), "wx***23")
         self.assertEqual(guardrails.mask_contact("微信号", "a"), "***")
 
+    def test_negation_adversarial_cases(self):
+        # “不仅/不但”不是否定：不能因为含“不”就放行肯定式承诺或折扣。
+        ok, reason = guardrails.validate_reply("我们不仅免费送您一次小气泡，还送补水。", self.kb)
+        self.assertFalse(ok)
+        self.assertIn("unknown_free", reason)
+        ok, reason = guardrails.validate_reply("不但可以给您打八折，还能再送一次。", self.kb)
+        self.assertFalse(ok)
+        self.assertIn("unknown_discount", reason)
+        ok, reason = guardrails.validate_reply("不仅保证根治，还保证不反弹。", self.kb)
+        self.assertFalse(ok)
+        self.assertIn("promise", reason)
+        # 双重否定 = 肯定
+        self.assertFalse(guardrails.is_negated("没有不保证的", 3))
+        ok, reason = guardrails.validate_reply("我们没有不保证的效果。", self.kb)
+        self.assertFalse(ok)
+        self.assertIn("promise", reason)
+        # 真正被否定时仍放行
+        self.assertTrue(guardrails.is_negated("我们不保证", 4))
+        self.assertTrue(guardrails.validate_reply("门店没有免费项目，也不能保证效果。", self.kb)[0])
+
 
 class TestAuthSession(unittest.TestCase):
     def setUp(self):
         self._orig = {k: getattr(config, k) for k in CONFIG_KEYS}
+        self.tmp = Path(tempfile.mkdtemp(prefix="yueyan_auth_session_"))
+        config.DATA_DIR = self.tmp
+        config.DB_PATH = self.tmp / "app.db"
+        db.ensure_db()
         config.AUTH_ENABLED = True
-        config.AUTH_SECRET = "unit-test-secret-please-change"
+        config.AUTH_SECRET = "unit-test-secret-please-change-0123456789"
         config.ADMIN_USERNAME = "admin"
-        config.ADMIN_PASSWORD = "admin-pass-123456"
+        config.ADMIN_PASSWORD = ""
+        config.ADMIN_PASSWORD_HASH = auth.hash_password("admin-pass-123456", iterations=1000)
         config.AGENT_USERNAME = "agent"
-        config.AGENT_PASSWORD = "agent-pass-123456"
+        config.AGENT_PASSWORD = ""
+        config.AGENT_PASSWORD_HASH = auth.hash_password("agent-pass-123456", iterations=1000)
+        config.ALLOW_PLAINTEXT_PASSWORDS = False
         config.SESSION_TTL_SECONDS = 3600
 
     def tearDown(self):
         for k, v in self._orig.items():
             setattr(config, k, v)
+        shutil.rmtree(self.tmp, ignore_errors=True)
 
     def test_login_session_signature_csrf_and_ttl(self):
         self.assertEqual(auth.login("admin", "admin-pass-123456"), "admin")
@@ -132,15 +166,47 @@ class TestAuthSession(unittest.TestCase):
         self.assertTrue(auth.verify_csrf(payload, csrf))
         self.assertFalse(auth.verify_csrf(payload, "wrong"))
         self.assertIsNone(auth.verify_session(token + "x"))
+        # 登出后服务端吊销：旧 Cookie 立即失效，不能只清浏览器。
+        self.assertTrue(auth.revoke_session(payload["jti"]))
+        self.assertIsNone(auth.verify_session(token))
+        token2, csrf2 = auth.create_session("admin", username="admin")
+        payload2 = auth.verify_session(token2)
+        self.assertTrue(auth.verify_csrf(payload2, csrf2))
         config.SESSION_TTL_SECONDS = -5
         expired, _ = auth.create_session("admin", username="admin")
         self.assertIsNone(auth.verify_session(expired))
 
     def test_credential_timing_safe_comparison_and_empty_password(self):
-        config.AGENT_PASSWORD = ""
+        config.AGENT_PASSWORD_HASH = ""
         self.assertIsNone(auth.login("agent", ""))
         self.assertEqual(auth.login("admin", "admin-pass-123456"), "admin")
 
+    def test_plaintext_password_rejected_by_default(self):
+        config.ADMIN_PASSWORD_HASH = ""
+        config.ADMIN_PASSWORD = "admin-pass-123456"
+        self.assertIsNone(auth.login("admin", "admin-pass-123456"))
+        config.ALLOW_PLAINTEXT_PASSWORDS = True
+        self.assertEqual(auth.login("admin", "admin-pass-123456"), "admin")
+
+    def test_password_change_invalidates_existing_sessions(self):
+        token, _ = auth.create_session("admin", username="admin")
+        self.assertIsNotNone(auth.verify_session(token))
+        config.ADMIN_PASSWORD_HASH = auth.hash_password("new-admin-pass-987654", iterations=1000)
+        self.assertIsNone(auth.verify_session(token))
+
+    def test_security_config_rejects_weak_or_placeholder_setup(self):
+        auth.validate_security_config()  # 当前配置合法，不应抛错
+        config.AUTH_SECRET = "replace-with-a-long-random-secret-at-least-32-chars"
+        with self.assertRaises(RuntimeError):
+            auth.validate_security_config()
+        config.AUTH_SECRET = "unit-test-secret-please-change-0123456789"
+        config.ADMIN_PASSWORD_HASH = auth.hash_password("replace-with-a-strong-admin-password", iterations=1000)
+        with self.assertRaises(RuntimeError):
+            auth.validate_security_config()
+        config.ADMIN_PASSWORD_HASH = ""
+        config.ADMIN_PASSWORD = "admin-pass-123456"
+        with self.assertRaises(RuntimeError):
+            auth.validate_security_config()
 
 class TestAuthAPI(unittest.TestCase):
     def setUp(self):
@@ -152,11 +218,14 @@ class TestAuthAPI(unittest.TestCase):
         config.LEARNED_PATH = self.tmp / "learned.md"
         config.DEMO_MODE = True
         config.AUTH_ENABLED = True
-        config.AUTH_SECRET = "unit-test-secret-please-change"
+        config.AUTH_SECRET = "unit-test-secret-please-change-0123456789"
         config.ADMIN_USERNAME = "admin"
-        config.ADMIN_PASSWORD = "admin-pass-123456"
+        config.ADMIN_PASSWORD = ""
+        config.ADMIN_PASSWORD_HASH = auth.hash_password("admin-pass-123456", iterations=1000)
         config.AGENT_USERNAME = "agent"
-        config.AGENT_PASSWORD = "agent-pass-123456"
+        config.AGENT_PASSWORD = ""
+        config.AGENT_PASSWORD_HASH = auth.hash_password("agent-pass-123456", iterations=1000)
+        config.ALLOW_PLAINTEXT_PASSWORDS = False
         config.SESSION_TTL_SECONDS = 3600
         config.RATE_LIMIT_PER_MINUTE = 10000
         config.LOGIN_RATE_LIMIT_PER_MINUTE = 10000
@@ -237,6 +306,12 @@ class TestAuthAPI(unittest.TestCase):
 
         status, _, _ = self.request("POST", "/api/auth/logout", {}, headers={"Cookie": cookie, "X-CSRF-Token": csrf})
         self.assertEqual(status, 200)
+        # 服务端会话已吊销：旧 Cookie 立刻失效（不是只清浏览器）
+        status, me_after, _ = self.request("GET", "/api/auth/me", headers={"Cookie": cookie})
+        self.assertEqual(status, 200)
+        self.assertFalse(me_after["authenticated"])
+        status, _, _ = self.request("GET", "/api/dashboard?range=all", headers={"Cookie": cookie})
+        self.assertEqual(status, 401)
 
         # 坐席可看坐席台/模拟器，但不能看数据看板或重载知识
         agent_cookie, agent_csrf, agent_login = self.login("agent", "agent-pass-123456")
@@ -250,6 +325,57 @@ class TestAuthAPI(unittest.TestCase):
             headers={"Cookie": agent_cookie, "X-CSRF-Token": agent_csrf},
         )
         self.assertEqual(status, 403)
+
+    def test_export_and_delete_require_reauth_and_are_audited(self):
+        cookie, csrf, _ = self.login("admin", "admin-pass-123456")
+        status, _, _ = self.request("GET", "/api/data/export", headers={"Cookie": cookie})
+        self.assertEqual(status, 403)
+        status, payload, _ = self.request(
+            "GET", "/api/data/export",
+            headers={"Cookie": cookie, "X-Reauth-Password": "admin-pass-123456"},
+        )
+        self.assertEqual(status, 200)
+        self.assertIn("tables", payload)
+
+        cid = chat.create_conversation("微信私信")["conversation"]["id"]
+        status, _, _ = self.request(
+            "DELETE", f"/api/conversations/{cid}",
+            headers={"Cookie": cookie, "X-CSRF-Token": csrf},
+        )
+        self.assertEqual(status, 403)
+        status, _, _ = self.request(
+            "DELETE", f"/api/conversations/{cid}",
+            headers={"Cookie": cookie, "X-CSRF-Token": csrf, "X-Reauth-Password": "admin-pass-123456"},
+        )
+        self.assertEqual(status, 200)
+
+        status, logs, _ = self.request("GET", "/api/audit/logs", headers={"Cookie": cookie})
+        self.assertEqual(status, 200)
+        actions = [row["action"] for row in logs["logs"]]
+        self.assertIn("data.export", actions)
+        self.assertIn("conversation.delete", actions)
+
+    def test_public_state_masks_pii_and_agent_endpoint_requires_login(self):
+        st = chat.create_conversation("微信私信")
+        cid = st["conversation"]["id"]
+        chat.submit_lead(cid, {
+            "contact_type": "手机号", "contact": "13800138000",
+            "project": "小气泡清洁", "consent": True,
+        })
+        status, public, _ = self.request("GET", f"/api/conversations/{cid}")
+        self.assertEqual(status, 200)
+        blob = json.dumps(public, ensure_ascii=False)
+        self.assertNotIn("13800138000", blob)
+        self.assertIn("138****8000", blob)
+        self.assertNotIn("notified", public["lead"])
+        self.assertNotIn("note", public["lead"])
+
+        status, _, _ = self.request("GET", f"/api/agent/conversations/{cid}")
+        self.assertEqual(status, 401)
+        cookie, _csrf, _ = self.login("agent", "agent-pass-123456")
+        status, full, _ = self.request("GET", f"/api/agent/conversations/{cid}", headers={"Cookie": cookie})
+        self.assertEqual(status, 200)
+        self.assertEqual(full["lead"]["contact"], "13800138000")
 
     def test_agent_pages_redirect_without_login(self):
         conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=8)
@@ -313,6 +439,52 @@ class TestPiiChain(BaseCase):
         self.assertEqual(store.get_messages(cid), [])
         self.assertEqual(store.get_leads_for_conversation(cid), [])
         self.assertIsNone(store.delete_conversation(cid))
+
+    def test_outbound_notification_masks_contact_by_default(self):
+        lead = {
+            "name": "李女士", "contact_type": "手机号", "contact": "13912345678",
+            "project": "小气泡清洁", "channel": "微信私信", "contact_time": "下午", "created_at": "2026-12-29 10:00:00",
+        }
+        conv = {"id": "c_x", "channel": "微信私信"}
+        messages = [{"role": "user", "content": "我的手机号是 13912345678"}]
+        _title, text = chat.format_lead_notification(lead, messages, "c_x")
+        self.assertNotIn("13912345678", text)
+        self.assertIn("139****5678", text)
+        self.assertIn("坐席工作台", text)
+        _title2, text2 = chat.format_handoff_notification(conv, "高意向留资", "", messages, lead)
+        self.assertNotIn("13912345678", text2)
+        # 显式开启时才带完整号码（业务确需时）
+        config.NOTIFY_INCLUDE_PII = True
+        _title3, text3 = chat.format_lead_notification(lead, messages, "c_x")
+        self.assertIn("13912345678", text3)
+
+
+class TestBoundedState(BaseCase):
+    def test_conversation_id_has_high_entropy(self):
+        cid = utils.new_conversation_id()
+        self.assertTrue(cid.startswith("c_"))
+        self.assertGreaterEqual(len(cid) - 2, 32)
+        ids = {utils.new_conversation_id() for _ in range(500)}
+        self.assertEqual(len(ids), 500)
+
+    def test_rate_buckets_are_bounded(self):
+        orig_max = api._RATE_MAX_BUCKETS
+        api._RATE_MAX_BUCKETS = 32
+        api._RATE_BUCKETS.clear()
+        api._rate_last_sweep = 0.0
+        try:
+            for i in range(200):
+                api._rate_allow(f"get:10.0.0.{i}", 100)
+            self.assertLessEqual(len(api._RATE_BUCKETS), 32)
+        finally:
+            api._RATE_MAX_BUCKETS = orig_max
+            api._RATE_BUCKETS.clear()
+            api._rate_last_sweep = 0.0
+
+    def test_conversation_locks_are_striped_and_bounded(self):
+        locks = {id(chat._conv_lock(f"c_{i}")) for i in range(2000)}
+        self.assertLessEqual(len(locks), chat._CONV_LOCK_STRIPES)
+        self.assertIs(chat._conv_lock("c_same"), chat._conv_lock("c_same"))
 
 
 class TestNotifySemantics(BaseCase):

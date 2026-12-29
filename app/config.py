@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import os
-import secrets
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -73,11 +72,15 @@ PORT = _env_int("PORT", 8000)
 # ---------- 管理端鉴权 / API 防护 ----------
 # 本地演示可设 0；上线/公网部署必须设 1 并配置密码与 AUTH_SECRET。
 AUTH_ENABLED = _env_bool("AUTH_ENABLED", False)
-AUTH_SECRET = _env("AUTH_SECRET") or secrets.token_urlsafe(32)
+AUTH_SECRET = _env("AUTH_SECRET")
 ADMIN_USERNAME = _env("ADMIN_USERNAME", "admin") or "admin"
+ADMIN_PASSWORD_HASH = _env("ADMIN_PASSWORD_HASH")
 ADMIN_PASSWORD = _env("ADMIN_PASSWORD")
 AGENT_USERNAME = _env("AGENT_USERNAME", "agent") or "agent"
+AGENT_PASSWORD_HASH = _env("AGENT_PASSWORD_HASH")
 AGENT_PASSWORD = _env("AGENT_PASSWORD")
+# 仅兼容旧环境/本地开发；默认关闭：明文密码不参与登录。
+ALLOW_PLAINTEXT_PASSWORDS = _env_bool("ALLOW_PLAINTEXT_PASSWORDS", False)
 SESSION_TTL_SECONDS = _env_int("SESSION_TTL_SECONDS", 8 * 3600)
 ALLOWED_ORIGINS = [o.strip().rstrip("/") for o in _env("ALLOWED_ORIGINS").split(",") if o.strip()]
 RATE_LIMIT_PER_MINUTE = _env_int("RATE_LIMIT_PER_MINUTE", 300)
@@ -118,6 +121,8 @@ DOUYIN_CHALLENGE_TTL_SECONDS = _env_int("DOUYIN_CHALLENGE_TTL_SECONDS", 600)
 DOUYIN_RETRY_MAX = _env_int("DOUYIN_RETRY_MAX", 2)
 DOUYIN_RETRY_BACKOFF_SECONDS = _env_float("DOUYIN_RETRY_BACKOFF_SECONDS", 0.5)
 CHANNEL_EVENT_TTL_DAYS = _env_int("CHANNEL_EVENT_TTL_DAYS", 30)
+# 通知正文默认不带完整手机号/微信号；仅在明确业务需要时设为 1。
+NOTIFY_INCLUDE_PII = _env_bool("NOTIFY_INCLUDE_PII", False)
 
 # ---------- LLM 上下文/成本/可靠性 ----------
 HISTORY_TOKEN_BUDGET = _env_int("HISTORY_TOKEN_BUDGET", 1800)

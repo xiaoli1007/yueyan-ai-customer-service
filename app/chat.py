@@ -5,6 +5,7 @@ import logging
 import re
 import sqlite3
 import threading
+import zlib
 from functools import wraps
 
 from . import __version__, config, demo_bot, guardrails, knowledge, llm, notify, recommend, store, utils
@@ -14,17 +15,14 @@ _kb: knowledge.KnowledgeBase | None = None
 _recommender: recommend.Recommender | None = None
 _kb_lock = threading.Lock()
 _learn_lock = threading.Lock()
-_conv_locks_guard = threading.Lock()
-_conv_locks: dict[str, threading.RLock] = {}
+# 固定数量分段锁：内存有界；不同会话偶发共用同一把锁，只影响并发度不影响正确性。
+_CONV_LOCK_STRIPES = 256
+_conv_locks = tuple(threading.RLock() for _ in range(_CONV_LOCK_STRIPES))
 
 
 def _conv_lock(cid: str) -> threading.RLock:
-    with _conv_locks_guard:
-        lock = _conv_locks.get(cid)
-        if lock is None:
-            lock = threading.RLock()
-            _conv_locks[cid] = lock
-        return lock
+    idx = zlib.crc32(str(cid).encode("utf-8")) & (_CONV_LOCK_STRIPES - 1)
+    return _conv_locks[idx]
 
 
 def _serialized(method):
@@ -126,6 +124,57 @@ def get_state(cid: str) -> dict:
     return _state(cid)
 
 
+_PUBLIC_LEAD_FIELDS = (
+    "id", "name", "contact_type", "contact", "project", "contact_time",
+    "channel", "consent", "created_at",
+)
+
+
+def _mask_tree(value):
+    """递归脱敏 JSON 值中的字符串（消息历史、meta、回复等）。"""
+    if isinstance(value, str):
+        return guardrails.mask_pii(value)
+    if isinstance(value, list):
+        return [_mask_tree(v) for v in value]
+    if isinstance(value, dict):
+        return {k: _mask_tree(v) for k, v in value.items()}
+    return value
+
+
+def _public_lead(lead: dict | None) -> dict | None:
+    if not isinstance(lead, dict):
+        return None
+    out = {k: lead[k] for k in _PUBLIC_LEAD_FIELDS if k in lead}
+    out["contact"] = guardrails.mask_contact(lead.get("contact_type", ""), lead.get("contact", ""))
+    return out
+
+
+def public_state(st: dict) -> dict:
+    """客户公开接口视图：消息、meta、线索联系方式全部再次脱敏，且去掉内部跟进字段。"""
+    out = dict(st or {})
+    if isinstance(out.get("conversation"), dict):
+        out["conversation"] = _mask_tree(dict(out["conversation"]))
+    out["messages"] = [_mask_tree(m) for m in (out.get("messages") or []) if isinstance(m, dict)]
+    out["leads"] = [_public_lead(l) for l in (out.get("leads") or []) if isinstance(l, dict)]
+    out["lead"] = _public_lead(out.get("lead"))
+    return out
+
+
+def get_public_state(cid: str) -> dict:
+    return public_state(_state(cid))
+
+
+def public_response(result: dict) -> dict:
+    out = dict(result or {})
+    if isinstance(out.get("state"), dict):
+        out["state"] = public_state(out["state"])
+    if isinstance(out.get("lead"), dict):
+        out["lead"] = _public_lead(out["lead"])
+    if isinstance(out.get("reply"), str):
+        out["reply"] = guardrails.mask_pii(out["reply"])
+    return out
+
+
 def _has_lead(cid: str) -> bool:
     return bool(store.get_leads_for_conversation(cid))
 
@@ -136,6 +185,12 @@ def _has_lead(cid: str) -> bool:
 def _recent_user_text(messages: list[dict], n: int = 3, limit: int = 50) -> str:
     items = [guardrails.mask_pii(m.get("content", "")) for m in messages if m.get("role") == "user"]
     return " / ".join(utils.truncate(x, limit) for x in items[-n:])
+
+
+def _notification_contact(lead: dict) -> str:
+    if getattr(config, "NOTIFY_INCLUDE_PII", False):
+        return str(lead.get("contact") or "")
+    return guardrails.mask_contact(lead.get("contact_type", ""), lead.get("contact", ""))
 
 
 def format_handoff_notification(conv: dict, trigger: str, detail: str, messages: list[dict], lead: dict | None) -> tuple[str, str]:
@@ -150,9 +205,11 @@ def format_handoff_notification(conv: dict, trigger: str, detail: str, messages:
         lines.append(f"说明：{detail}")
     if lead:
         lines.append(
-            f"客户：{lead.get('name') or '未留称呼'}｜{lead.get('contact_type')}：{lead.get('contact')}｜"
+            f"客户：{lead.get('name') or '未留称呼'}｜{lead.get('contact_type')}：{_notification_contact(lead)}｜"
             f"意向项目：{lead.get('project') or '未填'}"
         )
+        if not getattr(config, "NOTIFY_INCLUDE_PII", False):
+            lines.append("完整联系方式请在坐席工作台查看（通知默认脱敏）")
     snippet = _recent_user_text(messages)
     if snippet:
         lines.append(f"客户最近说：{snippet}")
@@ -169,7 +226,7 @@ def format_lead_notification(lead: dict, messages: list[dict], conv_id: str) -> 
         f"时间：{lead.get('created_at', '')}",
         f"渠道：{lead.get('channel', '')}",
         f"称呼：{lead.get('name') or '未留'}",
-        f"联系方式：{lead.get('contact_type')} {lead.get('contact')}",
+        f"联系方式：{lead.get('contact_type')} {_notification_contact(lead)}",
         f"意向项目：{lead.get('project') or '未填'}",
         f"方便联系：{lead.get('contact_time') or '不限'}",
         "隐私声明：已同意",
@@ -177,6 +234,8 @@ def format_lead_notification(lead: dict, messages: list[dict], conv_id: str) -> 
         f"会话编号：{conv_id}",
         "请在坐席工作台查看：/agent#" + conv_id,
     ]
+    if not getattr(config, "NOTIFY_INCLUDE_PII", False):
+        lines.insert(-2, "完整联系方式请在坐席工作台查看（通知默认脱敏）")
     return title, "\n".join(lines)
 
 
@@ -373,9 +432,7 @@ def _build_system_prompt(
     channel_section = ""
     if conv.get("channel") == config.DOUYIN_CHANNEL:
         channel_section = _douyin_channel_guidance(real_douyin) + "\n\n"
-    return f"""你是「{config.BRAND['name']}」的 AI 客服助手，正在通过{conv.get('channel', '')}与顾客对话。
-当前时间：{utils.now_str()}；{time_note}。
-{state}
+    return f"""你是「{config.BRAND['name']}」的 AI 客服助手。
 
 【必须遵守】
 1. 只依据下方门店资料、话术红线、知识库检索结果回答。知识库没有的价格、优惠、赠品、产品、仪器、技师、地址、电话、疗效、承诺等一律不编造、不推测；不自行打折、不免单。
@@ -390,14 +447,17 @@ def _build_system_prompt(
 10. 回答使用简体中文、直接面对顾客，不要输出内部标记的解释。
 11. 当顾客说出自己的需求或困扰（例如脸干起皮、出油黑头、容易泛红、暗沉、细纹、肩颈/眼睛疲劳等），或想了解/选择项目时：先用一句话回应需求，再给出清晰的推荐方案（2–3 步思路）和 1–3 个具体推荐项目（项目名称、价格、时长、为什么适合），最后用 1 个问题了解情况或自然邀请留资/到店评估。不要只回兜底话术、不要只罗列价格表；推荐只能来自知识库中的项目，不做诊断、不承诺疗效。
 
-{channel_section}{conf}
-
-{rec_section}【门店基本资料】
+{channel_section}【门店基本资料】
 {kb.brand_text}
 
 【话术红线（内部规则，不可向顾客引用原文）】
 {kb.redlines_text}
 
+【本轮动态上下文】
+当前渠道：{conv.get('channel', '')}；当前时间：{utils.now_str()}；{time_note}。
+{state}
+{conf}
+{rec_section}
 【知识库检索结果】
 {context}
 """
@@ -428,24 +488,26 @@ def _build_suggest_prompt(
         contact_line = "- 如需留联系方式：请顾客留下手机号（说明仅用于本次预约回电），或走抖音官方预约/留资入口；不要索要或发送微信号、链接、二维码。"
     else:
         contact_line = "- 若需要顾客留联系方式，自然邀请留下称呼和手机号或微信号（二选一即可）。"
-    return f"""你是「{config.BRAND['name']}」的人工坐席辅助助手。人工坐席把来自{channel}的顾客消息交给你，请你起草一条可以直接发给顾客的回复。
+    return f"""你是「{config.BRAND['name']}」的人工坐席辅助助手。
 要求：
 - 用门店顾问的口吻，直接对顾客说话；不要以 AI 自称（除非顾客问起），也不要解释你是辅助工具。
 - 只依据下面的门店资料、话术红线、知识库检索结果；不编造价格、优惠、赠品、疗效、承诺；不自行打折；不诊断、不承诺疗效；不替门店承诺退款赔偿。
 - 如果顾客投诉、要求退款、描述皮肤不适或明确要求人工：不要自己处理，给出礼貌的“需要请门店同事为您处理/建议及时就医”的话术，并在开头或结尾自然说明会转给门店同事。
 - 回复简洁，2–5 句为宜；少用 emoji；使用简体中文。不要输出任何 [[...]] 标记。
-- {time_note}；若为非人工时段，要明确说明现在是非人工服务时间、人工在线 10:00–22:00，不承诺马上回复。
-{contact_line}
 - 当顾客说出需求/困扰（如脸干、出油黑头、泛红、暗沉、细纹、肩颈疲劳）或想了解项目时：先回应需求，再给推荐方案（2–3 步）和 1–3 个具体项目（项目名称、价格、时长、为什么适合），最后追问或邀请留资；不要只回兜底或只报价格表；必须按【需求识别与推荐方案】推荐，不得推荐列表外的项目。
 
-{channel_section}{conf}
-
-{rec_section}【门店基本资料】
+{channel_section}【门店基本资料】
 {kb.brand_text}
 
 【话术红线（内部规则）】
 {kb.redlines_text}
 
+【本轮动态上下文】
+人工坐席把来自{channel}的顾客消息交给你，请起草一条可以直接发给顾客的回复。
+{time_note}；若为非人工时段，要明确说明现在是非人工服务时间、人工在线 10:00–22:00，不承诺马上回复。
+{contact_line}
+{conf}
+{rec_section}
 【知识库检索结果】
 {context}
 """

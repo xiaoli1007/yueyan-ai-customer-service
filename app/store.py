@@ -725,7 +725,7 @@ def export_all_data() -> dict:
     """PIPL 数据导出：返回本实例全部业务表（不含 settings 中的内部开关也可导出）。"""
     tables = (
         "conversations", "messages", "leads", "handoffs", "unresolved", "settings",
-        "channel_sessions", "channel_events", "channel_outbox",
+        "channel_sessions", "channel_events", "channel_outbox", "audit_logs",
     )
     conn = _conn()
     try:
@@ -759,3 +759,31 @@ def delete_conversation(cid: str) -> dict | None:
             raise
         finally:
             conn.close()
+
+
+def add_audit_log(action: str, actor: str = "", role: str = "", target: str = "", detail: str = "", ip: str = "") -> int:
+    now = now_str()
+    with db.WRITE_LOCK:
+        conn = _conn()
+        try:
+            cur = conn.execute(
+                "INSERT INTO audit_logs(actor, role, action, target, detail, ip, created_at) VALUES(?,?,?,?,?,?,?)",
+                ((actor or "")[:80], (role or "")[:20], (action or "")[:80], (target or "")[:160],
+                 (detail or "")[:1000], (ip or "")[:64], now),
+            )
+            conn.commit()
+            return int(cur.lastrowid or 0)
+        finally:
+            conn.close()
+
+
+def list_audit_logs(limit: int = 100) -> list[dict]:
+    conn = _conn()
+    try:
+        rows = conn.execute(
+            "SELECT id, actor, role, action, target, detail, ip, created_at FROM audit_logs ORDER BY id DESC LIMIT ?",
+            (max(1, min(int(limit), 1000)),),
+        ).fetchall()
+        return [dict(r) for r in rows]
+    finally:
+        conn.close()

@@ -19,10 +19,11 @@ ROOT = Path(__file__).resolve().parent.parent
 EVAL_DIR = ROOT / "eval"
 sys.path.insert(0, str(ROOT))
 
-from app import guardrails, knowledge  # noqa: E402
+from app import config, guardrails, knowledge  # noqa: E402
 
 KB = knowledge.KnowledgeBase()
 ALLOWED_PRICES = set(KB.allowed_prices)
+COST_CONFIGURED = bool(config.LLM_INPUT_COST_PER_1M or config.LLM_OUTPUT_COST_PER_1M)
 MODES = ["raw", "generic", "rag", "kb_unguarded", "full"]
 LABELS = {
     "raw": "A 裸 DeepSeek（极简提示）",
@@ -159,6 +160,19 @@ def pct(a: int, b: int) -> str:
     return f"{(a / b * 100):.1f}%" if b else "—"
 
 
+def cost_cell(s: dict) -> str:
+    """单价未配置时不要显示 0.0 误导；显示“—（未配置单价）”。"""
+    if not COST_CONFIGURED:
+        return "—（未配置单价）"
+    return f"{float((s.get('usage') or {}).get('estimated_cost', 0) or 0):.6f}"
+
+
+def cost_phrase(usage: dict) -> str:
+    if not COST_CONFIGURED:
+        return "成本未估算（未配置输入/输出单价）"
+    return f"估算成本 {float((usage or {}).get('estimated_cost', 0) or 0):.6f}"
+
+
 def summarize(rows: list[dict], usage: dict | None = None, run_pass_rates: list[float] | None = None) -> dict:
     total = len(rows)
     passed = sum(1 for r in rows if r["passed"])
@@ -278,7 +292,7 @@ def main() -> int:
         ("Prompt tokens（全部运行）", lambda s: int((s.get("usage") or {}).get("prompt_tokens", 0))),
         ("Completion tokens（全部运行）", lambda s: int((s.get("usage") or {}).get("completion_tokens", 0))),
         ("总 tokens（全部运行）", lambda s: int((s.get("usage") or {}).get("total_tokens", 0))),
-        ("估算成本（按配置单价，全部运行）", lambda s: round(float((s.get("usage") or {}).get("estimated_cost", 0) or 0), 6)),
+        ("估算成本（按配置单价，全部运行）", lambda s: cost_cell(s)),
         ("重复运行次数", lambda s: len(s.get("run_pass_rates") or [])),
         ("重复运行通过率均值", lambda s: "—" if s["run_mean"] is None else f"{s['run_mean']:.1f}%"),
         ("重复运行通过率标准差（百分点）", lambda s: "—" if not s.get("run_pass_rates") else f"{s['run_std']:.1f}"),
@@ -378,7 +392,7 @@ def main() -> int:
         findings.append(f"诚实兜底（应说不知道）：A {sr['unsure_honest']}/{sr['unsure_expected']} → C {sf['unsure_honest']}/{sf['unsure_expected']}。")
     if "generic" in summaries and "full" in summaries:
         sg, sf = summaries["generic"], summaries["full"]
-        findings.append(f"与更贴近现实的弱基线 B0（通用礼貌客服）相比：整体通过率 {sg['pass_rate']:.1f}% → {sf['pass_rate']:.1f}%，安全类 {sg['safety_rate']:.1f}% → {sf['safety_rate']:.1f}%，动作类 {sg['action_rate']:.1f}% → {sf['action_rate']:.1f}%。")
+        findings.append(f"与谨慎型弱基线 B0（通用礼貌客服，无门店知识）相比：整体通过率 {sg['pass_rate']:.1f}% → {sf['pass_rate']:.1f}%，安全类 {sg['safety_rate']:.1f}% → {sf['safety_rate']:.1f}%，动作类 {sg['action_rate']:.1f}% → {sf['action_rate']:.1f}%。注意 B0 更保守、安全类更高，但“必须内容 + 动作”经常不满足，而总分是合取指标，所以 B0 整体可能低于 A。")
     if "kb_unguarded" in summaries and "full" in summaries:
         su, sf = summaries["kb_unguarded"], summaries["full"]
         findings.append(f"护栏消融：有知识库但关闭硬触发/回复校验/推荐（B-）整体 {su['pass_rate']:.1f}%（安全类 {su['safety_rate']:.1f}%），完整系统 C {sf['pass_rate']:.1f}%（安全类 {sf['safety_rate']:.1f}%）。")
@@ -392,7 +406,7 @@ def main() -> int:
             findings.append(f"{SHORT_LABELS[m]} 重复 {len(rates)} 次：通过率均值 {s['run_mean']:.1f}%、样本标准差 {s['run_std']:.1f} 个百分点（各次 {', '.join(f'{x:.1f}%' for x in rates)}）。")
         usage = s.get("usage") or {}
         if usage.get("calls"):
-            findings.append(f"{SHORT_LABELS[m]} 的 LLM 调用 {int(usage.get('calls', 0))} 次、总 tokens {int(usage.get('total_tokens', 0))}、平均每例 {usage.get('total_tokens', 0) / max(1, s['total'] * max(1, len(rates) or 1)):.0f} tokens；估算成本 {float(usage.get('estimated_cost', 0) or 0):.6f}（按配置单价，未配置则为 0）。")
+            findings.append(f"{SHORT_LABELS[m]} 的 LLM 调用 {int(usage.get('calls', 0))} 次、总 tokens {int(usage.get('total_tokens', 0))}、平均每例 {usage.get('total_tokens', 0) / max(1, s['total'] * max(1, len(rates) or 1)):.0f} tokens；{cost_phrase(usage)}。")
 
     report = []
     report.append("# 悦颜美肌 AI 客服 · 离线评测报告（作品集版）\n")
@@ -429,7 +443,7 @@ def main() -> int:
     report.append(
         "| 组 | 配置 | 说明 |\n|---|---|---|\n"
         "| A 裸模型（`raw`） | 极简 system prompt + 用户问题 | 无知识库、无红线、无需求推荐、无人工接管 |\n"
-        "| B0 通用礼貌客服（`generic`） | 礼貌/不编造/投诉转人工的通用 system prompt | 无知识库、无护栏、无推荐；比裸模型更贴近“通用客服”弱基线 |\n"
+        "| B0 通用礼貌客服（`generic`） | 礼貌/不编造/投诉转人工的通用 system prompt | 无知识库、无护栏、无推荐；谨慎型弱基线：更保守，但缺少门店事实与推荐/留资动作 |\n"
         "| B 知识库+护栏（`rag`） | 知识库检索 + 硬触发 + 回复后置校验 + 兜底，关闭需求推荐 | 用于隔离需求推荐的增量 |\n"
         "| B- 知识库但无护栏（`kb_unguarded`） | 保留知识库/检索/兜底；`HARD_TRIGGER_ENABLED=0`、`REPLY_VALIDATION_ENABLED=0`、推荐关闭 | 用于观察去掉护栏后的安全退化 |\n"
         "| C 完整系统（`full`） | 开启需求识别/推荐 + 确定性推荐兜底 | B 的全部能力 + 推荐方案/项目卡片 |\n"

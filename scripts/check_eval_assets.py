@@ -53,6 +53,10 @@ def main() -> int:
     rc = subprocess.call([sys.executable, str(EVAL_DIR / "verify_holdout.py")], cwd=ROOT)
     if rc != 0:
         return rc
+    holdout_result = EVAL_DIR / "results" / "results_full_holdout.json"
+    if holdout_result.exists() and not (EVAL_DIR / "holdout_report.md").exists():
+        print("EVAL CHECK FAILED: 存在 holdout 结果但缺少 holdout_report.md")
+        return 1
     print("EVAL CHECK OK: 120 cases x 5 modes + frozen holdout")
     return 0
 

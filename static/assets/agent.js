@@ -222,7 +222,7 @@
     const id = state.selectedId;
     const seq = ++detailSeq;
     try {
-      const st = await apiGet('/api/conversations/' + encodeURIComponent(id));
+      const st = await apiGet('/api/agent/conversations/' + encodeURIComponent(id));
       if (seq !== detailSeq || id !== state.selectedId) return;
       const sig = detailSig(st);
       if (force || sig !== state.lastDetailSig) {

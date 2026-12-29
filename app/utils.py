@@ -25,7 +25,8 @@ def today_str() -> str:
 
 
 def new_conversation_id() -> str:
-    return "c_" + secrets.token_hex(4)
+    # 128-bit 随机会话 ID：公开客户接口以 cid 作为不可猜测凭证，不能只靠 32-bit 熵。
+    return "c_" + secrets.token_hex(16)
 
 
 def is_after_hours(dt: datetime | None = None) -> bool:
