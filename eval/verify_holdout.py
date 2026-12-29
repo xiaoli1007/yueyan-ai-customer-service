@@ -29,7 +29,8 @@ def main() -> int:
         return fail("缺少 holdout_set.json 或 holdout_manifest.json")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     raw = set_path.read_bytes()
-    actual = hashlib.sha256(raw).hexdigest()
+    # 统一按 LF 计算，避免 Windows(CRLF) 与 GitHub Actions(LF) checkout 产生不同哈希。
+    actual = hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
     expected = str(manifest.get("sha256", "")).lower()
     if actual != expected:
         return fail(f"SHA-256 不一致：manifest={expected} actual={actual}（holdout 冻结后不可静默修改）")
@@ -50,7 +51,7 @@ def main() -> int:
             return fail(f"{c.get('id', '?')} turns 必须为非空列表")
         if c.get("channel") not in ("网页演示", "抖音私信"):
             return fail(f"{c.get('id', '?')} channel 非法：{c.get('channel')}")
-    print(f"HOLDOUT OK: {len(cases)} cases, version={manifest.get('version')}, sha256={actual}")
+    print(f"HOLDOUT OK: {len(cases)} cases, version={manifest.get('version')}, sha256={actual} (CRLF normalized to LF)")
     return 0
 
 
