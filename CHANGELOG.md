@@ -14,7 +14,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - **通知默认脱敏**：`NOTIFY_INCLUDE_PII=0` 时外部通知只带掩码联系方式 + 坐席台链接；设为 1 才带完整号码。
 - **否定词极性修复**：排除“不仅/不但/不错/不断/不同/无论”等含“不/无”的非否定词；同分句按否定次数奇偶判断，双重否定（如“没有不保证”）按肯定处理。
 - **有界内存结构**：限流桶硬上限 + 定期清理；会话锁改为固定 256 段分段锁。
-- **冻结 holdout 打分**：`eval/score_holdout.py` + `eval/holdout_report.md`；`scripts/check_eval_assets.py` 校验 holdout 结果与报告。
+- **冻结 holdout 打分**：新增 `eval/score_holdout.py`（读 `eval/holdout_set.json` 与 holdout 结果文件，输出 holdout_report.md）；`scripts/check_eval_assets.py` 校验 holdout 结果与报告。生成报告需先有 DeepSeek 余额：运行 `python eval/run_eval.py --mode full --dataset holdout_set.json --tag holdout` 后再运行 `python eval/score_holdout.py`。
 
 ### Changed
 

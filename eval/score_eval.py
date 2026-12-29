@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 EVAL_DIR = ROOT / "eval"
 sys.path.insert(0, str(ROOT))
 
+from app import __version__ as APP_VERSION  # noqa: E402
 from app import config, guardrails, knowledge  # noqa: E402
 
 KB = knowledge.KnowledgeBase()
@@ -413,12 +414,19 @@ def main() -> int:
     run_desc = "、".join(
         f"{SHORT_LABELS[m]} {len(summaries[m].get('run_pass_rates') or [])} 次" for m in loaded
     )
+    provenance = "；".join(
+        f"{SHORT_LABELS[m]} {str(loaded[m][0].get('started_at', '?'))[:19]}→{str(loaded[m][0].get('finished_at', '?'))[:19]}"
+        for m in loaded
+    )
     report.append(
         f"- 生成时间：{__import__('datetime').datetime.now().isoformat(timespec='seconds')}\n"
+        f"- 打分代码版本：v{APP_VERSION}（**本次只重新打分，未重新调用模型**）\n"
+        f"- 原始结果生成时间：{provenance}\n"
         f"- 评测集：`eval/eval_set.json`，共 **{len(cases)} 条**（10 类；人工设计 + 知识库反推 + 公开语料改写；不含真实个人信息）\n"
         f"- 模型：`deepseek-chat`，temperature=0.4；raw/generic 单次生成 max_tokens=650，chat 类模式使用系统配置 max_tokens\n"
         f"- 运行方式：同一评测集分别跑 {len(loaded)} 组配置；每组独立临时库、UTC+8 白天（非人工时段不参与）；重复次数：{run_desc}\n"
         "- 评估口径：**只评最后一轮**顾客消息对应的助手回复/动作；多轮只用于构造上下文，不把前几轮的通过情况混进本轮得分\n"
+        "- ⚠️ 原始 `eval/results/results_*.json` **未在本次生成**；若其生成时间早于当前代码版本，请勿把本表当作当前代码的模型表现，需按第 8 节重新采样\n"
     )
     b_to_c = ""
     if "rag" in summaries and "full" in summaries:
