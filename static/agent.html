@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>坐席工作台 · 悦颜美肌 AI 客服</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="agent-page">
+  <header class="topbar">
+    <a class="brand-inline" href="/agent">
+      <div class="logo-mark small">悦</div>
+      <div class="brand-copy">
+        <div class="brand-name-sm">悦颜美肌</div>
+        <div class="brand-sub-sm">坐席工作台</div>
+      </div>
+    </a>
+    <nav class="topnav">
+      <a href="/">客户对话页</a>
+      <a href="/douyin-sim">抖音模拟器</a>
+      <a href="/agent" class="active">坐席工作台</a>
+      <a href="/dashboard">数据看板</a>
+    </nav>
+    <div class="topbar-right">
+      <span id="llmBadge" class="badge">模型状态加载中</span>
+      <div class="switch-wrap">
+        <span>AI 自动回复</span>
+        <button id="aiToggle" class="switch" type="button" role="switch" aria-checked="true" aria-label="AI 自动回复开关" disabled><span class="knob"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="agent-layout">
+    <aside class="inbox card">
+      <div class="inbox-head">
+        <h2>会话</h2>
+        <span id="inboxCounts" class="inbox-counts"></span>
+      </div>
+      <div class="tabs" id="inboxTabs">
+        <button type="button" data-tab="all" class="active">全部</button>
+        <button type="button" data-tab="human">待接待</button>
+        <button type="button" data-tab="bot">AI 中</button>
+        <button type="button" data-tab="closed">已结束</button>
+      </div>
+      <div id="convList" class="conv-list">
+        <div class="empty-small" style="padding:16px 10px">正在加载会话…</div>
+      </div>
+    </aside>
+
+    <section class="conversation card">
+      <div class="conv-header">
+        <div class="conv-title-wrap">
+          <h2 id="convTitle" class="conv-title">未选择会话</h2>
+          <span id="convStatusChip"></span>
+          <span id="convId" class="conv-id"></span>
+        </div>
+        <span id="convChannelChip"></span>
+      </div>
+      <div id="convMetaBar" class="conv-meta-bar"></div>
+      <div id="agentTranscript" class="agent-transcript">
+        <div class="agent-empty">从左侧选择一个会话开始查看。<br>没有会话时，可先到「客户对话页」发起一次咨询。</div>
+      </div>
+      <div class="reply-area">
+        <div id="takeoverBar" class="takeover-bar hidden"></div>
+        <textarea id="replyInput" placeholder="接管会话后可输入人工回复…" maxlength="1000" disabled></textarea>
+        <div class="reply-actions">
+          <button id="sendReplyBtn" class="btn primary" type="button" disabled>发送回复</button>
+          <button id="releaseBtn" class="btn ghost hidden" type="button">切回 AI</button>
+          <button id="closeConvBtn" class="btn ghost danger hidden" type="button">结束会话</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side-col">
+      <section class="card">
+        <h2>客户与线索</h2>
+        <div id="customerInfo"><div class="customer-empty">选择会话后显示客户信息与留资。</div></div>
+      </section>
+
+      <section class="card">
+        <h2>粘贴消息 · AI 建议回复</h2>
+        <p class="hint">把微信/抖音/美团里顾客的消息粘贴进来，AI 按门店知识库起草回复，你确认后复制发出。</p>
+        <div class="row-gap">
+          <select id="pasteChannel" style="max-width: 140px">
+            <option>微信私信</option>
+            <option>抖音私信</option>
+            <option>美团咨询</option>
+          </select>
+        </div>
+        <textarea id="pasteInput" rows="3" class="mt8" maxlength="1000" placeholder="粘贴顾客消息，例如：小气泡多少钱？今天能约吗？"></textarea>
+        <button id="suggestBtn" class="btn primary block mt8" type="button">生成建议回复</button>
+        <div id="suggestResult" class="suggest-result hidden">
+          <div id="suggestMeta" class="suggest-meta"></div>
+          <div id="suggestWarning" class="suggest-warning hidden"></div>
+          <div id="suggestText" class="suggest-text"></div>
+          <button id="copySuggestBtn" class="btn block" type="button">复制回复</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>抖音私信通道</h2>
+        <p class="hint" id="douyinInfo">正在加载…</p>
+        <a class="btn block" href="/douyin-sim">打开抖音私信模拟器</a>
+      </section>
+
+      <section class="card">
+        <h2>通知通道</h2>
+        <p class="hint" id="notifyInfo">正在加载…</p>
+        <button id="testNotifyBtn" class="btn block" type="button">发送一条测试通知</button>
+      </section>
+    </aside>
+  </main>
+
+  <div id="learnModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="learnTitle">
+    <div class="modal">
+      <button class="modal-close" id="learnClose" type="button" aria-label="关闭">×</button>
+      <h3 id="learnTitle">收录为知识</h3>
+      <p class="small muted">写入 knowledge/learned_pending.md 待审核，不会立刻影响 AI 回答；审核无误后由人工整理到 FAQ 或项目卡，并重启服务生效。</p>
+      <label>问题
+        <textarea id="learnQ" rows="2" maxlength="500"></textarea>
+      </label>
+      <label>回答
+        <textarea id="learnA" rows="5" maxlength="2000"></textarea>
+      </label>
+      <div class="modal-actions">
+        <button class="btn ghost" id="learnCancel" type="button">取消</button>
+        <button class="btn primary" id="learnSave" type="button">写入待审核</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/common.js"></script>
+  <script src="/assets/agent.js"></script>
+</body>
+</html>

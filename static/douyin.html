@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>抖音私信模拟器 · 悦颜美肌 AI 客服</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="douyin-page">
+  <header class="topbar">
+    <a class="brand-inline" href="/douyin-sim">
+      <div class="logo-mark small">悦</div>
+      <div class="brand-copy">
+        <div class="brand-name-sm">悦颜美肌</div>
+        <div class="brand-sub-sm">抖音私信模拟器</div>
+      </div>
+    </a>
+    <nav class="topnav">
+      <a href="/">客户对话页</a>
+      <a href="/douyin-sim" class="active">抖音模拟器</a>
+      <a href="/agent">坐席工作台</a>
+      <a href="/dashboard">数据看板</a>
+    </nav>
+    <div class="topbar-right">
+      <span id="douyinModeBadge" class="badge">通道状态</span>
+    </div>
+  </header>
+
+  <main class="douyin-layout">
+    <section class="sim-phone card">
+      <div class="sim-head">
+        <div class="msg-avatar dy" style="width: 40px; height: 40px; font-size: 15px;">抖</div>
+        <div class="sim-title">
+          <div class="chat-name">抖音私信 · 模拟顾客端 <span class="ai-badge">本地模拟器</span></div>
+          <div class="chat-status"><span class="status-dot"></span><span>模拟抖音新客给门店发私信，AI / 人工回复会通过抖音通道出站</span></div>
+        </div>
+        <span id="simChatStatus"></span>
+      </div>
+
+      <div class="sim-id-bar">
+        <div class="field" style="flex: 1 1 150px;">
+          <label for="simUserId">抖音用户 ID（open_id / 模拟）</label>
+          <input id="simUserId" type="text" maxlength="80" placeholder="dy_new_001" autocomplete="off">
+        </div>
+        <div class="field" style="flex: 1 1 140px;">
+          <label for="simNickname">昵称（选填）</label>
+          <input id="simNickname" type="text" maxlength="40" placeholder="抖音新客·小美" autocomplete="off">
+        </div>
+        <button id="simSwitchBtn" class="btn" type="button">切换 / 加载</button>
+      </div>
+
+      <div id="simNotice" class="notice-banner hidden"></div>
+      <div id="simChat" class="sim-chat">
+        <div class="empty-small">正在加载…</div>
+      </div>
+
+      <div id="simChips" class="sim-chips">
+        <button type="button" class="quick-chip" data-text="想了解一下项目，最近脸很干">想了解一下项目，最近脸很干</button>
+        <button type="button" class="quick-chip" data-text="抖音团购券能用吗？">抖音团购券能用吗？</button>
+        <button type="button" class="quick-chip" data-text="第一次来，有什么推荐？">第一次来，有什么推荐？</button>
+        <button type="button" class="quick-chip" data-text="小气泡多少钱？">小气泡多少钱？</button>
+        <button type="button" class="quick-chip" data-text="我手机号13800138000，想约周三下午做小气泡">留手机号约周三小气泡</button>
+      </div>
+
+      <div class="sim-composer">
+        <textarea id="simInput" rows="1" maxlength="1000" placeholder="以抖音新客身份输入私信，例如：想了解一下项目，最近脸很干"></textarea>
+        <button id="simSendBtn" class="send-btn" type="button" aria-label="发送私信">➤</button>
+      </div>
+      <div class="sim-note">本地模拟器 · 不调用真实抖音接口 · 演示数据请勿填真实个人信息 · 与真实 Webhook 共用解析 / 去重 / 会话映射 / 编排 / 出站清洗</div>
+    </section>
+
+    <aside class="sim-side">
+      <section class="card">
+        <div class="card-head" style="margin-bottom: 4px;"><h3 style="font-family: var(--font-serif); font-size: 16px; margin: 0;">抖音私信通道状态</h3></div>
+        <div id="douyinStatusBox"><div class="empty-small">正在加载…</div></div>
+        <p class="hint" id="douyinStatusNote" style="margin-top: 10px;"></p>
+      </section>
+
+      <section class="card">
+        <div class="card-head" style="margin-bottom: 4px;"><h3 style="font-family: var(--font-serif); font-size: 16px; margin: 0;">最近出站消息</h3><span class="muted small">outbox</span></div>
+        <div id="simOutbox" class="outbox-list"><div class="empty-small">暂无出站消息</div></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head" style="margin-bottom: 4px;"><h3 style="font-family: var(--font-serif); font-size: 16px; margin: 0;">真实接入还需要</h3></div>
+        <ol class="sim-checklist">
+          <li>经营者认证企业号/账号，在抖音开放平台创建应用并开通私信能力（<code>im.direct_message</code>）</li>
+          <li>把公网 HTTPS 回调地址配置为 <code>/api/channels/douyin/webhook</code>（需能在公网访问本服务）</li>
+          <li>完成 OAuth 授权，取得 <code>access_token</code> 与经营者 <code>open_id</code></li>
+          <li>在 <code>.env</code> 填入 <code>DOUYIN_CLIENT_KEY / DOUYIN_CLIENT_SECRET / DOUYIN_ACCESS_TOKEN / DOUYIN_OPEN_ID</code>，并把 <code>DOUYIN_MODE=live</code></li>
+          <li>用真实抖音私信发一条消息，确认回调验签、自动回复与线索通知</li>
+        </ol>
+        <p class="hint" style="margin: 8px 0 0;">未完成前保持 <code>DOUYIN_MODE=simulator</code>：本页走同一套通道适配代码，可完整演示与验收。</p>
+      </section>
+    </aside>
+  </main>
+
+  <script src="/assets/common.js"></script>
+  <script src="/assets/douyin.js"></script>
+</body>
+</html>

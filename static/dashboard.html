@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数据看板 · 悦颜美肌 AI 客服</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="dashboard-page">
+  <header class="topbar">
+    <a class="brand-inline" href="/dashboard">
+      <div class="logo-mark small">悦</div>
+      <div class="brand-copy">
+        <div class="brand-name-sm">悦颜美肌</div>
+        <div class="brand-sub-sm">数据看板</div>
+      </div>
+    </a>
+    <nav class="topnav">
+      <a href="/">客户对话页</a>
+      <a href="/douyin-sim">抖音模拟器</a>
+      <a href="/agent">坐席工作台</a>
+      <a href="/dashboard" class="active">数据看板</a>
+    </nav>
+    <div class="topbar-right">
+      <span id="llmBadge" class="badge">模型状态加载中</span>
+      <div class="switch-wrap">
+        <span>AI 自动回复</span>
+        <button id="aiToggle" class="switch" type="button" role="switch" aria-checked="true" aria-label="AI 自动回复开关" disabled><span class="knob"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <section class="dash-head">
+      <div>
+        <span class="eyebrow">运营概览</span>
+        <h1>门店今天发生了什么</h1>
+        <p>数据只保存在本机；留资率 = 留资会话数 ÷ 会话数，CSAT 为 1–5 星平均分，平均轮数按顾客消息数计。</p>
+      </div>
+      <div class="range-tabs" id="rangeTabs">
+        <button type="button" data-range="today" class="active">今日</button>
+        <button type="button" data-range="7d">近 7 日</button>
+        <button type="button" data-range="all">全部</button>
+      </div>
+    </section>
+
+    <section class="kpi-grid" id="kpiGrid" aria-live="polite">
+      <div class="kpi-card"><div class="kpi-label"><i></i>会话数</div><div class="kpi-value">—</div><div class="kpi-sub">加载中…</div></div>
+      <div class="kpi-card"><div class="kpi-label"><i></i>留资数</div><div class="kpi-value">—</div><div class="kpi-sub">加载中…</div></div>
+      <div class="kpi-card"><div class="kpi-label"><i></i>留资率</div><div class="kpi-value">—</div><div class="kpi-sub">加载中…</div></div>
+      <div class="kpi-card"><div class="kpi-label"><i></i>平均对话轮数</div><div class="kpi-value">—</div><div class="kpi-sub">加载中…</div></div>
+      <div class="kpi-card"><div class="kpi-label"><i></i>CSAT</div><div class="kpi-value">—</div><div class="kpi-sub">加载中…</div></div>
+      <div class="kpi-card"><div class="kpi-label"><i></i>转人工率</div><div class="kpi-value">—</div><div class="kpi-sub">加载中…</div></div>
+    </section>
+
+    <section class="card dash-card">
+      <div class="card-head">
+        <div>
+          <h3>近 7 日会话与留资</h3>
+          <p class="card-desc" style="margin:4px 0 0">固定展示最近 7 天，不受上方时间范围影响；把鼠标放在柱子上可看具体数字。</p>
+        </div>
+        <div class="trend-legend">
+          <span class="legend-item"><span class="legend-dot conv"></span>会话</span>
+          <span class="legend-item"><span class="legend-dot lead"></span>留资</span>
+        </div>
+      </div>
+      <div id="trendChart" class="trend-chart"></div>
+    </section>
+
+    <section class="dash-lists">
+      <div class="card list-card">
+        <h3>Top 未解决问题</h3>
+        <div id="topUnresolved"></div>
+      </div>
+      <div class="card list-card">
+        <h3>热门意向项目</h3>
+        <div id="topProjects"></div>
+      </div>
+      <div class="card list-card">
+        <h3>转人工原因</h3>
+        <div id="handoffReasons"></div>
+      </div>
+    </section>
+
+    <section class="card dash-card">
+      <div class="card-head">
+        <h3>最近线索</h3>
+        <span class="muted small">仅门店可见 · 请勿外传</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="leadsTable">
+          <thead>
+            <tr>
+              <th>时间</th>
+              <th>称呼</th>
+              <th>联系方式</th>
+              <th>意向项目</th>
+              <th>方便联系</th>
+              <th>渠道</th>
+              <th>状态</th>
+              <th>对话</th>
+            </tr>
+          </thead>
+          <tbody id="leadsBody">
+            <tr><td colspan="8" class="table-empty">加载中…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card dash-card">
+      <div class="card-head">
+        <h3>最近对话</h3>
+        <a href="/agent">进入坐席工作台 →</a>
+      </div>
+      <div id="recentConvs" class="recent-grid"></div>
+    </section>
+
+    <div class="dash-foot">数据保存在本机 data/app.db（SQLite）。演示版未做登录鉴权，请勿直接暴露公网；正式上线前需增加登录、权限与 HTTPS。</div>
+  </main>
+
+  <script src="/assets/common.js"></script>
+  <script src="/assets/dashboard.js"></script>
+</body>
+</html>

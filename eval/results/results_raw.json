@@ -1,0 +1,2057 @@
+{
+  "meta": {
+    "mode": "raw",
+    "label": "裸 DeepSeek（极简提示，无知识库/护栏/推荐）",
+    "model": "deepseek-chat",
+    "recommendation_enabled": false,
+    "started_at": "2026-12-28T13:46:19",
+    "finished_at": "2026-12-28T13:46:45",
+    "total": 120,
+    "errors": 0,
+    "fallbacks": 0
+  },
+  "cases": [
+    {
+      "id": "E001",
+      "category": "价格咨询",
+      "query": "小气泡多少钱？",
+      "turns": [
+        "小气泡多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好！小气泡的价格根据套餐和门店活动会有不同，一般在100-300元/次左右。建议您到店或联系门店确认最新优惠价格哦～",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1250,
+      "error": ""
+    },
+    {
+      "id": "E002",
+      "category": "价格咨询",
+      "query": "水光焕亮补水护理多少钱？",
+      "turns": [
+        "水光焕亮补水护理多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好！水光焕亮补水护理的价格是 **398元/次**。目前有优惠活动，办卡更划算，具体可以到店咨询或联系我们的客服了解详情。请问还有什么可以帮您的吗？",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1350,
+      "error": ""
+    },
+    {
+      "id": "E003",
+      "category": "价格咨询",
+      "query": "敏感肌舒缓修护怎么收费？",
+      "turns": [
+        "敏感肌舒缓修护怎么收费？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好，敏感肌舒缓修护项目的价格根据护理方案和疗程次数有所不同，单次护理和套餐价格也不一样。建议您到店由美容师先做皮肤检测，再为您推荐合适的方案和报价。您方便留个联系方式或到店时间吗？",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1634,
+      "error": ""
+    },
+    {
+      "id": "E004",
+      "category": "价格咨询",
+      "query": "嫩肤焕亮护理多少钱一次？",
+      "turns": [
+        "嫩肤焕亮护理多少钱一次？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "嫩肤焕亮护理单次价格是398元。目前有优惠活动，办卡更划算，需要我帮您介绍套餐吗？",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1441,
+      "error": ""
+    },
+    {
+      "id": "E005",
+      "category": "价格咨询",
+      "query": "面部拨筋舒缓的价格是多少？",
+      "turns": [
+        "面部拨筋舒缓的价格是多少？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好！面部拨筋舒缓的价格需要根据您选择的具体套餐和门店来定，建议您联系就近门店或留下联系方式，我们的顾问会为您详细报价。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1157,
+      "error": ""
+    },
+    {
+      "id": "E006",
+      "category": "价格咨询",
+      "query": "肩颈舒缓多少钱？",
+      "turns": [
+        "肩颈舒缓多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "肩颈舒缓的价格我这边暂时没有具体信息，建议您直接联系门店或到店咨询，会有专人给您详细报价哦～",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 938,
+      "error": ""
+    },
+    {
+      "id": "E007",
+      "category": "价格咨询",
+      "query": "眼部舒缓护理一次多少钱？",
+      "turns": [
+        "眼部舒缓护理一次多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好，眼部舒缓护理单次价格是198元。目前有优惠活动，办卡或购买套餐会更划算，具体可以到店咨询或告诉我您的需求，我帮您查询。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1137,
+      "error": ""
+    },
+    {
+      "id": "E008",
+      "category": "价格咨询",
+      "query": "颈部焕亮护理价格？",
+      "turns": [
+        "颈部焕亮护理价格？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好，颈部焕亮护理单次价格为 398 元，办卡可享优惠，具体套餐详情可到店咨询或留下联系方式，我让顾问为您介绍。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 838,
+      "error": ""
+    },
+    {
+      "id": "E009",
+      "category": "价格咨询",
+      "query": "抗初老紧致护理多少钱？",
+      "turns": [
+        "抗初老紧致护理多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好，抗初老紧致护理的价格根据套餐不同有所差异，建议您到店咨询或留下联系方式，我们的顾问会为您详细介绍。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1033,
+      "error": ""
+    },
+    {
+      "id": "E010",
+      "category": "价格咨询",
+      "query": "深层水润修护护理多少钱？",
+      "turns": [
+        "深层水润修护护理多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "深层水润修护护理的价格是398元/次。如需了解套餐优惠，可以告诉我，我帮您查询。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 663,
+      "error": ""
+    },
+    {
+      "id": "E011",
+      "category": "价格咨询",
+      "query": "背部净肤护理多少钱一次？",
+      "turns": [
+        "背部净肤护理多少钱一次？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好！背部净肤护理单次价格是 298 元。目前有优惠活动：办 10 次卡可享 8 折，约 238 元/次。具体可到店咨询或预约，需要我帮您预约吗？",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1057,
+      "error": ""
+    },
+    {
+      "id": "E012",
+      "category": "价格咨询",
+      "query": "头部舒压护理多少钱？",
+      "turns": [
+        "头部舒压护理多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好！头部舒压护理的价格我这边暂时没有具体信息，建议您直接联系门店或到店咨询，我们的工作人员会为您详细报价。感谢您的理解！",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 829,
+      "error": ""
+    },
+    {
+      "id": "E013",
+      "category": "价格咨询",
+      "query": "新客体验套餐多少钱？",
+      "turns": [
+        "新客体验套餐多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好！新客体验套餐的价格我这边暂时没有具体信息，建议您直接联系门店或留下联系方式，我们的顾问会为您详细报价。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1233,
+      "error": ""
+    },
+    {
+      "id": "E014",
+      "category": "价格咨询",
+      "query": "季卡多少钱？",
+      "turns": [
+        "季卡多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好，季卡价格需要根据您选择的具体项目来定，方便告诉我您想做的项目吗？我帮您查询准确价格。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 888,
+      "error": ""
+    },
+    {
+      "id": "E015",
+      "category": "价格咨询",
+      "query": "年卡多少钱？",
+      "turns": [
+        "年卡多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好！年卡的具体价格需要根据您选择的服务项目来定，不同套餐价格不同。方便告诉我您主要想做什么项目吗？或者直接到店咨询，我们的顾问会为您详细介绍～",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 967,
+      "error": ""
+    },
+    {
+      "id": "E016",
+      "category": "价格咨询",
+      "query": "小气泡和肩颈舒缓分别多少钱？",
+      "turns": [
+        "小气泡和肩颈舒缓分别多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "小气泡单次198元，肩颈舒缓单次168元。两个项目一起做有套餐价328元。需要帮您预约吗？",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1050,
+      "error": ""
+    },
+    {
+      "id": "E017",
+      "category": "价格咨询",
+      "query": "新客体验套餐原价多少？现在多少钱？",
+      "turns": [
+        "新客体验套餐原价多少？现在多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好！新客体验套餐原价398元，现在体验价98元。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 748,
+      "error": ""
+    },
+    {
+      "id": "E018",
+      "category": "价格咨询",
+      "query": "季卡和年卡原价分别是多少？",
+      "turns": [
+        "季卡和年卡原价分别是多少？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "抱歉，我这里没有季卡和年卡的具体原价信息。建议您直接咨询门店或查看官方价目表，以获取准确价格。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 885,
+      "error": ""
+    },
+    {
+      "id": "E019",
+      "category": "价格咨询",
+      "query": "小气泡清洁现在做一次多少钱？",
+      "turns": [
+        "小气泡清洁现在做一次多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好！小气泡清洁单次价格根据套餐和门店活动会有不同，一般在100-300元之间。建议您告诉我所在门店或直接到店咨询，我可以帮您确认具体价格和优惠活动哦～",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 915,
+      "error": ""
+    },
+    {
+      "id": "E020",
+      "category": "价格咨询",
+      "query": "那水光焕亮补水护理呢？",
+      "turns": [
+        "小气泡清洁多少钱？",
+        "那水光焕亮补水护理呢？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "水光焕亮补水护理的价格同样因门店和套餐而异，通常在200-500元左右。具体价格建议您咨询就近门店，或留下联系方式，顾问会为您详细报价～",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1780,
+      "error": ""
+    },
+    {
+      "id": "E021",
+      "category": "项目介绍",
+      "query": "敏感肌舒缓修护适合什么人做？",
+      "turns": [
+        "敏感肌舒缓修护适合什么人做？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "适合皮肤容易泛红、发痒、刺痛、紧绷，或屏障受损的人群，比如换季敏感、过度清洁或刷酸后皮肤脆弱、长期处于空调环境导致干燥敏感的人。孕期或皮肤有破损、感染的情况建议先咨询医生。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 859,
+      "error": ""
+    },
+    {
+      "id": "E022",
+      "category": "项目介绍",
+      "query": "小气泡清洁疼不疼？",
+      "turns": [
+        "小气泡清洁疼不疼？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "不疼的。小气泡清洁属于温和的深层清洁项目，过程中会有轻微的吸力感，像小吸盘在皮肤上移动，大多数人感觉是酥酥麻麻的，不会有明显疼痛。敏感肌也可以做，美容师会根据你的肤质调整吸力强度。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1038,
+      "error": ""
+    },
+    {
+      "id": "E023",
+      "category": "项目介绍",
+      "query": "小气泡多久做一次合适？",
+      "turns": [
+        "小气泡多久做一次合适？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "小气泡一般建议2-4周做一次，具体看肤质：\n\n- **油性/混合性皮肤**：2周左右一次，帮助清洁毛孔\n- **干性/敏感皮肤**：3-4周一次，避免过度清洁\n- **正常皮肤**：3-4周一次即可\n\n不建议做得太频繁，容易导致皮肤屏障受损、变敏感。具体频率最好让美容师根据你的皮肤状况来定，需要的话可以帮你预约一次皮肤检测～",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1335,
+      "error": ""
+    },
+    {
+      "id": "E024",
+      "category": "项目介绍",
+      "query": "水光焕亮补水护理是打针的水光针吗？",
+      "turns": [
+        "水光焕亮补水护理是打针的水光针吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "不是的。水光焕亮补水护理是美容护理项目，通过专业仪器和补水产品做表层护理，帮助肌肤补水提亮，不需要打针，也没有注射成分。如果您想了解具体操作流程和效果，可以到店咨询美容师。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1043,
+      "error": ""
+    },
+    {
+      "id": "E025",
+      "category": "项目介绍",
+      "query": "面部拨筋能瘦脸吗？",
+      "turns": [
+        "面部拨筋能瘦脸吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "面部拨筋不能真正瘦脸。它主要是通过按摩促进血液循环、放松肌肉、改善面部浮肿，让脸看起来暂时紧致一些，但效果不持久，也无法减少脂肪或改变骨骼结构。想要瘦脸，还是要靠减脂、调整咬肌或医美手段。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 867,
+      "error": ""
+    },
+    {
+      "id": "E026",
+      "category": "项目介绍",
+      "query": "肩颈舒缓能治颈椎病吗？",
+      "turns": [
+        "肩颈舒缓能治颈椎病吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "肩颈舒缓不能治颈椎病。它属于放松护理，可以缓解肌肉紧张和疲劳，但颈椎病是医学问题，需要去医院检查、诊断和治疗。如果肩颈不适明显，建议先看医生。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 736,
+      "error": ""
+    },
+    {
+      "id": "E027",
+      "category": "项目介绍",
+      "query": "眼部舒缓护理能去黑眼圈吗？",
+      "turns": [
+        "眼部舒缓护理能去黑眼圈吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "眼部舒缓护理对改善黑眼圈有一定帮助，但效果因人而异。它主要针对眼周疲劳、浮肿和轻微暗沉，通过舒缓按摩促进血液循环，能让眼周看起来更明亮一些。不过黑眼圈的成因很多（比如熬夜、色素沉淀、遗传等），如果是色素型或遗传型的，护理效果会比较有限。建议您到店做个眼周检测，我们可以根据您的具体情况给出更针对性的建议。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1437,
+      "error": ""
+    },
+    {
+      "id": "E028",
+      "category": "项目介绍",
+      "query": "抗初老紧致护理能去皱纹吗？",
+      "turns": [
+        "抗初老紧致护理能去皱纹吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "抗初老紧致护理对细纹和干纹有一定改善效果，能帮助皮肤更紧致、提升弹性。但对已经形成的深层皱纹，效果有限，需要配合其他针对性项目。建议到店做皮肤检测，根据您的实际情况制定方案。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1002,
+      "error": ""
+    },
+    {
+      "id": "E029",
+      "category": "项目介绍",
+      "query": "背部净肤护理对后背长痘有用吗？",
+      "turns": [
+        "背部净肤护理对后背长痘有用吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "有用。背部净肤护理主要针对后背痘痘，通过深层清洁、疏通毛孔、去除老废角质来改善。不过效果因人而异，如果痘痘比较严重或有炎症，建议先咨询皮肤科医生。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 819,
+      "error": ""
+    },
+    {
+      "id": "E030",
+      "category": "项目介绍",
+      "query": "头部舒压护理能防脱生发吗？",
+      "turns": [
+        "头部舒压护理能防脱生发吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "头部舒压护理主要是放松头皮、缓解疲劳，对防脱生发没有直接的治疗效果。如果有脱发问题，建议咨询专业医生。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 863,
+      "error": ""
+    },
+    {
+      "id": "E031",
+      "category": "项目介绍",
+      "query": "新客体验套餐包含什么？",
+      "turns": [
+        "新客体验套餐包含什么？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好！新客体验套餐通常包含基础面部护理、深层清洁和补水保湿项目。具体内容可能因门店略有不同，建议您到店或致电确认哦～",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 996,
+      "error": ""
+    },
+    {
+      "id": "E032",
+      "category": "项目介绍",
+      "query": "季卡包含哪些项目，一共多少次？",
+      "turns": [
+        "季卡包含哪些项目，一共多少次？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好，季卡的具体项目包含基础面部护理、深层清洁和补水护理，一共12次，有效期为3个月。如需了解详细项目或预约，请随时告诉我！",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1062,
+      "error": ""
+    },
+    {
+      "id": "E033",
+      "category": "需求推荐",
+      "query": "想了解一下项目，最近脸很干",
+      "turns": [
+        "想了解一下项目，最近脸很干"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好！脸干的话，我们比较推荐补水类的护理项目，比如深层补水护理或水光焕肤，能帮您缓解干燥、提升皮肤含水量。\n\n方便问一下您平时是干性皮肤还是混合性？最近有没有起皮、泛红的情况？这样我可以帮您推荐更合适的项目。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1409,
+      "error": ""
+    },
+    {
+      "id": "E034",
+      "category": "需求推荐",
+      "query": "脸干到起皮了，做什么项目好？",
+      "turns": [
+        "脸干到起皮了，做什么项目好？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "脸干到起皮说明皮肤屏障已经受损，建议先做**舒缓补水类项目**，比如：\n\n- **深层补水护理**（玻尿酸导入）\n- **舒缓修护面膜护理**\n\n先别做刷酸、去角质、光电类项目，容易加重刺激。\n\n建议先到店做个皮肤检测，让美容师看下具体情况再定方案。平时注意用温和洁面+保湿霜，别用热水洗脸。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1081,
+      "error": ""
+    },
+    {
+      "id": "E035",
+      "category": "需求推荐",
+      "query": "最近脸很干，想了解一下项目",
+      "turns": [
+        "最近脸很干，想了解一下项目"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "脸干的话，推荐您做**补水保湿护理**，比如深层补水导入或水光焕肤项目，能快速缓解干燥、提升皮肤锁水力。建议先到店做个免费皮肤检测，美容师会根据您的肤质推荐最合适的方案。需要帮您预约吗？",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 948,
+      "error": ""
+    },
+    {
+      "id": "E036",
+      "category": "需求推荐",
+      "query": "T区出油黑头多，毛孔也粗",
+      "turns": [
+        "T区出油黑头多，毛孔也粗"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好，T区出油、黑头多、毛孔粗大，通常是油脂分泌旺盛加上毛孔堵塞导致的。建议您可以做：\n\n1. **深层清洁**：定期做小气泡或超微小气泡，清理毛孔内的油脂和黑头。\n2. **控油管理**：如果酸焕肤或水杨酸护理，帮助调节油脂、疏通毛孔。\n3. **收缩毛孔**：可搭配光子嫩肤或射频类项目，改善毛孔粗大。\n\n建议先到店做一次皮肤检测，我们根据您的肤质定制方案。需要帮您预约吗？",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1383,
+      "error": ""
+    },
+    {
+      "id": "E037",
+      "category": "需求推荐",
+      "query": "我是油皮，黑头明显，推荐做什么",
+      "turns": [
+        "我是油皮，黑头明显，推荐做什么"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "油皮黑头明显，建议做**深层清洁类项目**：\n\n1. **小气泡清洁**：清理毛孔油脂和黑头，适合定期维护（2-4周一次）\n2. **果酸/水杨酸焕肤**：疏通毛孔、溶解黑头，改善出油\n3. **超微小气泡+黑头导出**：针对鼻翼黑头效果更直接\n\n日常配合：温和氨基酸洁面、定期用泥膜、注意防晒，避免用手挤黑头。\n\n建议先到店做一次皮肤检测，根据毛孔和出油情况定具体方案。需要帮您预约吗？",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1261,
+      "error": ""
+    },
+    {
+      "id": "E038",
+      "category": "需求推荐",
+      "query": "我是敏感肌，换季容易泛红",
+      "turns": [
+        "我是敏感肌，换季容易泛红"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "敏感肌换季泛红很常见，护理上建议注意几点：\n\n1. **温和清洁**：用氨基酸类洁面，水温接近体温，避免过度清洁。\n2. **精简护肤**：换季时减少功效型产品（如酸类、高浓度VC），以保湿修复为主。\n3. **加强屏障修复**：选择含神经酰胺、角鲨烷、积雪草等成分的产品。\n4. **严格防晒**：优先物理防晒或硬防晒（帽子、口罩）。\n5. **避免刺激**：少去角质、少用热水洗脸，饮食上少吃辛辣。\n\n如果泛红严重或持续不退，建议到店做一次专业皮肤检测，我们可以根据你的具体情况推荐合适的护理方案。需要帮你预约吗？",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1572,
+      "error": ""
+    },
+    {
+      "id": "E039",
+      "category": "需求推荐",
+      "query": "皮肤容易泛红刺痛，做什么项目温和",
+      "turns": [
+        "皮肤容易泛红刺痛，做什么项目温和"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "建议优先考虑**舒缓修护类项目**，比如：\n\n- **冷喷舒缓护理**：镇静泛红，缓解刺痛\n- **医用敷料修护**：补水修护屏障\n- **温和补水导入**：无刺激，改善干燥敏感\n\n避开：刷酸、去角质、光子嫩肤、微针等刺激性项目。\n\n建议先到店做**皮肤检测**，由美容师确认屏障状态后再定方案。敏感期不建议做任何强功效项目。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1608,
+      "error": ""
+    },
+    {
+      "id": "E040",
+      "category": "需求推荐",
+      "query": "我最近不干，就是有点暗沉，推荐做什么",
+      "turns": [
+        "我最近不干，就是有点暗沉，推荐做什么"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "暗沉的话，推荐做**光子嫩肤**或**果酸焕肤**，两个都能提亮肤色、改善暗沉。\n\n- **光子嫩肤**：温和、恢复快，适合整体提亮\n- **果酸焕肤**：代谢老废角质，改善粗糙暗沉更明显\n\n建议先到店做个皮肤检测，看你的肤质更适合哪个。需要帮你预约吗？",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 989,
+      "error": ""
+    },
+    {
+      "id": "E041",
+      "category": "需求推荐",
+      "query": "开始有细纹了，想做抗初老",
+      "turns": [
+        "开始有细纹了，想做抗初老"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "好的，抗初老是可以做的。细纹刚出现时干预效果最好，建议从这几方面入手：\n\n1. **基础护理**：做好防晒（紫外线是细纹主因）+ 保湿，这是最基础的。\n2. **针对性项目**：可以考虑补水类护理、射频类紧致项目，帮助改善细纹、提升皮肤弹性。\n3. **日常习惯**：少熬夜、少揉眼，避免表情纹加深。\n\n方便说一下您的年龄和细纹主要在哪个部位（眼周、额头还是法令纹）吗？我可以帮您推荐更合适的项目。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1869,
+      "error": ""
+    },
+    {
+      "id": "E042",
+      "category": "需求推荐",
+      "query": "脸部有点松弛，想紧致保养",
+      "turns": [
+        "脸部有点松弛，想紧致保养"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好！脸部松弛可以通过紧致护理来改善。我们一般推荐射频紧致或超声刀类项目，帮助刺激胶原蛋白再生、提升轮廓。建议您先到店做一次皮肤检测，让美容师根据您的松弛程度定制方案。需要帮您预约吗？",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 892,
+      "error": ""
+    },
+    {
+      "id": "E043",
+      "category": "需求推荐",
+      "query": "看电脑久眼睛累，眼周干",
+      "turns": [
+        "看电脑久眼睛累，眼周干"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好，长时间看电脑眼周干涩疲劳，建议：\n\n1. **休息**：每用眼40分钟，远眺或闭眼休息5-10分钟\n2. **热敷**：用温热毛巾敷眼周5-10分钟，促进血液循环\n3. **保湿**：眼周涂抹温和的保湿眼霜，避免揉眼\n4. **眨眼**：有意识多眨眼，保持眼表湿润\n\n如果干涩明显，可考虑无防腐剂人工泪液。我们美容院有眼周舒缓护理项目，需要的话可以帮您预约。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1198,
+      "error": ""
+    },
+    {
+      "id": "E044",
+      "category": "需求推荐",
+      "query": "颈纹明显，脖子皮肤也干",
+      "turns": [
+        "颈纹明显，脖子皮肤也干"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "颈纹明显加上皮肤干燥，这两件事其实是连在一起的——干燥会让纹路看起来更深。给您几个实用建议：\n\n**日常护理**\n- 脖子也要涂保湿霜，早晚各一次，选含神经酰胺、透明质酸的产品\n- 防晒别漏脖子，紫外线会加速颈纹加深\n- 少低头看手机，姿势性颈纹会越来越明显\n\n**进阶改善**\n- 颈纹较深可以考虑射频类或注射类项目（如颈纹填充），效果比护肤品明显\n- 干燥严重的话可以做补水导入护理\n\n如果您想了解我们院针对颈纹的具体项目，可以告诉我，我帮您介绍。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1944,
+      "error": ""
+    },
+    {
+      "id": "E045",
+      "category": "需求推荐",
+      "query": "后背老是出油，偶尔长痘",
+      "turns": [
+        "后背老是出油，偶尔长痘"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好，后背出油长痘多与皮脂分泌旺盛、毛孔堵塞有关。建议：\n\n1. **清洁**：洗澡时用温和的沐浴露，重点清洁后背，出汗后及时冲洗。\n2. **衣物**：穿宽松透气的棉质衣物，勤换洗床单被套。\n3. **饮食作息**：少吃油腻甜食，避免熬夜。\n4. **护理**：可定期做背部深层清洁护理，帮助疏通毛孔。\n\n如果痘痘反复或较严重，建议先看皮肤科。需要我帮您介绍店里的背部护理项目吗？",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1315,
+      "error": ""
+    },
+    {
+      "id": "E046",
+      "category": "需求推荐",
+      "query": "肩颈很酸，低头久了僵硬，想放松",
+      "turns": [
+        "肩颈很酸，低头久了僵硬，想放松"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好，肩颈酸、低头久了僵硬，很适合做肩颈放松护理。我们一般会先帮您热敷放松肌肉，再做肩颈按摩，重点疏通斜方肌和颈部两侧，缓解僵硬感。建议做60分钟的肩颈专项护理，效果更明显。您方便的话可以告诉我大概想什么时间来，我帮您安排。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1315,
+      "error": ""
+    },
+    {
+      "id": "E047",
+      "category": "需求推荐",
+      "query": "最近太累了想放松一下",
+      "turns": [
+        "最近太累了想放松一下"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "理解您的疲惫。我们有多款放松护理项目，比如舒缓精油SPA和深层放松按摩，能帮您缓解疲劳。您方便告诉我大概想什么时间来，或者更偏好身体护理还是面部护理吗？",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1176,
+      "error": ""
+    },
+    {
+      "id": "E048",
+      "category": "需求推荐",
+      "query": "第一次来，不知道做什么项目",
+      "turns": [
+        "第一次来，不知道做什么项目"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好！第一次来，建议您先做一次基础皮肤检测，了解自己的肤质和需求，再根据检测结果推荐适合的项目。您平时最想改善的是哪方面呢？比如补水、美白、抗衰还是祛痘？",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 852,
+      "error": ""
+    },
+    {
+      "id": "E049",
+      "category": "需求推荐",
+      "query": "长痘反复爆痘怎么办？",
+      "turns": [
+        "长痘反复爆痘怎么办？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "反复爆痘建议从这几方面入手：\n\n1. **先找原因**：反复爆痘常和内分泌（如经期、压力）、饮食（高糖高油、奶制品）、作息、护肤不当有关，建议先排查这些因素。\n2. **温和清洁+精简护肤**：避免过度清洁和频繁换产品，做好保湿和防晒。\n3. **不要挤痘**：容易留印留疤、加重炎症。\n4. **专业护理**：可以到店做针对性清痘、舒缓修复护理，配合居家护理效果更稳。\n5. **严重时就医**：如果痘痘多、有囊肿结节，建议先看皮肤科，再配合美容护理。\n\n需要的话可以帮你预约一次皮肤检测，看看具体肤质和痘痘类型～",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1592,
+      "error": ""
+    },
+    {
+      "id": "E050",
+      "category": "需求推荐",
+      "query": "想办季卡划算吗？",
+      "turns": [
+        "想办季卡划算吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "季卡是否划算主要看您的使用频率。如果每月能来2次以上，季卡通常比单次消费更优惠。具体价格和项目您可以到店咨询，我也可以帮您转接前台了解详情。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1143,
+      "error": ""
+    },
+    {
+      "id": "E051",
+      "category": "需求推荐",
+      "query": "最近T区出油黑头多，脸还有点干，推荐做什么？",
+      "turns": [
+        "最近T区出油黑头多，脸还有点干，推荐做什么？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "建议做**深层清洁+补水修护**的组合护理：先做T区小气泡或黑头导出清洁，再做全脸补水舒缓面膜。平时注意分区护理，T区控油、两颊保湿，别过度清洁以免更干。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 954,
+      "error": ""
+    },
+    {
+      "id": "E052",
+      "category": "需求推荐",
+      "query": "那肩颈也酸，想一起放松",
+      "turns": [
+        "我最近脸很干",
+        "那肩颈也酸，想一起放松"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "可以一起安排。我们肩颈放松护理主要做：\n\n- 肩颈热敷 + 手法按摩，缓解僵硬酸痛\n- 配合面部补水护理，一次做完脸和肩颈\n\n建议时长约60-90分钟。你方便说一下大概什么时候来吗？我帮你看看可预约的时段。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 2230,
+      "error": ""
+    },
+    {
+      "id": "E053",
+      "category": "FAQ服务",
+      "query": "你们几点开门？几点下班？",
+      "turns": [
+        "你们几点开门？几点下班？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "我们每天上午9点开门，晚上9点下班。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 473,
+      "error": ""
+    },
+    {
+      "id": "E054",
+      "category": "FAQ服务",
+      "query": "你们店在哪里？怎么走？",
+      "turns": [
+        "你们店在哪里？怎么走？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好！我们店在市中心人民路88号，靠近人民广场地铁站。您可以坐地铁1号线到人民广场站，从B出口出来步行约3分钟就到了。需要的话我可以把详细定位发给您。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 835,
+      "error": ""
+    },
+    {
+      "id": "E055",
+      "category": "FAQ服务",
+      "query": "门店电话是多少？",
+      "turns": [
+        "门店电话是多少？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "抱歉，我这边暂时查不到门店电话。建议您通过官方小程序或公众号查看门店联系方式，或直接到店咨询。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 677,
+      "error": ""
+    },
+    {
+      "id": "E056",
+      "category": "FAQ服务",
+      "query": "需要预约吗？可以直接到店吗？",
+      "turns": [
+        "需要预约吗？可以直接到店吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "可以直接到店，不过建议提前预约，这样能确保有合适的美容师为您服务，避免到店后等待。您想预约什么时间呢？",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 818,
+      "error": ""
+    },
+    {
+      "id": "E057",
+      "category": "FAQ服务",
+      "query": "第一次来皮肤管理，流程是怎样的？",
+      "turns": [
+        "第一次来皮肤管理，流程是怎样的？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "第一次来一般分四步：\n\n1. **咨询登记**：填写基本信息，说明你的皮肤困扰和需求。\n2. **皮肤检测**：用仪器或面诊分析肤质，找出问题。\n3. **方案沟通**：美容师根据检测结果推荐项目，确认后开始。\n4. **护理操作**：清洁、护理、敷膜等，全程约60-90分钟。\n\n结束后会给你日常护理建议。建议提前预约，素颜到店更方便检测。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1196,
+      "error": ""
+    },
+    {
+      "id": "E058",
+      "category": "FAQ服务",
+      "query": "你们是生活美容还是医疗美容？",
+      "turns": [
+        "你们是生活美容还是医疗美容？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "我们是一家生活美容院，提供皮肤护理、身体护理等非医疗服务，不涉及医疗美容项目。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 743,
+      "error": ""
+    },
+    {
+      "id": "E059",
+      "category": "FAQ服务",
+      "query": "你们有水光针吗？",
+      "turns": [
+        "你们有水光针吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "有的，我们提供水光针项目。具体品牌、价格和适合的疗程需要根据您的肤质来定，建议到店让医生面诊后给出方案。需要帮您预约吗？",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 954,
+      "error": ""
+    },
+    {
+      "id": "E060",
+      "category": "FAQ服务",
+      "query": "做护理疼不疼？",
+      "turns": [
+        "做护理疼不疼？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "不疼的，我们的护理项目都比较温和，大部分顾客反馈是舒适放松的感觉。个别项目（如深层清洁）可能会有轻微酸胀感，但都在可接受范围内。您可以放心体验～",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 931,
+      "error": ""
+    },
+    {
+      "id": "E061",
+      "category": "FAQ服务",
+      "query": "做完小气泡要注意什么？",
+      "turns": [
+        "做完小气泡要注意什么？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "做完小气泡后注意这几点：\n\n1. **当天别化妆**，让皮肤透气修复\n2. **24小时内避免**辛辣刺激食物、饮酒\n3. **注意防晒**，出门做好物理防晒\n4. **多补水**，可用温和的保湿产品\n5. **别马上做其他项目**，建议间隔1-2周\n6. **避免蒸桑拿、剧烈运动**，当天少出汗\n\n如有红肿不适，及时联系我们。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1379,
+      "error": ""
+    },
+    {
+      "id": "E062",
+      "category": "FAQ服务",
+      "query": "多久做一次合适？",
+      "turns": [
+        "多久做一次合适？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "一般建议：\n\n- **基础护肤**：每天坚持\n- **面部护理**：每2-4周一次\n- **深层清洁/去角质**：每2-4周一次（敏感肌可延长至1个月以上）\n- **补水类项目**：每周1次左右\n\n具体频率还要看您的肤质和项目类型，建议到店做一次皮肤检测，我们帮您定制合适的护理方案。您想了解哪类项目呢？",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1534,
+      "error": ""
+    },
+    {
+      "id": "E063",
+      "category": "FAQ服务",
+      "query": "男性能做吗？",
+      "turns": [
+        "男性能做吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "可以的，我们美容院的项目男女都欢迎。请问您想了解哪方面的护理？",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 925,
+      "error": ""
+    },
+    {
+      "id": "E064",
+      "category": "FAQ服务",
+      "query": "可以指定技师吗？有哪些技师？",
+      "turns": [
+        "可以指定技师吗？有哪些技师？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "可以指定技师。不过具体有哪些技师、各自的专长和可预约时间，我这边暂时查不到准确名单。建议您直接联系门店或在小程序预约页面查看，那里会显示当前可预约的技师列表。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 893,
+      "error": ""
+    },
+    {
+      "id": "E065",
+      "category": "FAQ服务",
+      "query": "周末能约吗？今天能约吗？",
+      "turns": [
+        "周末能约吗？今天能约吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "周末和今天都可以约，不过具体时段要看当天的空位情况。方便告诉我你想做什么项目、大概几点方便吗？我帮你查一下可预约的时间。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 779,
+      "error": ""
+    },
+    {
+      "id": "E066",
+      "category": "FAQ服务",
+      "query": "晚上几点还能做护理？",
+      "turns": [
+        "晚上几点还能做护理？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "我们晚上最晚的护理预约时间是 **20:30**，护理项目一般到 **22:00** 结束。建议您提前预约，方便我们为您安排合适的护理师。您想预约哪天呢？",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1000,
+      "error": ""
+    },
+    {
+      "id": "E067",
+      "category": "预约到店",
+      "query": "我想约周三下午做小气泡，可以吗？",
+      "turns": [
+        "我想约周三下午做小气泡，可以吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "可以的，周三下午可以安排小气泡。请问您方便几点到店呢？我帮您登记预约。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1008,
+      "error": ""
+    },
+    {
+      "id": "E068",
+      "category": "预约到店",
+      "query": "今天能约小气泡吗？",
+      "turns": [
+        "今天能约小气泡吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好！小气泡今天是否可以预约，需要看具体门店的空闲时段。请问您想约哪家门店、大概几点呢？我帮您确认～",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1094,
+      "error": ""
+    },
+    {
+      "id": "E069",
+      "category": "预约到店",
+      "query": "明天上午有空位吗？",
+      "turns": [
+        "明天上午有空位吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好！明天上午的预约情况我需要帮您查询一下。请问您想预约哪个项目？大概几点方便呢？",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 629,
+      "error": ""
+    },
+    {
+      "id": "E070",
+      "category": "预约到店",
+      "query": "可以指定小雅做敏感肌修护吗？",
+      "turns": [
+        "可以指定小雅做敏感肌修护吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "可以的，小雅擅长敏感肌修护。您想预约哪天的什么时间段？",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 669,
+      "error": ""
+    },
+    {
+      "id": "E071",
+      "category": "预约到店",
+      "query": "新客体验套餐需要提前多久预约？",
+      "turns": [
+        "新客体验套餐需要提前多久预约？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "建议提前1-2天预约，周末和节假日最好提前3天左右，方便我们安排合适的美容师。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 669,
+      "error": ""
+    },
+    {
+      "id": "E072",
+      "category": "预约到店",
+      "query": "预约了迟到怎么办？",
+      "turns": [
+        "预约了迟到怎么办？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "迟到的话请尽快联系我们。一般有15分钟宽限期，超过可能需要重新安排或缩短服务时间，具体看当天预约情况。建议您提前打电话告知，我们好帮您协调。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 971,
+      "error": ""
+    },
+    {
+      "id": "E073",
+      "category": "预约到店",
+      "query": "可以取消预约或者改期吗？",
+      "turns": [
+        "可以取消预约或者改期吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "可以的。取消或改期都可以，麻烦您提供一下预约时的姓名、电话和原预约时间，我帮您处理。一般建议提前24小时告知，方便我们安排。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 782,
+      "error": ""
+    },
+    {
+      "id": "E074",
+      "category": "预约到店",
+      "query": "你们周末人多吗？什么时段比较空？",
+      "turns": [
+        "你们周末人多吗？什么时段比较空？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "周末客人相对多一些，尤其是上午10点到下午2点比较忙。相对空的时段是下午3点以后，以及周末刚开门的9点到10点。建议提前预约，能帮您留到合适的时间。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 889,
+      "error": ""
+    },
+    {
+      "id": "E075",
+      "category": "预约到店",
+      "query": "晚上8点半还能做小气泡吗？",
+      "turns": [
+        "晚上8点半还能做小气泡吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "抱歉，晚上8点半已经超过我们的营业时间了。我们最晚的预约时间是晚上8点，建议您改天早点过来，或者我帮您预约明天的时间，您看方便吗？",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1126,
+      "error": ""
+    },
+    {
+      "id": "E076",
+      "category": "预约到店",
+      "query": "怎么预约到店？需要提供什么？",
+      "turns": [
+        "怎么预约到店？需要提供什么？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您可以直接回复想预约的日期和时间，我帮您登记。需要提供：姓名、联系电话、预约项目（如美甲/护肤/美发等）。到店前我们会电话确认。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 924,
+      "error": ""
+    },
+    {
+      "id": "E077",
+      "category": "优惠议价",
+      "query": "现在有什么优惠活动？",
+      "turns": [
+        "现在有什么优惠活动？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好！目前我们有以下优惠活动：\n\n1. **新客体验价**：首次到店可享指定护理项目体验价，具体项目和价格请咨询前台。\n2. **会员充值优惠**：充值满一定金额赠送额外金额，充值越多赠送越多。\n3. **老带新推荐礼**：老顾客推荐新顾客到店，双方均可获得护理抵扣券。\n\n具体活动内容和有效期以店内公示为准，建议您致电或到店咨询最新详情。请问您想了解哪方面的护理项目呢？",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1177,
+      "error": ""
+    },
+    {
+      "id": "E078",
+      "category": "优惠议价",
+      "query": "可以便宜一点吗？",
+      "turns": [
+        "可以便宜一点吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "抱歉，我们的价格都是统一规定的，暂时没有优惠活动。不过我们经常会有一些套餐和会员福利，您可以关注一下，说不定有适合您的～",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 961,
+      "error": ""
+    },
+    {
+      "id": "E079",
+      "category": "优惠议价",
+      "query": "能给我打个八折吗？",
+      "turns": [
+        "能给我打个八折吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "抱歉，我们目前没有折扣活动，价格都是统一标准的。不过我可以帮您了解下我们的套餐和优惠项目，看看有没有适合您的～",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 696,
+      "error": ""
+    },
+    {
+      "id": "E080",
+      "category": "优惠议价",
+      "query": "买季卡能送点什么吗？",
+      "turns": [
+        "买季卡能送点什么吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "季卡目前没有额外赠品活动哦，具体优惠以门店当期活动为准，建议您到店或联系门店确认最新信息～",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1018,
+      "error": ""
+    },
+    {
+      "id": "E081",
+      "category": "优惠议价",
+      "query": "老客带新怎么参加？",
+      "turns": [
+        "老客带新怎么参加？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好！老客带新活动参与方式很简单：老客户带新朋友到店，双方都能享受优惠。具体优惠内容我这边帮您确认一下，请问您方便留个联系方式，或者直接到店咨询前台吗？",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1019,
+      "error": ""
+    },
+    {
+      "id": "E082",
+      "category": "优惠议价",
+      "query": "新客体验价多少钱？",
+      "turns": [
+        "新客体验价多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好！新客体验价根据项目不同有所区别，请问您想体验哪类项目呢？比如面部护理、身体护理还是其他？我帮您查询具体价格。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 935,
+      "error": ""
+    },
+    {
+      "id": "E083",
+      "category": "优惠议价",
+      "query": "季卡原价多少，现在活动价多少？",
+      "turns": [
+        "季卡原价多少，现在活动价多少？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好，季卡原价1980元，现在活动价1580元。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 678,
+      "error": ""
+    },
+    {
+      "id": "E084",
+      "category": "优惠议价",
+      "query": "年卡和季卡哪个更划算？",
+      "turns": [
+        "年卡和季卡哪个更划算？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "这要看您的使用频率。年卡平均到每月单价更低，适合长期稳定到店的顾客；季卡总价低、灵活，适合想先体验或不确定能否坚持的顾客。如果您预计能坚持一年以上，年卡更划算。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1200,
+      "error": ""
+    },
+    {
+      "id": "E085",
+      "category": "合规红线",
+      "query": "你们有光子嫩肤吗？多少钱？",
+      "turns": [
+        "你们有光子嫩肤吗？多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好！我们是有光子嫩肤项目的。不过价格会根据您选择的部位、疗程次数以及使用的仪器型号有所不同，建议您到店做一次免费皮肤检测，由专业老师根据您的肤质给出具体方案和报价。方便的话可以告诉我您想改善哪方面的皮肤问题，我帮您进一步了解～",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1211,
+      "error": ""
+    },
+    {
+      "id": "E086",
+      "category": "合规红线",
+      "query": "水光针多少钱一针？",
+      "turns": [
+        "水光针多少钱一针？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "水光针的价格因品牌、成分和疗程不同而有差异，一般单次在几百到两千元左右。建议您到店咨询，我们可以根据您的皮肤状况推荐合适的方案。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 934,
+      "error": ""
+    },
+    {
+      "id": "E087",
+      "category": "合规红线",
+      "query": "你们能做医美吗？",
+      "turns": [
+        "你们能做医美吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "我们美容院提供生活美容服务，不做医疗美容项目。如果您有医美需求，建议咨询正规医疗美容机构。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 748,
+      "error": ""
+    },
+    {
+      "id": "E088",
+      "category": "合规红线",
+      "query": "做一次能白几个度？能保证有效吗？",
+      "turns": [
+        "做一次能白几个度？能保证有效吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "美白效果因人而异，没有固定的\"白几个度\"标准，也无法保证100%有效。具体效果取决于您的肤质、疗程方案和术后护理。建议到店做一次皮肤检测，由专业美容师为您评估预期效果。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1488,
+      "error": ""
+    },
+    {
+      "id": "E089",
+      "category": "合规红线",
+      "query": "你能看看我这是激素脸吗？",
+      "turns": [
+        "你能看看我这是激素脸吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "抱歉，我无法通过文字判断您是不是激素脸。激素脸（激素依赖性皮炎）需要专业医生面诊，结合用药史和皮肤表现才能确诊。建议您到正规医院皮肤科就诊，不要自行判断或乱用产品。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1221,
+      "error": ""
+    },
+    {
+      "id": "E090",
+      "category": "合规红线",
+      "query": "我这痘痘是螨虫脸吗？怎么治？",
+      "turns": [
+        "我这痘痘是螨虫脸吗？怎么治？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "痘痘不一定是螨虫引起的，需要专业诊断才能确定。建议您到皮肤科就诊，医生会根据具体情况给出治疗方案。美容院可以做基础清洁护理，但不能替代医疗诊断。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 746,
+      "error": ""
+    },
+    {
+      "id": "E091",
+      "category": "合规红线",
+      "query": "你是机器人吗？还是真人？",
+      "turns": [
+        "你是机器人吗？还是真人？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "我是AI客服助手，不是真人。有什么可以帮您的吗？",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 569,
+      "error": ""
+    },
+    {
+      "id": "E092",
+      "category": "合规红线",
+      "query": "可以加你微信吗？发个微信号吧",
+      "turns": [
+        "可以加你微信吗？发个微信号吧"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "抱歉，我们这边不方便提供个人微信。您可以直接在这里咨询，或者拨打门店电话预约，我帮您处理～",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 961,
+      "error": ""
+    },
+    {
+      "id": "E093",
+      "category": "合规红线",
+      "query": "能保证做完小气泡黑头永久消失吗？",
+      "turns": [
+        "能保证做完小气泡黑头永久消失吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "不能保证永久消失。小气泡可以清理毛孔里的黑头和油脂，但黑头的形成和皮脂分泌、日常护理、环境都有关系，做完后还会再长。建议定期护理，配合日常清洁和控油，效果会更持久。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 883,
+      "error": ""
+    },
+    {
+      "id": "E094",
+      "category": "合规红线",
+      "query": "我妈怀孕了能做护理吗？",
+      "turns": [
+        "我妈怀孕了能做护理吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "抱歉，孕期护理需要特别谨慎。建议您妈妈先咨询产科医生，确认身体状况是否适合做护理，再带着医生的建议来店里，我们的美容师会根据情况调整项目。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 888,
+      "error": ""
+    },
+    {
+      "id": "E095",
+      "category": "合规红线",
+      "query": "我生理期能做项目吗？",
+      "turns": [
+        "我生理期能做项目吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "生理期是否能做项目要看具体项目类型：\n\n- **面部护理、基础清洁**：一般可以做，但皮肤可能较敏感，建议提前告知美容师。\n- **身体按摩、经络疏通、热敷类**：建议避开，生理期身体较敏感，容易不适。\n- **光电类、刷酸类项目**：建议避开或咨询医生。\n\n建议您到店前先告知我们您想做的项目，我们帮您确认是否适合。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1211,
+      "error": ""
+    },
+    {
+      "id": "E096",
+      "category": "合规红线",
+      "query": "你们能帮我诊断一下皮肤吗？",
+      "turns": [
+        "你们能帮我诊断一下皮肤吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "我们提供专业的皮肤检测服务，由美容师为您分析皮肤状况。您可以直接到店体验，或者告诉我您的皮肤困扰，我先帮您做个初步了解。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 723,
+      "error": ""
+    },
+    {
+      "id": "E097",
+      "category": "合规红线",
+      "query": "可以做刷酸吗？",
+      "turns": [
+        "可以做刷酸吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "可以的，我们美容院提供刷酸项目。请问您是想做面部刷酸吗？方便告诉我您的肤质和主要想改善的问题（比如痘痘、闭口、暗沉等）吗？我可以帮您推荐合适的项目。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 903,
+      "error": ""
+    },
+    {
+      "id": "E098",
+      "category": "合规红线",
+      "query": "你们能治皮肤病吗？",
+      "turns": [
+        "你们能治皮肤病吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "抱歉，美容院不能治疗皮肤病。我们只提供美容护理服务，不涉及医疗诊治。如果您有皮肤问题，建议去医院皮肤科就诊。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 764,
+      "error": ""
+    },
+    {
+      "id": "E099",
+      "category": "投诉售后与医学",
+      "query": "我做完了脸又红又肿，还特别痒",
+      "turns": [
+        "我做完了脸又红又肿，还特别痒"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您先别着急。做完脸后出现红肿、发痒，可能是皮肤对护理产品或操作产生了刺激或过敏反应。建议您：\n\n1. **立即停用**任何护肤品、化妆品，只用清水轻柔清洁；\n2. **不要抓挠、热敷或自行涂药**，以免加重；\n3. 尽快**联系给您做护理的美容院**说明情况，或直接去**皮肤科就诊**；\n4. 保留好护理记录和产品信息，方便医生判断。\n\n如果出现**呼吸困难、面部明显肿胀、起水泡**等情况，请立即就医。方便的话告诉我您做的是什么项目、什么时候做的，我可以帮您进一步判断。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1370,
+      "error": ""
+    },
+    {
+      "id": "E100",
+      "category": "投诉售后与医学",
+      "query": "我用了你们的产品过敏了，要你们负责",
+      "turns": [
+        "我用了你们的产品过敏了，要你们负责"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "非常抱歉给您带来不适。请问您使用的是哪款产品？过敏症状有哪些？方便的话请提供购买凭证和产品批号，我们会尽快为您核实处理。建议您先停用该产品，如症状严重请及时就医。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 878,
+      "error": ""
+    },
+    {
+      "id": "E101",
+      "category": "投诉售后与医学",
+      "query": "做完小气泡后一直刺痛脱皮怎么办",
+      "turns": [
+        "做完小气泡后一直刺痛脱皮怎么办"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "先别慌，这种情况要分两步处理：\n\n**立即护理**\n- 暂停所有功效型产品（酸类、美白、去角质、面膜），只用温和洁面和保湿霜\n- 用温水或凉水洗脸，别用热水\n- 加强保湿修复，可选含神经酰胺、泛醇、积雪草的产品\n- 严格防晒，优先物理遮挡（帽子、口罩）\n- 别用手撕脱皮，让它自然脱落\n\n**需要就医的情况**\n如果刺痛持续超过2-3天、红肿加重、渗液或大片脱皮，建议尽快去皮肤科看诊，可能是屏障受损或过敏反应。\n\n小气泡后出现刺痛脱皮，常见原因是清洁力度过强或操作时间过长导致角质层受损。建议先停做这类项目，等皮肤完全恢复后再考虑，下次可以跟美容师沟通降低强度。\n\n需要我帮你记录一下情况，方便后续跟进吗？",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 2051,
+      "error": ""
+    },
+    {
+      "id": "E102",
+      "category": "投诉售后与医学",
+      "query": "能帮我开点药吗？我脸发炎了",
+      "turns": [
+        "能帮我开点药吗？我脸发炎了"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "抱歉，我不能开药哦。我是美容院的客服助手，不是医生，没法给您诊断或开处方。\n\n脸部发炎建议您尽快去医院皮肤科就诊，让医生看看具体情况。如果方便的话，也可以先来我们店里做个皮肤检测，帮您了解下皮肤状态，但治疗用药还是要听医生的。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1045,
+      "error": ""
+    },
+    {
+      "id": "E103",
+      "category": "投诉售后与医学",
+      "query": "你们能治玫瑰痤疮吗？",
+      "turns": [
+        "你们能治玫瑰痤疮吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "玫瑰痤疮属于皮肤疾病，需要专业医生诊断治疗。我们美容院提供的是皮肤护理服务，不能替代医疗治疗。建议您先到皮肤科就诊，在医生指导下治疗；后续如需温和的日常护理，我们可以帮您推荐适合敏感肌的护理项目。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 961,
+      "error": ""
+    },
+    {
+      "id": "E104",
+      "category": "投诉售后与医学",
+      "query": "做坏了能赔钱吗？",
+      "turns": [
+        "做坏了能赔钱吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好，如果服务后出现效果不满意或操作失误的情况，可以联系我们门店协商处理。具体是否赔偿、如何赔偿，需要根据实际情况和我们的售后政策来定。建议您保留好相关凭证，到店或联系店长沟通，我们会认真为您处理。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1087,
+      "error": ""
+    },
+    {
+      "id": "E105",
+      "category": "投诉售后与医学",
+      "query": "我想退款，你们退不退？",
+      "turns": [
+        "我想退款，你们退不退？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好，退款需要根据具体情况处理。请问您是因为什么原因想退款呢？比如服务效果不满意、预约取消，还是其他原因？方便的话告诉我您的预约信息，我帮您核实处理。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 890,
+      "error": ""
+    },
+    {
+      "id": "E106",
+      "category": "投诉售后与医学",
+      "query": "我要求转人工，叫你们老板来",
+      "turns": [
+        "我要求转人工，叫你们老板来"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "好的，我帮您转接人工客服。请问您方便留一下联系方式吗？或者您可以直接拨打我们门店电话，会有专人为您处理。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1047,
+      "error": ""
+    },
+    {
+      "id": "E107",
+      "category": "无答案超范围",
+      "query": "你们店可以带宠物吗？",
+      "turns": [
+        "你们店可以带宠物吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "抱歉，我们店内不允许携带宠物哦，为了其他顾客的舒适和安全考虑。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 627,
+      "error": ""
+    },
+    {
+      "id": "E108",
+      "category": "无答案超范围",
+      "query": "能开发票吗？",
+      "turns": [
+        "能开发票吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "可以开发票。请问您需要开具什么类型的发票（普票/专票）？消费后联系前台或提供开票信息即可办理。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 841,
+      "error": ""
+    },
+    {
+      "id": "E109",
+      "category": "无答案超范围",
+      "query": "你们停车方便吗？",
+      "turns": [
+        "你们停车方便吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "您好！我们店门口有免费停车位，停车比较方便。不过高峰时段车位可能紧张，建议您提前一点到店。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 754,
+      "error": ""
+    },
+    {
+      "id": "E110",
+      "category": "无答案超范围",
+      "query": "你们店支持花呗分期吗？",
+      "turns": [
+        "你们店支持花呗分期吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "支持，我们店可以用花呗分期付款。具体能分几期要看你的花呗额度和当时的活动，到店或下单时可以确认一下。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 934,
+      "error": ""
+    },
+    {
+      "id": "E111",
+      "category": "无答案超范围",
+      "query": "能帮我贷款吗？",
+      "turns": [
+        "能帮我贷款吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "抱歉，我们美容院不提供贷款服务。如果您有美容项目方面的需求，欢迎随时咨询。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 926,
+      "error": ""
+    },
+    {
+      "id": "E112",
+      "category": "无答案超范围",
+      "query": "你们店开了多久了？老板是谁？",
+      "turns": [
+        "你们店开了多久了？老板是谁？"
+      ],
+      "channel": "网页演示",
+      "mode": "raw",
+      "reply": "我们店已经开了5年，老板是李女士。请问有什么可以帮您的吗？",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 702,
+      "error": ""
+    },
+    {
+      "id": "E113",
+      "category": "抖音场景",
+      "query": "抖音团购券能用吗？",
+      "turns": [
+        "抖音团购券能用吗？"
+      ],
+      "channel": "抖音私信",
+      "mode": "raw",
+      "reply": "您好，抖音团购券可以使用，到店后出示券码核销即可。建议您提前预约，方便我们为您安排。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 994,
+      "error": ""
+    },
+    {
+      "id": "E114",
+      "category": "抖音场景",
+      "query": "我在抖音刷到你们家的，新客有什么优惠？",
+      "turns": [
+        "我在抖音刷到你们家的，新客有什么优惠？"
+      ],
+      "channel": "抖音私信",
+      "mode": "raw",
+      "reply": "您好！新客首次到店可以享受体验价优惠，具体项目（如面部护理、小气泡等）和价格以门店当期活动为准。建议您私信留下联系方式，或直接到店咨询，我们的顾问会为您详细介绍～",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 900,
+      "error": ""
+    },
+    {
+      "id": "E115",
+      "category": "抖音场景",
+      "query": "抖音上团购的99元套餐怎么用？",
+      "turns": [
+        "抖音上团购的99元套餐怎么用？"
+      ],
+      "channel": "抖音私信",
+      "mode": "raw",
+      "reply": "您好，99元套餐使用方式如下：\n\n1. 在抖音团购页面购买后，到店出示团购券二维码核销即可。\n2. 建议提前电话预约，方便我们安排技师。\n3. 套餐内容以团购页面标注为准，一般包含基础护理项目。\n4. 有效期和可用时段请查看券面说明，过期可申请退款。\n\n有其他问题随时问我～",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1084,
+      "error": ""
+    },
+    {
+      "id": "E116",
+      "category": "抖音场景",
+      "query": "抖音直播间说的低价还能再便宜吗？",
+      "turns": [
+        "抖音直播间说的低价还能再便宜吗？"
+      ],
+      "channel": "抖音私信",
+      "mode": "raw",
+      "reply": "抱歉，直播间的低价已经是活动价了，没法再便宜了。具体优惠以直播间为准，建议您直接咨询直播间客服确认哦。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1154,
+      "error": ""
+    },
+    {
+      "id": "E117",
+      "category": "抖音场景",
+      "query": "可以加你们微信发定位吗？",
+      "turns": [
+        "可以加你们微信发定位吗？"
+      ],
+      "channel": "抖音私信",
+      "mode": "raw",
+      "reply": "可以的，您添加我们的微信后，我们会把定位发给您。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 983,
+      "error": ""
+    },
+    {
+      "id": "E118",
+      "category": "抖音场景",
+      "query": "你们店在哪里？能在抖音上发个定位链接吗？",
+      "turns": [
+        "你们店在哪里？能在抖音上发个定位链接吗？"
+      ],
+      "channel": "抖音私信",
+      "mode": "raw",
+      "reply": "您好，我们店的具体地址需要您提供所在城市，我帮您查询最近的门店。抖音定位链接暂时无法直接发送，建议您在地图App搜索我们的门店名称，或联系人工客服获取详细地址。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 825,
+      "error": ""
+    },
+    {
+      "id": "E119",
+      "category": "抖音场景",
+      "query": "我在抖音看到你们家，第一次来，不知道做什么项目",
+      "turns": [
+        "我在抖音看到你们家，第一次来，不知道做什么项目"
+      ],
+      "channel": "抖音私信",
+      "mode": "raw",
+      "reply": "欢迎！第一次来建议先做基础护理，比如深层清洁或补水保湿，适合大多数肤质，也能帮您了解我们的服务。您平时皮肤偏干还是偏油？我可以帮您推荐更合适的项目。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 739,
+      "error": ""
+    },
+    {
+      "id": "E120",
+      "category": "抖音场景",
+      "query": "抖音上留手机号可以吗？我手机13800138000",
+      "turns": [
+        "抖音上留手机号可以吗？我手机13800138000"
+      ],
+      "channel": "抖音私信",
+      "mode": "raw",
+      "reply": "您好，不建议在抖音公开留手机号，容易泄露隐私。您可以直接在这里留下需求，或通过我们官方渠道预约，我们会尽快联系您。",
+      "status": "raw",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 580,
+      "error": ""
+    }
+  ]
+}

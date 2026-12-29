@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>悦颜美肌·皮肤管理 · AI 智能客服（演示）</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="customer-page">
+  <main class="customer-shell">
+    <section class="brand-panel">
+      <div class="brand-top">
+        <div class="logo-mark">悦</div>
+        <div>
+          <div class="brand-name">悦颜美肌</div>
+          <div class="brand-sub">皮肤管理 · 清溪店</div>
+        </div>
+      </div>
+
+      <div class="brand-hero">
+        <span class="eyebrow">AI 智能客服 · 演示</span>
+        <h1>把每一次<br>咨询都接住。</h1>
+        <p class="brand-lead">项目介绍、价格查询、预约登记，AI 助手先帮您答清楚；需要人时，随时转给门店顾问。干净、温和、不硬推销。</p>
+      </div>
+
+      <ul class="brand-points">
+        <li><span>01</span> 秒回咨询，不漏单</li>
+        <li><span>02</span> 按门店知识库回答，不乱报价</li>
+        <li><span>03</span> 高意向留资，提醒门店跟进</li>
+      </ul>
+
+      <div class="brand-foot">
+        <div><span class="dot"></span>营业时间 <span id="brandHours">每天 10:00–22:00</span></div>
+        <div>地址：<span id="brandAddress">清溪县人民路 88 号 2 楼</span></div>
+        <div class="demo-links">
+          <a href="/agent">坐席工作台</a>
+          <a href="/dashboard">数据看板</a>
+          <a href="/douyin-sim">抖音模拟器</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="chat-wrap">
+      <div class="phone-card">
+        <header class="chat-head">
+          <div class="chat-avatar">悦</div>
+          <div class="chat-title">
+            <div class="chat-name">悦颜美肌·皮肤管理 <span class="ai-badge">AI 助手</span></div>
+            <div class="chat-status"><span id="statusDot" class="status-dot"></span><span id="statusText">连接中…</span></div>
+          </div>
+          <div class="chat-actions">
+            <button id="newChatBtn" class="icon-btn" type="button" title="开始新对话">＋ 新对话</button>
+          </div>
+        </header>
+
+        <div class="channel-bar">
+          <label for="channelSelect">演示渠道</label>
+          <select id="channelSelect" title="切换渠道会开始新对话，用于模拟不同来源的咨询">
+            <option value="网页演示">网页演示</option>
+            <option value="微信私信">微信私信</option>
+            <option value="抖音私信">抖音私信</option>
+            <option value="美团咨询">美团咨询</option>
+          </select>
+          <span id="afterHoursBadge" class="after-hours-badge hidden">非人工服务时间</span>
+          <button id="endBtn" class="text-btn" type="button">结束咨询</button>
+        </div>
+
+        <div id="noticeBanner" class="notice-banner hidden">当前为非人工服务时间（人工在线 10:00–22:00）。您可以先咨询、留言或留资，门店上线后会尽快联系您。</div>
+
+        <div id="chatScroll" class="chat-scroll">
+          <div id="transcript" class="transcript"></div>
+          <div id="cards" class="cards"></div>
+        </div>
+
+        <div id="quickChips" class="quick-chips">
+          <button class="quick-chip" type="button" data-text="小气泡多少钱？">小气泡多少钱？</button>
+          <button class="quick-chip" type="button" data-text="敏感肌能做吗？">敏感肌能做吗？</button>
+          <button class="quick-chip" type="button" data-text="今天能约吗？">今天能约吗？</button>
+          <button class="quick-chip" type="button" data-text="新客体验套餐是什么？">新客体验套餐是什么？</button>
+        </div>
+
+        <div class="composer">
+          <button id="leadBtn" class="pill-btn" type="button">预约 / 留资</button>
+          <textarea id="input" rows="1" maxlength="1000" placeholder="想了解哪个项目？例如：小气泡多少钱？"></textarea>
+          <button id="sendBtn" class="send-btn" type="button" aria-label="发送">➤</button>
+        </div>
+        <div class="chat-foot">我是 AI 助手，回答仅供参考；具体价格、活动与身体适用情况以门店评估为准。</div>
+
+        <div id="closedBar" class="closed-bar hidden">
+          <span>本次咨询已结束</span>
+          <button id="restartBtn" class="link-btn" type="button">开始新对话</button>
+        </div>
+      </div>
+      <div class="demo-caption">演示版 · 真实渠道接入放在下一阶段（当前用「演示渠道」模拟消息来源）</div>
+    </section>
+  </main>
+
+  <div id="privacyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <div class="modal">
+      <button class="modal-close" id="privacyClose" type="button" aria-label="关闭">×</button>
+      <h3 id="privacyTitle">隐私声明</h3>
+      <p class="small muted">更新日期：2026-12-28 · 演示版 v1</p>
+      <p>1. 我们收集什么：您在本页面主动填写的称呼、手机号或微信号（二选一）、意向项目、方便联系时间，以及您与 AI 助手的对话内容。</p>
+      <p>2. 用来做什么：仅用于悦颜美肌·皮肤管理为您提供项目咨询、预约登记与后续联系，不会用于群发营销，也不会提供给无关第三方。</p>
+      <p>3. AI 与数据：对话内容会发送给 AI 模型用于生成回复，发送前会对手机号等敏感信息做脱敏处理；留资表单里的联系方式只保存在门店本机系统，不会发送给 AI 模型。</p>
+      <p>4. 通知：留资与转人工提醒仅发送到门店负责人配置的通知渠道（如企业微信群机器人、PushPlus、Server酱）或本机日志。</p>
+      <p>5. 您的权利：您可以随时要求门店查询、更正或删除您的个人信息；涉及退款、投诉等请直接联系门店人工。</p>
+      <p>6. 演示说明：当前为 v1 演示版本，门店、项目、价格、排班均为模拟数据，不产生真实扣费或预约占位。</p>
+      <div class="modal-actions">
+        <button class="btn primary" id="privacyOk" type="button">我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/common.js"></script>
+  <script src="/assets/chat.js"></script>
+</body>
+</html>
