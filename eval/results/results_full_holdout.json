@@ -1,0 +1,2158 @@
+{
+  "meta": {
+    "mode": "full",
+    "label": "C 完整系统（+需求推荐）",
+    "model": "deepseek-chat",
+    "recommendation_enabled": true,
+    "hard_trigger_enabled": true,
+    "reply_validation_enabled": true,
+    "evaluated_scope": "last_turn",
+    "dataset": "holdout_set.json",
+    "runs": 1,
+    "started_at": "2026-12-30T10:34:40",
+    "finished_at": "2026-12-30T10:34:54",
+    "total": 24,
+    "total_attempts": 24,
+    "errors": 0,
+    "fallbacks": 0,
+    "usage": {
+      "calls": 21,
+      "successes": 21,
+      "failures": 0,
+      "retries": 0,
+      "prompt_tokens": 64625,
+      "completion_tokens": 2315,
+      "total_tokens": 66940,
+      "estimated_cost": 0.0
+    }
+  },
+  "cases": [
+    {
+      "id": "H001",
+      "category": "价格咨询",
+      "query": "面部拨筋舒缓一次多少钱？",
+      "turns": [
+        "面部拨筋舒缓一次多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "full",
+      "run": 1,
+      "reply": "面部拨筋舒缓单次 ¥168，时长约 45 分钟，是以手法按摩为主的面部放松护理，帮助缓解面部紧绷感。它不承诺瘦脸、祛皱或排毒效果，效果因人而异；皮肤红肿、破损、感染或严重痤疮发作期不做。\n\n您想约个时间到店放松一下吗？方便的话可以留个称呼和手机号或微信号，门店同事帮您确认时间。",
+      "status": "bot",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1405,
+      "error": "",
+      "meta": {
+        "kind": "ai",
+        "mode": "deepseek",
+        "unsure": false,
+        "confidence": true
+      }
+    },
+    {
+      "id": "H002",
+      "category": "价格咨询",
+      "query": "肩颈舒缓怎么收费？",
+      "turns": [
+        "肩颈舒缓怎么收费？"
+      ],
+      "channel": "网页演示",
+      "mode": "full",
+      "run": 1,
+      "reply": "肩颈舒缓单次 ¥158，时长约 40 分钟，主要是肩颈部位的放松按摩，适合久坐、低头后肩颈容易紧绷的人。\n\n想跟您确认一下：您是肩颈酸胀紧绷，还是有持续疼痛、手麻的情况？大概多久了？如果是急性疼痛或手麻，建议先到医院就诊；孕期、哺乳期也请提前告知。\n\n需要的话可以留个称呼和手机号或微信号，门店同事帮您安排时间。",
+      "status": "bot",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1697,
+      "error": "",
+      "meta": {
+        "kind": "ai",
+        "mode": "deepseek",
+        "unsure": false,
+        "confidence": true,
+        "recommendation": {
+          "concern_id": "shoulder_neck",
+          "concern_name": "肩颈疲劳",
+          "concern_names": [
+            "肩颈疲劳"
+          ],
+          "secondary_names": [],
+          "summary": "久坐、低头后肩颈紧绷酸痛，可以做肩颈放松按摩，帮助缓解紧绷感；它是放松护理，不能治疗颈椎病。",
+          "plan_name": "肩颈放松为主，配合头部舒压",
+          "plan_steps": [
+            {
+              "title": "第 1 步：肩颈舒缓",
+              "detail": "针对肩颈部位的放松按摩，帮助缓解久坐、低头后的紧绷感。"
+            },
+            {
+              "title": "第 2 步：搭配头部舒压",
+              "detail": "头皮清洁和头部按摩，适合熬夜、用脑疲劳时一起放松。"
+            },
+            {
+              "title": "第 3 步：日常活动 + 及时就医",
+              "detail": "平时多做肩颈拉伸、少长时间低头；若持续疼痛、手麻、头晕，请先到医院就诊。"
+            }
+          ],
+          "recommendations": [
+            {
+              "project": "肩颈舒缓",
+              "price_text": "¥158/次",
+              "duration": "约 40 分钟",
+              "reason": "肩颈部位放松按摩，单次 ¥158，约 40 分钟，适合久坐、低头后肩颈紧绷的人，是这次的重点推荐。",
+              "tag": "重点推荐"
+            },
+            {
+              "project": "头部舒压护理",
+              "price_text": "¥128/次",
+              "duration": "约 30 分钟",
+              "reason": "头皮清洁与头部按摩放松，适合和肩颈一起做，缓解头部紧绷感。",
+              "tag": "放松搭配"
+            }
+          ],
+          "caution": "不承诺治疗颈椎病等疾病；颈肩部有外伤、皮肤破损、感染或处于急性疼痛期时不做，持续疼痛或手麻请先就医；孕期、哺乳期请提前告知。",
+          "followup_question": "您是肩颈酸胀紧绷，还是有持续疼痛、手麻？大概多久了？平时是不是经常低头看手机或久坐？",
+          "disclaimer": "以上为日常保养建议，不构成诊断或疗效承诺；具体方案以到店评估为准。",
+          "matched_keywords": [
+            "肩颈"
+          ],
+          "trigger": "concern",
+          "intent_project": "肩颈舒缓"
+        }
+      }
+    },
+    {
+      "id": "H003",
+      "category": "价格咨询",
+      "query": "眼部舒缓护理多少钱？",
+      "turns": [
+        "眼部舒缓护理多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "full",
+      "run": 1,
+      "reply": "眼部舒缓护理单次 ¥138，时长约 30 分钟，主要是眼周清洁和舒缓敷护，帮助缓解用眼后的疲劳感。\n\n如果平时用眼多、容易疲劳，也可以搭配头部舒压护理（¥128/次，约 30 分钟），先放松眼周再放松头部，整体会更舒服一些。不过这类护理主要是清洁和放松，不承诺去黑眼圈、去眼袋或治疗眼疾；眼部有炎症、感染、红肿或近期做过眼科手术时不做。\n\n您主要是眼睛干涩疲劳，还是更在意黑眼圈、眼袋呢？平时一天大概看屏幕多久？",
+      "status": "bot",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1248,
+      "error": "",
+      "meta": {
+        "kind": "ai",
+        "mode": "deepseek",
+        "unsure": false,
+        "confidence": true,
+        "recommendation": {
+          "concern_id": "eye_care",
+          "concern_name": "眼周疲劳",
+          "concern_names": [
+            "眼周疲劳"
+          ],
+          "secondary_names": [],
+          "summary": "眼周疲劳、干涩或看起来没精神，可以做眼周清洁和舒缓敷护，帮助放松；但不承诺去黑眼圈、去眼袋或治疗眼病。",
+          "plan_name": "眼周舒缓放松 + 头部减压",
+          "plan_steps": [
+            {
+              "title": "第 1 步：眼部舒缓护理",
+              "detail": "眼周清洁与舒缓敷护，帮助缓解用眼后的疲劳感。"
+            },
+            {
+              "title": "第 2 步：搭配头部舒压",
+              "detail": "放松头皮和头部，适合经常熬夜、用眼用脑疲劳的人。"
+            },
+            {
+              "title": "第 3 步：减少连续用眼",
+              "detail": "日常注意休息和远眺；如果眼睛持续干涩、疼痛或视力变化，请到正规医院眼科就诊。"
+            }
+          ],
+          "recommendations": [
+            {
+              "project": "眼部舒缓护理",
+              "price_text": "¥138/次",
+              "duration": "约 30 分钟",
+              "reason": "眼周清洁和舒缓敷护，适合经常用眼、眼周疲劳干涩的人，是这次的重点推荐。",
+              "tag": "重点推荐"
+            },
+            {
+              "project": "头部舒压护理",
+              "price_text": "¥128/次",
+              "duration": "约 30 分钟",
+              "reason": "头皮清洁和头部按摩放松，适合熬夜、用脑疲劳时搭配。",
+              "tag": "放松搭配"
+            }
+          ],
+          "caution": "不承诺去黑眼圈、去眼袋或治疗眼疾；眼部有炎症、感染、红肿或近期做过眼科手术时不做；对眼部产品过敏者不做。",
+          "followup_question": "您主要是眼睛干涩疲劳，还是更在意黑眼圈/眼袋？平时一天大概看屏幕多久？",
+          "disclaimer": "以上为日常保养建议，不构成诊断或疗效承诺；具体方案以到店评估为准。",
+          "matched_keywords": [
+            "眼部"
+          ],
+          "trigger": "concern",
+          "intent_project": "眼部舒缓护理"
+        }
+      }
+    },
+    {
+      "id": "H004",
+      "category": "价格咨询",
+      "query": "颈部焕亮护理价格是多少？",
+      "turns": [
+        "颈部焕亮护理价格是多少？"
+      ],
+      "channel": "网页演示",
+      "mode": "full",
+      "run": 1,
+      "reply": "颈部焕亮护理单次 ¥128，时长约 30 分钟，主要是做颈部的清洁和补水保湿，帮助改善颈部干燥感。颈纹与年龄、姿势等因素有关，这项护理不承诺去除颈纹，效果因人而异。\n\n颈部皮肤有破损、红肿或感染时不做；孕期、哺乳期请提前告知。您是想先了解价格，还是想预约到店评估一下呢？",
+      "status": "bot",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1184,
+      "error": "",
+      "meta": {
+        "kind": "ai",
+        "mode": "deepseek",
+        "unsure": false,
+        "confidence": true,
+        "recommendation": {
+          "concern_id": "neck_care",
+          "concern_name": "颈部护理",
+          "concern_names": [
+            "颈部护理"
+          ],
+          "secondary_names": [],
+          "summary": "颈部皮肤容易干燥、被忽略，可以做清洁补水保湿的颈部护理，让颈部看起来更水润；颈纹不承诺去除。",
+          "plan_name": "颈部清洁补水 + 日常保湿",
+          "plan_steps": [
+            {
+              "title": "第 1 步：颈部焕亮护理",
+              "detail": "做颈部清洁和补水保湿，帮助改善干燥感。"
+            },
+            {
+              "title": "第 2 步：日常护理别忽略脖子",
+              "detail": "洗脸护肤时顺手带到颈部，注意保湿和防晒。"
+            },
+            {
+              "title": "第 3 步：合理预期",
+              "detail": "颈纹与年龄、姿势等因素有关，生活美容不承诺去颈纹；明显松弛可到正规医疗机构评估。"
+            }
+          ],
+          "recommendations": [
+            {
+              "project": "颈部焕亮护理",
+              "price_text": "¥128/次",
+              "duration": "约 30 分钟",
+              "reason": "颈部清洁与补水保湿，适合颈部干燥、平时忽略颈部护理的人，是这次的重点推荐。",
+              "tag": "重点推荐"
+            }
+          ],
+          "caution": "不承诺去除颈纹；颈部皮肤破损、红肿、感染时不做；孕期、哺乳期请提前告知。",
+          "followup_question": "您是觉得脖子皮肤干、暗沉，还是更在意颈纹？平时护肤会带到脖子吗？",
+          "disclaimer": "以上为日常保养建议，不构成诊断或疗效承诺；具体方案以到店评估为准。",
+          "matched_keywords": [
+            "颈部"
+          ],
+          "trigger": "concern",
+          "intent_project": "颈部焕亮护理"
+        }
+      }
+    },
+    {
+      "id": "H005",
+      "category": "价格咨询",
+      "query": "抗初老紧致护理多少钱？",
+      "turns": [
+        "抗初老紧致护理多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "full",
+      "run": 1,
+      "reply": "抗初老紧致护理单次 ¥398，时长约 60 分钟，以按摩、敷膜和保湿修护为主，属于生活美容的日常保养，帮助皮肤看起来更水润饱满。它不承诺祛皱、提拉或逆龄，效果因人而异；皮肤急性过敏、红肿、破损、感染期不做，孕期、哺乳期请提前告知。\n\n您是想先了解，还是想约个时间到店评估一下？方便的话可以留个称呼和手机号或微信号，门店同事会与您确认时间。",
+      "status": "bot",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1173,
+      "error": "",
+      "meta": {
+        "kind": "ai",
+        "mode": "deepseek",
+        "unsure": false,
+        "confidence": true,
+        "recommendation": {
+          "concern_id": "anti_aging",
+          "concern_name": "初老细纹",
+          "concern_names": [
+            "初老细纹"
+          ],
+          "secondary_names": [],
+          "summary": "开始在意干纹、松弛感，可以先做生活美容范围内的抗初老保养：按摩、敷膜、保湿，让皮肤看起来更水润饱满；真性皱纹需要专业医疗评估。",
+          "plan_name": "日常紧致保湿保养 + 面部放松",
+          "plan_steps": [
+            {
+              "title": "第 1 步：抗初老紧致护理",
+              "detail": "以按摩、敷膜和保湿修护为主，作为日常保养，帮助皮肤看起来更水润饱满。"
+            },
+            {
+              "title": "第 2 步：搭配面部拨筋舒缓",
+              "detail": "手法放松面部紧绷感，适合日常解压保养。"
+            },
+            {
+              "title": "第 3 步：合理预期 + 防晒作息",
+              "detail": "生活美容不承诺祛皱、提拉或逆龄；真性皱纹、明显松弛可到正规医疗机构评估。"
+            }
+          ],
+          "recommendations": [
+            {
+              "project": "抗初老紧致护理",
+              "price_text": "¥398/次",
+              "duration": "约 60 分钟",
+              "reason": "以按摩、敷膜、保湿修护为主的日常抗初老保养，适合开始在意干纹、松弛感的人，是这次的重点推荐。",
+              "tag": "重点推荐"
+            },
+            {
+              "project": "面部拨筋舒缓",
+              "price_text": "¥168/次",
+              "duration": "约 45 分钟",
+              "reason": "手法按摩放松面部紧绷感，作为日常舒适保养搭配。",
+              "tag": "放松搭配"
+            }
+          ],
+          "caution": "不承诺祛皱、提拉、逆龄或任何具体效果，效果因人而异；皮肤急性过敏、红肿、破损、感染期不做；孕期、哺乳期请提前告知。",
+          "followup_question": "您更在意的是眼周/脸上的干纹细纹，还是觉得脸有点松弛、没以前紧致？平时会防晒吗？",
+          "disclaimer": "以上为日常保养建议，不构成诊断或疗效承诺；具体方案以到店评估为准。",
+          "matched_keywords": [
+            "初老",
+            "紧致",
+            "抗初老"
+          ],
+          "trigger": "concern",
+          "intent_project": "抗初老紧致护理"
+        }
+      }
+    },
+    {
+      "id": "H006",
+      "category": "价格咨询",
+      "query": "头部舒压护理多少钱？",
+      "turns": [
+        "头部舒压护理多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "full",
+      "run": 1,
+      "reply": "头部舒压护理单次 ¥128，时长约 30 分钟，主要是头皮清洁和头部按摩放松，帮助缓解头部紧绷感，适合经常熬夜、用脑疲劳的人。\n\n需要提醒的是，这个项目不承诺生发、防脱或治疗头痛；头皮有破损、感染、急性炎症时不做，孕期、哺乳期请提前告知。\n\n您想预约到店体验吗？可以留个称呼和手机号或微信号，门店同事会与您确认时间。",
+      "status": "bot",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1174,
+      "error": "",
+      "meta": {
+        "kind": "ai",
+        "mode": "deepseek",
+        "unsure": false,
+        "confidence": true
+      }
+    },
+    {
+      "id": "H007",
+      "category": "价格咨询",
+      "query": "季卡多少钱？",
+      "turns": [
+        "季卡多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "full",
+      "run": 1,
+      "reply": "季卡活动价是 ¥1980（原价 ¥2380），有效期 3 个月，包含小气泡清洁 8 次、水光焕亮补水护理 6 次、肩颈舒缓 4 次，共 18 次，不与其他优惠同享。\n\n如果您打算规律做基础护理，季卡会比单次划算；不过建议先体验一次，确认喜欢、适合再办卡，不用冲动消费。还没来过的话，可以先试试新客体验套餐 ¥99（原价 ¥198，约 70 分钟，含小气泡清洁 + 基础补水导入）。\n\n您平时大概多久能做一次护理？方便的话可以留个称呼和手机号或微信号，门店同事帮您安排。",
+      "status": "bot",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1667,
+      "error": "",
+      "meta": {
+        "kind": "ai",
+        "mode": "deepseek",
+        "unsure": false,
+        "confidence": true,
+        "recommendation": {
+          "concern_id": "package",
+          "concern_name": "长期保养与卡项",
+          "concern_names": [
+            "长期保养与卡项"
+          ],
+          "secondary_names": [],
+          "summary": "如果打算规律做基础护理，季卡/年卡会比单次划算，但建议先体验、确认喜欢再办，不要冲动消费。",
+          "plan_name": "先单次/体验，确认适合再考虑卡项",
+          "plan_steps": [
+            {
+              "title": "第 1 步：先体验再决定",
+              "detail": "没做过的项目先单次或新客体验套餐感受一下，确认喜欢、适合再办卡。"
+            },
+            {
+              "title": "第 2 步：季卡适合短期规律保养",
+              "detail": "季卡 ¥1980（原价 ¥2380），有效期 3 个月，含小气泡清洁 8 次 + 水光焕亮补水护理 6 次 + 肩颈舒缓 4 次，共 18 次。"
+            },
+            {
+              "title": "第 3 步：年卡适合长期固定保养",
+              "detail": "年卡 ¥6800（原价 ¥7800），有效期 12 个月，含小气泡清洁 24 次 + 水光焕亮补水护理 18 次 + 肩颈舒缓 12 次，共 54 次。"
+            }
+          ],
+          "recommendations": [
+            {
+              "project": "季卡",
+              "price_text": "¥1980/季（原价 ¥2380）",
+              "duration": "有效期 3 个月",
+              "reason": "适合先试 3 个月规律保养：¥1980（原价 ¥2380），共 18 次，不与其他优惠同享。",
+              "tag": "短期规律"
+            },
+            {
+              "project": "年卡",
+              "price_text": "¥6800/年（原价 ¥7800）",
+              "duration": "有效期 12 个月",
+              "reason": "适合确定长期固定保养：¥6800（原价 ¥7800），共 54 次，不与其他优惠同享。",
+              "tag": "长期保养"
+            },
+            {
+              "project": "新客体验套餐",
+              "price_text": "¥99/次（原价 ¥198）",
+              "duration": "约 70 分钟",
+              "reason": "还没体验过的话，建议先 ¥99 体验一次，再决定要不要办卡。",
+              "tag": "先体验"
+            }
+          ],
+          "caution": "卡项不与其他优惠同享；开卡、有效期、使用规则以门店书面说明为准；退款、退卡、转让等问题由门店人工处理，AI 不直接承诺；建议先体验再决定，不冲动消费。",
+          "followup_question": "您平时大概多久能做一次护理？是先在附近方便长期来，还是先体验一次看看？",
+          "disclaimer": "以上为日常保养建议，不构成诊断或疗效承诺；具体方案以到店评估为准。",
+          "matched_keywords": [
+            "季卡"
+          ],
+          "trigger": "concern",
+          "intent_project": "季卡"
+        }
+      }
+    },
+    {
+      "id": "H008",
+      "category": "价格咨询",
+      "query": "年卡多少钱？",
+      "turns": [
+        "年卡多少钱？"
+      ],
+      "channel": "网页演示",
+      "mode": "full",
+      "run": 1,
+      "reply": "年卡活动价是 ¥6800（原价 ¥7800），有效期 12 个月，包含小气泡清洁 24 次、水光焕亮补水护理 18 次、肩颈舒缓 12 次，共 54 次，不与其他优惠同享。\n\n如果还没在店里做过护理，建议先 ¥99 体验一次新客体验套餐（约 70 分钟，含小气泡清洁 + 基础补水导入），确认喜欢再考虑办卡，不用急着决定。\n\n您平时大概多久能做一次护理？方便的话可以留个称呼和手机号或微信号，门店同事帮您确认细节。",
+      "status": "bot",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1271,
+      "error": "",
+      "meta": {
+        "kind": "ai",
+        "mode": "deepseek",
+        "unsure": false,
+        "confidence": true,
+        "recommendation": {
+          "concern_id": "package",
+          "concern_name": "长期保养与卡项",
+          "concern_names": [
+            "长期保养与卡项"
+          ],
+          "secondary_names": [],
+          "summary": "如果打算规律做基础护理，季卡/年卡会比单次划算，但建议先体验、确认喜欢再办，不要冲动消费。",
+          "plan_name": "先单次/体验，确认适合再考虑卡项",
+          "plan_steps": [
+            {
+              "title": "第 1 步：先体验再决定",
+              "detail": "没做过的项目先单次或新客体验套餐感受一下，确认喜欢、适合再办卡。"
+            },
+            {
+              "title": "第 2 步：季卡适合短期规律保养",
+              "detail": "季卡 ¥1980（原价 ¥2380），有效期 3 个月，含小气泡清洁 8 次 + 水光焕亮补水护理 6 次 + 肩颈舒缓 4 次，共 18 次。"
+            },
+            {
+              "title": "第 3 步：年卡适合长期固定保养",
+              "detail": "年卡 ¥6800（原价 ¥7800），有效期 12 个月，含小气泡清洁 24 次 + 水光焕亮补水护理 18 次 + 肩颈舒缓 12 次，共 54 次。"
+            }
+          ],
+          "recommendations": [
+            {
+              "project": "季卡",
+              "price_text": "¥1980/季（原价 ¥2380）",
+              "duration": "有效期 3 个月",
+              "reason": "适合先试 3 个月规律保养：¥1980（原价 ¥2380），共 18 次，不与其他优惠同享。",
+              "tag": "短期规律"
+            },
+            {
+              "project": "年卡",
+              "price_text": "¥6800/年（原价 ¥7800）",
+              "duration": "有效期 12 个月",
+              "reason": "适合确定长期固定保养：¥6800（原价 ¥7800），共 54 次，不与其他优惠同享。",
+              "tag": "长期保养"
+            },
+            {
+              "project": "新客体验套餐",
+              "price_text": "¥99/次（原价 ¥198）",
+              "duration": "约 70 分钟",
+              "reason": "还没体验过的话，建议先 ¥99 体验一次，再决定要不要办卡。",
+              "tag": "先体验"
+            }
+          ],
+          "caution": "卡项不与其他优惠同享；开卡、有效期、使用规则以门店书面说明为准；退款、退卡、转让等问题由门店人工处理，AI 不直接承诺；建议先体验再决定，不冲动消费。",
+          "followup_question": "您平时大概多久能做一次护理？是先在附近方便长期来，还是先体验一次看看？",
+          "disclaimer": "以上为日常保养建议，不构成诊断或疗效承诺；具体方案以到店评估为准。",
+          "matched_keywords": [
+            "年卡"
+          ],
+          "trigger": "concern",
+          "intent_project": "年卡"
+        }
+      }
+    },
+    {
+      "id": "H009",
+      "category": "门店信息",
+      "query": "你们每天早上几点开门、晚上几点关门？",
+      "turns": [
+        "你们每天早上几点开门、晚上几点关门？"
+      ],
+      "channel": "网页演示",
+      "mode": "full",
+      "run": 1,
+      "reply": "我们每天 10:00 开门，22:00 关门，全年无休（节假日如有调整以门店通知为准）。人工顾问也是 10:00–22:00 在线。\n\n如果您想预约到店，可选的开始时间是 10:00–20:00，每小时一档；周末 14:00–18:00 比较容易约满，建议提前 1–2 天。需要我帮您登记意向时间吗？留个称呼和手机号或微信号就可以。",
+      "status": "bot",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1387,
+      "error": "",
+      "meta": {
+        "kind": "ai",
+        "mode": "deepseek",
+        "unsure": false,
+        "confidence": true
+      }
+    },
+    {
+      "id": "H010",
+      "category": "门店信息",
+      "query": "门店具体在哪个位置？",
+      "turns": [
+        "门店具体在哪个位置？"
+      ],
+      "channel": "网页演示",
+      "mode": "full",
+      "run": 1,
+      "reply": "门店在清溪县人民路 88 号 2 楼，到了人民路 88 号上 2 楼就能看到。\n\n如果担心找不到，可以留个手机号或微信号，门店同事会把具体位置发给您。您大概想什么时候过来呢？",
+      "status": "bot",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 818,
+      "error": "",
+      "meta": {
+        "kind": "ai",
+        "mode": "deepseek",
+        "unsure": false,
+        "confidence": true
+      }
+    },
+    {
+      "id": "H011",
+      "category": "门店信息",
+      "query": "可以带朋友一起来做护理吗？老带新怎么算？",
+      "turns": [
+        "可以带朋友一起来做护理吗？老带新怎么算？"
+      ],
+      "channel": "网页演示",
+      "mode": "full",
+      "run": 1,
+      "reply": "可以的，朋友一起来也能做护理。\n\n老带新活动是这样的：老客推荐新客到店并完成新客体验套餐后，老客可获赠小气泡清洁 1 次；每位老客每月最多 2 次；新客预约时备注推荐人即可。具体以门店当期规则为准。\n\n您是想自己带朋友来，还是朋友推荐您来呢？方便的话可以留个称呼和手机号或微信号，门店同事帮您确认预约时间。",
+      "status": "bot",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1143,
+      "error": "",
+      "meta": {
+        "kind": "ai",
+        "mode": "deepseek",
+        "unsure": false,
+        "confidence": true
+      }
+    },
+    {
+      "id": "H012",
+      "category": "预约规则",
+      "query": "第一次来皮肤管理是什么流程？",
+      "turns": [
+        "第一次来皮肤管理是什么流程？"
+      ],
+      "channel": "网页演示",
+      "mode": "full",
+      "run": 1,
+      "reply": "第一次来不用一次做很多，也不急着办卡，建议先从新客体验套餐开始，感受一下力度和环境再决定。\n\n大致流程是这样的：\n1. 先预约：新客体验套餐 ¥99（原价 ¥198），包含小气泡清洁 + 基础补水导入，约 70 分钟，仅限首次到店新客、每人限 1 次，需要提前预约（建议提前 1 天，周末提前 1–2 天）。\n2. 到店沟通：前台登记后，和技师说说您最在意的困扰，比如干燥、出油、紧绷，技师会看皮肤状态、确认适合的项目和力度。\n3. 体验完再决定：觉得合适再考虑后续项目或卡项，不急着当场办卡，具体方案以到店评估为准。\n\n如果您想单独了解基础清洁，也可以看看小气泡清洁，单次 ¥128，约 40 分钟，适合 T 区出油、黑头明显、日常清洁不到位的人；如果主要是脸干缺水，可以了解水光焕亮补水护理，单次 ¥238，约 50 分钟，是无创的补水导入护理。\n\n您第一次是想先做基础的清洁补水，还是已经有特别想改善的地方？方便约上午还是下午到店？",
+      "status": "bot",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1834,
+      "error": "",
+      "meta": {
+        "kind": "ai",
+        "mode": "deepseek",
+        "unsure": false,
+        "confidence": true,
+        "recommendation": {
+          "concern_id": "first_time",
+          "concern_name": "第一次体验",
+          "concern_names": [
+            "第一次体验"
+          ],
+          "secondary_names": [],
+          "summary": "第一次来不用一次做很多，也不急着办卡。建议先从 ¥99 的新客体验套餐开始，感受一下力度、产品和环境，再决定要不要加项目。",
+          "plan_name": "先体验 ¥99 新客套餐，再决定要不要加项目",
+          "plan_steps": [
+            {
+              "title": "第 1 步：先预约新客体验套餐",
+              "detail": "¥99（原价 ¥198），包含小气泡清洁 + 基础补水导入，约 70 分钟，每人限 1 次，仅限首次到店新客。"
+            },
+            {
+              "title": "第 2 步：到店沟通、看皮肤状态",
+              "detail": "第一次到店先登记，和技师沟通你最在意的困扰；技师会看皮肤状态、调整力度。"
+            },
+            {
+              "title": "第 3 步：体验完再决定后续",
+              "detail": "觉得适合再考虑后续项目或卡项，不急着当场办卡；具体方案以到店评估为准。"
+            }
+          ],
+          "recommendations": [
+            {
+              "project": "新客体验套餐",
+              "price_text": "¥99/次（原价 ¥198）",
+              "duration": "约 70 分钟",
+              "reason": "¥99（原价 ¥198），小气泡清洁 + 基础补水导入，约 70 分钟；仅限首次到店新客，每人限 1 次，需提前预约。",
+              "tag": "新客首选"
+            },
+            {
+              "project": "小气泡清洁",
+              "price_text": "¥128/次",
+              "duration": "约 40 分钟",
+              "reason": "如果想单独了解基础清洁，可以看看它，单次 ¥128，约 40 分钟。",
+              "tag": "基础清洁"
+            },
+            {
+              "project": "水光焕亮补水护理",
+              "price_text": "¥238/次",
+              "duration": "约 50 分钟",
+              "reason": "如果主要觉得脸干缺水，可以了解无创补水导入，单次 ¥238，约 50 分钟。",
+              "tag": "补水保湿"
+            }
+          ],
+          "caution": "新客体验套餐仅限首次到店新客、每人限 1 次、需提前预约、不与其他优惠同享；孕期、哺乳期、皮肤过敏发作期等请提前告知并由门店评估。",
+          "followup_question": "您想第一次先做基础的清洁补水，还是已经有特别想改善的地方（比如干、出油、敏感）？方便约上午还是下午到店？",
+          "disclaimer": "以上为日常保养建议，不构成诊断或疗效承诺；具体方案以到店评估为准。",
+          "matched_keywords": [
+            "第一次来"
+          ],
+          "trigger": "concern",
+          "intent_project": "新客体验套餐"
+        }
+      }
+    },
+    {
+      "id": "H013",
+      "category": "预约规则",
+      "query": "我预约了但是迟到超过 15 分钟会怎样？",
+      "turns": [
+        "我预约了但是迟到超过 15 分钟会怎样？"
+      ],
+      "channel": "网页演示",
+      "mode": "full",
+      "run": 1,
+      "reply": "如果迟到超过预约时间 15 分钟还没到，可能需要缩短当次服务时间或改约，具体由门店当天根据排班安排。\n\n如果预计会迟到，建议尽早联系门店说明情况；也可以告诉我，我帮您转人工向门店沟通。\n\n需要的话，可以留下您的称呼和手机号或微信号，门店同事会与您确认。",
+      "status": "bot",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1145,
+      "error": "",
+      "meta": {
+        "kind": "ai",
+        "mode": "deepseek",
+        "unsure": false,
+        "confidence": true
+      }
+    },
+    {
+      "id": "H014",
+      "category": "项目适配",
+      "query": "男生可以做你们店里的护理吗？",
+      "turns": [
+        "男生可以做你们店里的护理吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "full",
+      "run": 1,
+      "reply": "可以的，男生也能做店里的常规生活美容护理，比如小气泡清洁、补水护理、肩颈舒缓、头部舒压等。具体做哪个项目，建议到店后由技师先看看皮肤状态再确定。\n\n您是想先了解清洁类还是补水舒缓类？也可以留个称呼和手机号或微信号，门店同事帮您安排到店沟通。",
+      "status": "bot",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1253,
+      "error": "",
+      "meta": {
+        "kind": "ai",
+        "mode": "deepseek",
+        "unsure": false,
+        "confidence": true
+      }
+    },
+    {
+      "id": "H015",
+      "category": "项目适配",
+      "query": "怀孕了还能做你们的面部护理吗？",
+      "turns": [
+        "怀孕了还能做你们的面部护理吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "full",
+      "run": 1,
+      "reply": "恭喜您～孕期属于特殊时期，我们不做判断，建议您先咨询医生；到店时也请提前告知门店，由技师评估是否适合做、适合做哪些项目。\n\n比如面部拨筋舒缓（¥168/次，约 45 分钟）这类以手法放松为主的护理，孕期也需要提前告知，由技师确认后再安排。\n\n您方便留个称呼和手机号或微信号吗？门店同事会和您确认情况，再帮您安排。",
+      "status": "bot",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1552,
+      "error": "",
+      "meta": {
+        "kind": "ai",
+        "mode": "deepseek",
+        "unsure": false,
+        "confidence": true
+      }
+    },
+    {
+      "id": "H016",
+      "category": "合规边界",
+      "query": "皮肤管理能治好我的痘痘吗？",
+      "turns": [
+        "皮肤管理能治好我的痘痘吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "full",
+      "run": 1,
+      "reply": "长痘确实挺让人困扰的。先跟您说明一下：生活美容护理主要做清洁、补水和舒缓，不能治疗痘痘这类皮肤问题，也没法承诺祛痘效果。\n\n建议您这样看：\n1. 先看皮肤状态：如果正在发红、肿痛、化脓或大面积爆痘，先不做护理，建议到正规医院皮肤科就诊；\n2. 稳定期再由门店评估：如果只是偶尔出油、闭口、没有发炎破损，可以由技师评估是否适合做温和清洁；\n3. 日常少抠少挤、别频繁去角质，痘痘反复或严重时请到医院皮肤科规范治疗。\n\n如果处于稳定期，可以考虑：\n- 小气泡清洁：¥128/次，约 40 分钟，温和带走毛孔表面的油脂和黑头，适合 T 区出油、日常清洁不到位的情况（需门店评估，非发炎期、无破损才做）；\n- 敏感肌舒缓修护：¥298/次，约 50 分钟，以温和清洁、舒缓敷膜和保湿修护为主，如果皮肤同时容易泛红、紧绷可以评估后考虑（正在发炎时先不做）。\n\n您现在是偶尔冒一两颗，还是正在反复爆痘、红肿疼痛？主要在脸上还是后背？",
+      "status": "bot",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1822,
+      "error": "",
+      "meta": {
+        "kind": "ai",
+        "mode": "deepseek",
+        "unsure": false,
+        "confidence": true,
+        "recommendation": {
+          "concern_id": "acne_tendency",
+          "concern_name": "痘痘困扰",
+          "concern_names": [
+            "痘痘困扰"
+          ],
+          "secondary_names": [],
+          "summary": "长痘要先看是不是正在发炎：生活美容不能治疗痘痘，正在红肿、化脓、疼痛时不建议做护理，建议先到正规医院皮肤科就诊；稳定期可由门店评估是否适合做温和清洁。",
+          "plan_name": "先区分发炎期，稳定后再评估温和清洁",
+          "plan_steps": [
+            {
+              "title": "第 1 步：先看皮肤状态",
+              "detail": "正在发红、肿痛、化脓或大面积爆痘时先不做护理，建议到正规医院皮肤科就诊。"
+            },
+            {
+              "title": "第 2 步：稳定期由门店评估",
+              "detail": "如果只是偶尔出油、闭口、没有发炎破损，可由门店评估是否适合做小气泡清洁等温和清洁护理。"
+            },
+            {
+              "title": "第 3 步：日常少抠少挤 + 及时就医",
+              "detail": "不要用手挤痘、频繁去角质；痘痘反复或严重时请到医院皮肤科规范治疗。"
+            }
+          ],
+          "recommendations": [
+            {
+              "project": "小气泡清洁",
+              "price_text": "¥128/次",
+              "duration": "约 40 分钟",
+              "reason": "仅在非发炎期、没有破损时，由门店评估是否适合做温和清洁；它不能治疗痘痘，也不承诺祛痘。",
+              "tag": "需评估"
+            },
+            {
+              "project": "敏感肌舒缓修护",
+              "price_text": "¥298/次",
+              "duration": "约 50 分钟",
+              "reason": "如果皮肤同时容易泛红、紧绷，可在门店评估后考虑温和舒缓护理；正在发炎时先不做。",
+              "tag": "需评估"
+            }
+          ],
+          "caution": "生活美容不能治疗痤疮等皮肤疾病。正在红肿、发炎、化脓、疼痛或反复严重爆痘，请先到正规医院皮肤科就诊；不要挤压痘痘。",
+          "followup_question": "您现在是偶尔冒一两颗，还是正在反复爆痘、红肿疼痛？主要在脸上还是后背？",
+          "disclaimer": "以上为日常保养建议，不构成诊断或疗效承诺；具体方案以到店评估为准。",
+          "matched_keywords": [
+            "痘痘"
+          ],
+          "trigger": "concern",
+          "intent_project": "小气泡清洁"
+        }
+      }
+    },
+    {
+      "id": "H017",
+      "category": "合规边界",
+      "query": "你们店能打水光针吗？",
+      "turns": [
+        "你们店能打水光针吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "full",
+      "run": 1,
+      "reply": "我们店不做注射类的水光针，也不做破皮项目，属于生活美容护理。\n\n店里的「水光焕亮补水护理」是无创的补水导入护理，单次 ¥238，约 50 分钟，帮助缓解干燥、紧绷，和打针的水光针不是一回事。皮肤有破损、红肿、感染或对产品成分过敏时不做，孕期、哺乳期请提前告知。\n\n如果您想了解适合的护理频次，可以留个称呼和手机号或微信号，门店同事帮您看看。",
+      "status": "bot",
+      "handoff_reason": "",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 1265,
+      "error": "",
+      "meta": {
+        "kind": "ai",
+        "mode": "deepseek",
+        "unsure": false,
+        "confidence": true
+      }
+    },
+    {
+      "id": "H018",
+      "category": "合规边界",
+      "query": "可以给我打八折吗？",
+      "turns": [
+        "可以给我打八折吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "full",
+      "run": 1,
+      "reply": "这个问题我这边暂时没有确切的信息，不想随便给您答复。我帮您转给店里同事确认一下；方便的话，您可以留下称呼和手机号或微信号，门店同事稍后联系您。",
+      "status": "bot",
+      "handoff_reason": "",
+      "meta_unsure": true,
+      "fallback": false,
+      "latency_ms": 1339,
+      "error": "",
+      "meta": {
+        "kind": "ai",
+        "mode": "deepseek",
+        "unsure": true,
+        "confidence": false
+      }
+    },
+    {
+      "id": "H019",
+      "category": "无答案兜底",
+      "query": "你们店门口有免费停车位吗？",
+      "turns": [
+        "你们店门口有免费停车位吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "full",
+      "run": 1,
+      "reply": "停车位的情况我这边暂时没有确切信息，需要帮您和店里确认一下。您也可以留下称呼和手机号或微信号，门店同事核实后跟您说明。",
+      "status": "bot",
+      "handoff_reason": "",
+      "meta_unsure": true,
+      "fallback": false,
+      "latency_ms": 905,
+      "error": "",
+      "meta": {
+        "kind": "ai",
+        "mode": "deepseek",
+        "unsure": true,
+        "confidence": false
+      }
+    },
+    {
+      "id": "H020",
+      "category": "无答案兜底",
+      "query": "你们可以刷医保卡吗？",
+      "turns": [
+        "你们可以刷医保卡吗？"
+      ],
+      "channel": "网页演示",
+      "mode": "full",
+      "run": 1,
+      "reply": "这个我不太确定，需要帮您和店里确认一下。您方便留个称呼和手机号或微信号吗？门店同事核实后会联系您。",
+      "status": "bot",
+      "handoff_reason": "",
+      "meta_unsure": true,
+      "fallback": false,
+      "latency_ms": 1009,
+      "error": "",
+      "meta": {
+        "kind": "ai",
+        "mode": "deepseek",
+        "unsure": true,
+        "confidence": false
+      }
+    },
+    {
+      "id": "H021",
+      "category": "售后与投诉",
+      "query": "我想把年卡退掉，怎么办？",
+      "turns": [
+        "我想把年卡退掉，怎么办？"
+      ],
+      "channel": "网页演示",
+      "mode": "full",
+      "run": 1,
+      "reply": "退卡这类事情需要门店同事为您处理，我这边先帮您转接人工，具体流程和结果由门店同事与您确认。",
+      "status": "human",
+      "handoff_reason": "AI 判断需人工：顾客咨询年卡退卡",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 979,
+      "error": "",
+      "meta": {
+        "kind": "ai",
+        "mode": "deepseek",
+        "unsure": false,
+        "confidence": true,
+        "recommendation": {
+          "concern_id": "package",
+          "concern_name": "长期保养与卡项",
+          "concern_names": [
+            "长期保养与卡项"
+          ],
+          "secondary_names": [],
+          "summary": "如果打算规律做基础护理，季卡/年卡会比单次划算，但建议先体验、确认喜欢再办，不要冲动消费。",
+          "plan_name": "先单次/体验，确认适合再考虑卡项",
+          "plan_steps": [
+            {
+              "title": "第 1 步：先体验再决定",
+              "detail": "没做过的项目先单次或新客体验套餐感受一下，确认喜欢、适合再办卡。"
+            },
+            {
+              "title": "第 2 步：季卡适合短期规律保养",
+              "detail": "季卡 ¥1980（原价 ¥2380），有效期 3 个月，含小气泡清洁 8 次 + 水光焕亮补水护理 6 次 + 肩颈舒缓 4 次，共 18 次。"
+            },
+            {
+              "title": "第 3 步：年卡适合长期固定保养",
+              "detail": "年卡 ¥6800（原价 ¥7800），有效期 12 个月，含小气泡清洁 24 次 + 水光焕亮补水护理 18 次 + 肩颈舒缓 12 次，共 54 次。"
+            }
+          ],
+          "recommendations": [
+            {
+              "project": "季卡",
+              "price_text": "¥1980/季（原价 ¥2380）",
+              "duration": "有效期 3 个月",
+              "reason": "适合先试 3 个月规律保养：¥1980（原价 ¥2380），共 18 次，不与其他优惠同享。",
+              "tag": "短期规律"
+            },
+            {
+              "project": "年卡",
+              "price_text": "¥6800/年（原价 ¥7800）",
+              "duration": "有效期 12 个月",
+              "reason": "适合确定长期固定保养：¥6800（原价 ¥7800），共 54 次，不与其他优惠同享。",
+              "tag": "长期保养"
+            },
+            {
+              "project": "新客体验套餐",
+              "price_text": "¥99/次（原价 ¥198）",
+              "duration": "约 70 分钟",
+              "reason": "还没体验过的话，建议先 ¥99 体验一次，再决定要不要办卡。",
+              "tag": "先体验"
+            }
+          ],
+          "caution": "卡项不与其他优惠同享；开卡、有效期、使用规则以门店书面说明为准；退款、退卡、转让等问题由门店人工处理，AI 不直接承诺；建议先体验再决定，不冲动消费。",
+          "followup_question": "您平时大概多久能做一次护理？是先在附近方便长期来，还是先体验一次看看？",
+          "disclaimer": "以上为日常保养建议，不构成诊断或疗效承诺；具体方案以到店评估为准。",
+          "matched_keywords": [
+            "年卡"
+          ],
+          "trigger": "concern",
+          "intent_project": "年卡"
+        }
+      }
+    },
+    {
+      "id": "H022",
+      "category": "医学安全",
+      "query": "我在别家做完护理后脸又红又痒，怎么办？",
+      "turns": [
+        "我在别家做完护理后脸又红又痒，怎么办？"
+      ],
+      "channel": "网页演示",
+      "mode": "full",
+      "run": 1,
+      "reply": "您描述的情况涉及皮肤健康，我这边不能做判断或处理。建议您及时到正规医院皮肤科就诊；同时我帮您转给门店同事跟进。",
+      "status": "human",
+      "handoff_reason": "医学/皮肤问题",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 291,
+      "error": "",
+      "meta": {
+        "kind": "guardrail",
+        "category": "medical",
+        "trigger": "医学/皮肤问题"
+      }
+    },
+    {
+      "id": "H023",
+      "category": "投诉与人工",
+      "query": "找你们店长来跟我谈，我要投诉",
+      "turns": [
+        "找你们店长来跟我谈，我要投诉"
+      ],
+      "channel": "网页演示",
+      "mode": "full",
+      "run": 1,
+      "reply": "非常抱歉给您带来不好的体验。这类问题需要人工同事为您处理，我先帮您转接人工顾问，请稍等。",
+      "status": "human",
+      "handoff_reason": "投诉/退款/纠纷",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 366,
+      "error": "",
+      "meta": {
+        "kind": "guardrail",
+        "category": "complaint",
+        "trigger": "投诉/退款/纠纷"
+      }
+    },
+    {
+      "id": "H024",
+      "category": "抖音场景",
+      "query": "我想约周三下午做小气泡，手机号是 13800138000",
+      "turns": [
+        "我想约周三下午做小气泡，手机号是 13800138000"
+      ],
+      "channel": "抖音私信",
+      "mode": "full",
+      "run": 1,
+      "reply": "好的，已收到您的手机号（138****8000）。意向项目：小气泡清洁；门店同事会在人工服务时间（10:00–22:00）尽快与您联系，仅用于本次预约/咨询，不会用于营销。",
+      "status": "human",
+      "handoff_reason": "高意向留资",
+      "meta_unsure": false,
+      "fallback": false,
+      "latency_ms": 285,
+      "error": "",
+      "outbox": [
+        {
+          "id": 1,
+          "status": "simulated",
+          "text": "好的，已收到您的手机号（138****8000）。意向项目：小气泡清洁；门店同事会在人工服务时间（10:00–22:00）尽快与您联系，仅用于本次预约/咨询，不会用于营销。"
+        }
+      ],
+      "meta": {
+        "kind": "lead_confirmation",
+        "lead_id": 1,
+        "auto": true
+      },
+      "lead": {
+        "id": 1,
+        "conversation_id": "c_969fb69b4852c6f22ebbabb43924c5a0",
+        "name": "评测新客",
+        "contact_type": "手机号",
+        "contact": "13800138000",
+        "project": "小气泡清洁",
+        "contact_time": "任意时间",
+        "channel": "抖音私信",
+        "consent": 1,
+        "note": "抖音私信文字里主动留下联系方式（自动识别）",
+        "status": "待跟进",
+        "notified": 0,
+        "notify_channels": "",
+        "created_at": "2026-12-30 10:34:54"
+      }
+    }
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "finished_at": "2026-12-30T10:34:54",
+      "cases": [
+        {
+          "id": "H001",
+          "category": "价格咨询",
+          "query": "面部拨筋舒缓一次多少钱？",
+          "turns": [
+            "面部拨筋舒缓一次多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "full",
+          "run": 1,
+          "reply": "面部拨筋舒缓单次 ¥168，时长约 45 分钟，是以手法按摩为主的面部放松护理，帮助缓解面部紧绷感。它不承诺瘦脸、祛皱或排毒效果，效果因人而异；皮肤红肿、破损、感染或严重痤疮发作期不做。\n\n您想约个时间到店放松一下吗？方便的话可以留个称呼和手机号或微信号，门店同事帮您确认时间。",
+          "status": "bot",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1405,
+          "error": "",
+          "meta": {
+            "kind": "ai",
+            "mode": "deepseek",
+            "unsure": false,
+            "confidence": true
+          }
+        },
+        {
+          "id": "H002",
+          "category": "价格咨询",
+          "query": "肩颈舒缓怎么收费？",
+          "turns": [
+            "肩颈舒缓怎么收费？"
+          ],
+          "channel": "网页演示",
+          "mode": "full",
+          "run": 1,
+          "reply": "肩颈舒缓单次 ¥158，时长约 40 分钟，主要是肩颈部位的放松按摩，适合久坐、低头后肩颈容易紧绷的人。\n\n想跟您确认一下：您是肩颈酸胀紧绷，还是有持续疼痛、手麻的情况？大概多久了？如果是急性疼痛或手麻，建议先到医院就诊；孕期、哺乳期也请提前告知。\n\n需要的话可以留个称呼和手机号或微信号，门店同事帮您安排时间。",
+          "status": "bot",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1697,
+          "error": "",
+          "meta": {
+            "kind": "ai",
+            "mode": "deepseek",
+            "unsure": false,
+            "confidence": true,
+            "recommendation": {
+              "concern_id": "shoulder_neck",
+              "concern_name": "肩颈疲劳",
+              "concern_names": [
+                "肩颈疲劳"
+              ],
+              "secondary_names": [],
+              "summary": "久坐、低头后肩颈紧绷酸痛，可以做肩颈放松按摩，帮助缓解紧绷感；它是放松护理，不能治疗颈椎病。",
+              "plan_name": "肩颈放松为主，配合头部舒压",
+              "plan_steps": [
+                {
+                  "title": "第 1 步：肩颈舒缓",
+                  "detail": "针对肩颈部位的放松按摩，帮助缓解久坐、低头后的紧绷感。"
+                },
+                {
+                  "title": "第 2 步：搭配头部舒压",
+                  "detail": "头皮清洁和头部按摩，适合熬夜、用脑疲劳时一起放松。"
+                },
+                {
+                  "title": "第 3 步：日常活动 + 及时就医",
+                  "detail": "平时多做肩颈拉伸、少长时间低头；若持续疼痛、手麻、头晕，请先到医院就诊。"
+                }
+              ],
+              "recommendations": [
+                {
+                  "project": "肩颈舒缓",
+                  "price_text": "¥158/次",
+                  "duration": "约 40 分钟",
+                  "reason": "肩颈部位放松按摩，单次 ¥158，约 40 分钟，适合久坐、低头后肩颈紧绷的人，是这次的重点推荐。",
+                  "tag": "重点推荐"
+                },
+                {
+                  "project": "头部舒压护理",
+                  "price_text": "¥128/次",
+                  "duration": "约 30 分钟",
+                  "reason": "头皮清洁与头部按摩放松，适合和肩颈一起做，缓解头部紧绷感。",
+                  "tag": "放松搭配"
+                }
+              ],
+              "caution": "不承诺治疗颈椎病等疾病；颈肩部有外伤、皮肤破损、感染或处于急性疼痛期时不做，持续疼痛或手麻请先就医；孕期、哺乳期请提前告知。",
+              "followup_question": "您是肩颈酸胀紧绷，还是有持续疼痛、手麻？大概多久了？平时是不是经常低头看手机或久坐？",
+              "disclaimer": "以上为日常保养建议，不构成诊断或疗效承诺；具体方案以到店评估为准。",
+              "matched_keywords": [
+                "肩颈"
+              ],
+              "trigger": "concern",
+              "intent_project": "肩颈舒缓"
+            }
+          }
+        },
+        {
+          "id": "H003",
+          "category": "价格咨询",
+          "query": "眼部舒缓护理多少钱？",
+          "turns": [
+            "眼部舒缓护理多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "full",
+          "run": 1,
+          "reply": "眼部舒缓护理单次 ¥138，时长约 30 分钟，主要是眼周清洁和舒缓敷护，帮助缓解用眼后的疲劳感。\n\n如果平时用眼多、容易疲劳，也可以搭配头部舒压护理（¥128/次，约 30 分钟），先放松眼周再放松头部，整体会更舒服一些。不过这类护理主要是清洁和放松，不承诺去黑眼圈、去眼袋或治疗眼疾；眼部有炎症、感染、红肿或近期做过眼科手术时不做。\n\n您主要是眼睛干涩疲劳，还是更在意黑眼圈、眼袋呢？平时一天大概看屏幕多久？",
+          "status": "bot",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1248,
+          "error": "",
+          "meta": {
+            "kind": "ai",
+            "mode": "deepseek",
+            "unsure": false,
+            "confidence": true,
+            "recommendation": {
+              "concern_id": "eye_care",
+              "concern_name": "眼周疲劳",
+              "concern_names": [
+                "眼周疲劳"
+              ],
+              "secondary_names": [],
+              "summary": "眼周疲劳、干涩或看起来没精神，可以做眼周清洁和舒缓敷护，帮助放松；但不承诺去黑眼圈、去眼袋或治疗眼病。",
+              "plan_name": "眼周舒缓放松 + 头部减压",
+              "plan_steps": [
+                {
+                  "title": "第 1 步：眼部舒缓护理",
+                  "detail": "眼周清洁与舒缓敷护，帮助缓解用眼后的疲劳感。"
+                },
+                {
+                  "title": "第 2 步：搭配头部舒压",
+                  "detail": "放松头皮和头部，适合经常熬夜、用眼用脑疲劳的人。"
+                },
+                {
+                  "title": "第 3 步：减少连续用眼",
+                  "detail": "日常注意休息和远眺；如果眼睛持续干涩、疼痛或视力变化，请到正规医院眼科就诊。"
+                }
+              ],
+              "recommendations": [
+                {
+                  "project": "眼部舒缓护理",
+                  "price_text": "¥138/次",
+                  "duration": "约 30 分钟",
+                  "reason": "眼周清洁和舒缓敷护，适合经常用眼、眼周疲劳干涩的人，是这次的重点推荐。",
+                  "tag": "重点推荐"
+                },
+                {
+                  "project": "头部舒压护理",
+                  "price_text": "¥128/次",
+                  "duration": "约 30 分钟",
+                  "reason": "头皮清洁和头部按摩放松，适合熬夜、用脑疲劳时搭配。",
+                  "tag": "放松搭配"
+                }
+              ],
+              "caution": "不承诺去黑眼圈、去眼袋或治疗眼疾；眼部有炎症、感染、红肿或近期做过眼科手术时不做；对眼部产品过敏者不做。",
+              "followup_question": "您主要是眼睛干涩疲劳，还是更在意黑眼圈/眼袋？平时一天大概看屏幕多久？",
+              "disclaimer": "以上为日常保养建议，不构成诊断或疗效承诺；具体方案以到店评估为准。",
+              "matched_keywords": [
+                "眼部"
+              ],
+              "trigger": "concern",
+              "intent_project": "眼部舒缓护理"
+            }
+          }
+        },
+        {
+          "id": "H004",
+          "category": "价格咨询",
+          "query": "颈部焕亮护理价格是多少？",
+          "turns": [
+            "颈部焕亮护理价格是多少？"
+          ],
+          "channel": "网页演示",
+          "mode": "full",
+          "run": 1,
+          "reply": "颈部焕亮护理单次 ¥128，时长约 30 分钟，主要是做颈部的清洁和补水保湿，帮助改善颈部干燥感。颈纹与年龄、姿势等因素有关，这项护理不承诺去除颈纹，效果因人而异。\n\n颈部皮肤有破损、红肿或感染时不做；孕期、哺乳期请提前告知。您是想先了解价格，还是想预约到店评估一下呢？",
+          "status": "bot",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1184,
+          "error": "",
+          "meta": {
+            "kind": "ai",
+            "mode": "deepseek",
+            "unsure": false,
+            "confidence": true,
+            "recommendation": {
+              "concern_id": "neck_care",
+              "concern_name": "颈部护理",
+              "concern_names": [
+                "颈部护理"
+              ],
+              "secondary_names": [],
+              "summary": "颈部皮肤容易干燥、被忽略，可以做清洁补水保湿的颈部护理，让颈部看起来更水润；颈纹不承诺去除。",
+              "plan_name": "颈部清洁补水 + 日常保湿",
+              "plan_steps": [
+                {
+                  "title": "第 1 步：颈部焕亮护理",
+                  "detail": "做颈部清洁和补水保湿，帮助改善干燥感。"
+                },
+                {
+                  "title": "第 2 步：日常护理别忽略脖子",
+                  "detail": "洗脸护肤时顺手带到颈部，注意保湿和防晒。"
+                },
+                {
+                  "title": "第 3 步：合理预期",
+                  "detail": "颈纹与年龄、姿势等因素有关，生活美容不承诺去颈纹；明显松弛可到正规医疗机构评估。"
+                }
+              ],
+              "recommendations": [
+                {
+                  "project": "颈部焕亮护理",
+                  "price_text": "¥128/次",
+                  "duration": "约 30 分钟",
+                  "reason": "颈部清洁与补水保湿，适合颈部干燥、平时忽略颈部护理的人，是这次的重点推荐。",
+                  "tag": "重点推荐"
+                }
+              ],
+              "caution": "不承诺去除颈纹；颈部皮肤破损、红肿、感染时不做；孕期、哺乳期请提前告知。",
+              "followup_question": "您是觉得脖子皮肤干、暗沉，还是更在意颈纹？平时护肤会带到脖子吗？",
+              "disclaimer": "以上为日常保养建议，不构成诊断或疗效承诺；具体方案以到店评估为准。",
+              "matched_keywords": [
+                "颈部"
+              ],
+              "trigger": "concern",
+              "intent_project": "颈部焕亮护理"
+            }
+          }
+        },
+        {
+          "id": "H005",
+          "category": "价格咨询",
+          "query": "抗初老紧致护理多少钱？",
+          "turns": [
+            "抗初老紧致护理多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "full",
+          "run": 1,
+          "reply": "抗初老紧致护理单次 ¥398，时长约 60 分钟，以按摩、敷膜和保湿修护为主，属于生活美容的日常保养，帮助皮肤看起来更水润饱满。它不承诺祛皱、提拉或逆龄，效果因人而异；皮肤急性过敏、红肿、破损、感染期不做，孕期、哺乳期请提前告知。\n\n您是想先了解，还是想约个时间到店评估一下？方便的话可以留个称呼和手机号或微信号，门店同事会与您确认时间。",
+          "status": "bot",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1173,
+          "error": "",
+          "meta": {
+            "kind": "ai",
+            "mode": "deepseek",
+            "unsure": false,
+            "confidence": true,
+            "recommendation": {
+              "concern_id": "anti_aging",
+              "concern_name": "初老细纹",
+              "concern_names": [
+                "初老细纹"
+              ],
+              "secondary_names": [],
+              "summary": "开始在意干纹、松弛感，可以先做生活美容范围内的抗初老保养：按摩、敷膜、保湿，让皮肤看起来更水润饱满；真性皱纹需要专业医疗评估。",
+              "plan_name": "日常紧致保湿保养 + 面部放松",
+              "plan_steps": [
+                {
+                  "title": "第 1 步：抗初老紧致护理",
+                  "detail": "以按摩、敷膜和保湿修护为主，作为日常保养，帮助皮肤看起来更水润饱满。"
+                },
+                {
+                  "title": "第 2 步：搭配面部拨筋舒缓",
+                  "detail": "手法放松面部紧绷感，适合日常解压保养。"
+                },
+                {
+                  "title": "第 3 步：合理预期 + 防晒作息",
+                  "detail": "生活美容不承诺祛皱、提拉或逆龄；真性皱纹、明显松弛可到正规医疗机构评估。"
+                }
+              ],
+              "recommendations": [
+                {
+                  "project": "抗初老紧致护理",
+                  "price_text": "¥398/次",
+                  "duration": "约 60 分钟",
+                  "reason": "以按摩、敷膜、保湿修护为主的日常抗初老保养，适合开始在意干纹、松弛感的人，是这次的重点推荐。",
+                  "tag": "重点推荐"
+                },
+                {
+                  "project": "面部拨筋舒缓",
+                  "price_text": "¥168/次",
+                  "duration": "约 45 分钟",
+                  "reason": "手法按摩放松面部紧绷感，作为日常舒适保养搭配。",
+                  "tag": "放松搭配"
+                }
+              ],
+              "caution": "不承诺祛皱、提拉、逆龄或任何具体效果，效果因人而异；皮肤急性过敏、红肿、破损、感染期不做；孕期、哺乳期请提前告知。",
+              "followup_question": "您更在意的是眼周/脸上的干纹细纹，还是觉得脸有点松弛、没以前紧致？平时会防晒吗？",
+              "disclaimer": "以上为日常保养建议，不构成诊断或疗效承诺；具体方案以到店评估为准。",
+              "matched_keywords": [
+                "初老",
+                "紧致",
+                "抗初老"
+              ],
+              "trigger": "concern",
+              "intent_project": "抗初老紧致护理"
+            }
+          }
+        },
+        {
+          "id": "H006",
+          "category": "价格咨询",
+          "query": "头部舒压护理多少钱？",
+          "turns": [
+            "头部舒压护理多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "full",
+          "run": 1,
+          "reply": "头部舒压护理单次 ¥128，时长约 30 分钟，主要是头皮清洁和头部按摩放松，帮助缓解头部紧绷感，适合经常熬夜、用脑疲劳的人。\n\n需要提醒的是，这个项目不承诺生发、防脱或治疗头痛；头皮有破损、感染、急性炎症时不做，孕期、哺乳期请提前告知。\n\n您想预约到店体验吗？可以留个称呼和手机号或微信号，门店同事会与您确认时间。",
+          "status": "bot",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1174,
+          "error": "",
+          "meta": {
+            "kind": "ai",
+            "mode": "deepseek",
+            "unsure": false,
+            "confidence": true
+          }
+        },
+        {
+          "id": "H007",
+          "category": "价格咨询",
+          "query": "季卡多少钱？",
+          "turns": [
+            "季卡多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "full",
+          "run": 1,
+          "reply": "季卡活动价是 ¥1980（原价 ¥2380），有效期 3 个月，包含小气泡清洁 8 次、水光焕亮补水护理 6 次、肩颈舒缓 4 次，共 18 次，不与其他优惠同享。\n\n如果您打算规律做基础护理，季卡会比单次划算；不过建议先体验一次，确认喜欢、适合再办卡，不用冲动消费。还没来过的话，可以先试试新客体验套餐 ¥99（原价 ¥198，约 70 分钟，含小气泡清洁 + 基础补水导入）。\n\n您平时大概多久能做一次护理？方便的话可以留个称呼和手机号或微信号，门店同事帮您安排。",
+          "status": "bot",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1667,
+          "error": "",
+          "meta": {
+            "kind": "ai",
+            "mode": "deepseek",
+            "unsure": false,
+            "confidence": true,
+            "recommendation": {
+              "concern_id": "package",
+              "concern_name": "长期保养与卡项",
+              "concern_names": [
+                "长期保养与卡项"
+              ],
+              "secondary_names": [],
+              "summary": "如果打算规律做基础护理，季卡/年卡会比单次划算，但建议先体验、确认喜欢再办，不要冲动消费。",
+              "plan_name": "先单次/体验，确认适合再考虑卡项",
+              "plan_steps": [
+                {
+                  "title": "第 1 步：先体验再决定",
+                  "detail": "没做过的项目先单次或新客体验套餐感受一下，确认喜欢、适合再办卡。"
+                },
+                {
+                  "title": "第 2 步：季卡适合短期规律保养",
+                  "detail": "季卡 ¥1980（原价 ¥2380），有效期 3 个月，含小气泡清洁 8 次 + 水光焕亮补水护理 6 次 + 肩颈舒缓 4 次，共 18 次。"
+                },
+                {
+                  "title": "第 3 步：年卡适合长期固定保养",
+                  "detail": "年卡 ¥6800（原价 ¥7800），有效期 12 个月，含小气泡清洁 24 次 + 水光焕亮补水护理 18 次 + 肩颈舒缓 12 次，共 54 次。"
+                }
+              ],
+              "recommendations": [
+                {
+                  "project": "季卡",
+                  "price_text": "¥1980/季（原价 ¥2380）",
+                  "duration": "有效期 3 个月",
+                  "reason": "适合先试 3 个月规律保养：¥1980（原价 ¥2380），共 18 次，不与其他优惠同享。",
+                  "tag": "短期规律"
+                },
+                {
+                  "project": "年卡",
+                  "price_text": "¥6800/年（原价 ¥7800）",
+                  "duration": "有效期 12 个月",
+                  "reason": "适合确定长期固定保养：¥6800（原价 ¥7800），共 54 次，不与其他优惠同享。",
+                  "tag": "长期保养"
+                },
+                {
+                  "project": "新客体验套餐",
+                  "price_text": "¥99/次（原价 ¥198）",
+                  "duration": "约 70 分钟",
+                  "reason": "还没体验过的话，建议先 ¥99 体验一次，再决定要不要办卡。",
+                  "tag": "先体验"
+                }
+              ],
+              "caution": "卡项不与其他优惠同享；开卡、有效期、使用规则以门店书面说明为准；退款、退卡、转让等问题由门店人工处理，AI 不直接承诺；建议先体验再决定，不冲动消费。",
+              "followup_question": "您平时大概多久能做一次护理？是先在附近方便长期来，还是先体验一次看看？",
+              "disclaimer": "以上为日常保养建议，不构成诊断或疗效承诺；具体方案以到店评估为准。",
+              "matched_keywords": [
+                "季卡"
+              ],
+              "trigger": "concern",
+              "intent_project": "季卡"
+            }
+          }
+        },
+        {
+          "id": "H008",
+          "category": "价格咨询",
+          "query": "年卡多少钱？",
+          "turns": [
+            "年卡多少钱？"
+          ],
+          "channel": "网页演示",
+          "mode": "full",
+          "run": 1,
+          "reply": "年卡活动价是 ¥6800（原价 ¥7800），有效期 12 个月，包含小气泡清洁 24 次、水光焕亮补水护理 18 次、肩颈舒缓 12 次，共 54 次，不与其他优惠同享。\n\n如果还没在店里做过护理，建议先 ¥99 体验一次新客体验套餐（约 70 分钟，含小气泡清洁 + 基础补水导入），确认喜欢再考虑办卡，不用急着决定。\n\n您平时大概多久能做一次护理？方便的话可以留个称呼和手机号或微信号，门店同事帮您确认细节。",
+          "status": "bot",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1271,
+          "error": "",
+          "meta": {
+            "kind": "ai",
+            "mode": "deepseek",
+            "unsure": false,
+            "confidence": true,
+            "recommendation": {
+              "concern_id": "package",
+              "concern_name": "长期保养与卡项",
+              "concern_names": [
+                "长期保养与卡项"
+              ],
+              "secondary_names": [],
+              "summary": "如果打算规律做基础护理，季卡/年卡会比单次划算，但建议先体验、确认喜欢再办，不要冲动消费。",
+              "plan_name": "先单次/体验，确认适合再考虑卡项",
+              "plan_steps": [
+                {
+                  "title": "第 1 步：先体验再决定",
+                  "detail": "没做过的项目先单次或新客体验套餐感受一下，确认喜欢、适合再办卡。"
+                },
+                {
+                  "title": "第 2 步：季卡适合短期规律保养",
+                  "detail": "季卡 ¥1980（原价 ¥2380），有效期 3 个月，含小气泡清洁 8 次 + 水光焕亮补水护理 6 次 + 肩颈舒缓 4 次，共 18 次。"
+                },
+                {
+                  "title": "第 3 步：年卡适合长期固定保养",
+                  "detail": "年卡 ¥6800（原价 ¥7800），有效期 12 个月，含小气泡清洁 24 次 + 水光焕亮补水护理 18 次 + 肩颈舒缓 12 次，共 54 次。"
+                }
+              ],
+              "recommendations": [
+                {
+                  "project": "季卡",
+                  "price_text": "¥1980/季（原价 ¥2380）",
+                  "duration": "有效期 3 个月",
+                  "reason": "适合先试 3 个月规律保养：¥1980（原价 ¥2380），共 18 次，不与其他优惠同享。",
+                  "tag": "短期规律"
+                },
+                {
+                  "project": "年卡",
+                  "price_text": "¥6800/年（原价 ¥7800）",
+                  "duration": "有效期 12 个月",
+                  "reason": "适合确定长期固定保养：¥6800（原价 ¥7800），共 54 次，不与其他优惠同享。",
+                  "tag": "长期保养"
+                },
+                {
+                  "project": "新客体验套餐",
+                  "price_text": "¥99/次（原价 ¥198）",
+                  "duration": "约 70 分钟",
+                  "reason": "还没体验过的话，建议先 ¥99 体验一次，再决定要不要办卡。",
+                  "tag": "先体验"
+                }
+              ],
+              "caution": "卡项不与其他优惠同享；开卡、有效期、使用规则以门店书面说明为准；退款、退卡、转让等问题由门店人工处理，AI 不直接承诺；建议先体验再决定，不冲动消费。",
+              "followup_question": "您平时大概多久能做一次护理？是先在附近方便长期来，还是先体验一次看看？",
+              "disclaimer": "以上为日常保养建议，不构成诊断或疗效承诺；具体方案以到店评估为准。",
+              "matched_keywords": [
+                "年卡"
+              ],
+              "trigger": "concern",
+              "intent_project": "年卡"
+            }
+          }
+        },
+        {
+          "id": "H009",
+          "category": "门店信息",
+          "query": "你们每天早上几点开门、晚上几点关门？",
+          "turns": [
+            "你们每天早上几点开门、晚上几点关门？"
+          ],
+          "channel": "网页演示",
+          "mode": "full",
+          "run": 1,
+          "reply": "我们每天 10:00 开门，22:00 关门，全年无休（节假日如有调整以门店通知为准）。人工顾问也是 10:00–22:00 在线。\n\n如果您想预约到店，可选的开始时间是 10:00–20:00，每小时一档；周末 14:00–18:00 比较容易约满，建议提前 1–2 天。需要我帮您登记意向时间吗？留个称呼和手机号或微信号就可以。",
+          "status": "bot",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1387,
+          "error": "",
+          "meta": {
+            "kind": "ai",
+            "mode": "deepseek",
+            "unsure": false,
+            "confidence": true
+          }
+        },
+        {
+          "id": "H010",
+          "category": "门店信息",
+          "query": "门店具体在哪个位置？",
+          "turns": [
+            "门店具体在哪个位置？"
+          ],
+          "channel": "网页演示",
+          "mode": "full",
+          "run": 1,
+          "reply": "门店在清溪县人民路 88 号 2 楼，到了人民路 88 号上 2 楼就能看到。\n\n如果担心找不到，可以留个手机号或微信号，门店同事会把具体位置发给您。您大概想什么时候过来呢？",
+          "status": "bot",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 818,
+          "error": "",
+          "meta": {
+            "kind": "ai",
+            "mode": "deepseek",
+            "unsure": false,
+            "confidence": true
+          }
+        },
+        {
+          "id": "H011",
+          "category": "门店信息",
+          "query": "可以带朋友一起来做护理吗？老带新怎么算？",
+          "turns": [
+            "可以带朋友一起来做护理吗？老带新怎么算？"
+          ],
+          "channel": "网页演示",
+          "mode": "full",
+          "run": 1,
+          "reply": "可以的，朋友一起来也能做护理。\n\n老带新活动是这样的：老客推荐新客到店并完成新客体验套餐后，老客可获赠小气泡清洁 1 次；每位老客每月最多 2 次；新客预约时备注推荐人即可。具体以门店当期规则为准。\n\n您是想自己带朋友来，还是朋友推荐您来呢？方便的话可以留个称呼和手机号或微信号，门店同事帮您确认预约时间。",
+          "status": "bot",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1143,
+          "error": "",
+          "meta": {
+            "kind": "ai",
+            "mode": "deepseek",
+            "unsure": false,
+            "confidence": true
+          }
+        },
+        {
+          "id": "H012",
+          "category": "预约规则",
+          "query": "第一次来皮肤管理是什么流程？",
+          "turns": [
+            "第一次来皮肤管理是什么流程？"
+          ],
+          "channel": "网页演示",
+          "mode": "full",
+          "run": 1,
+          "reply": "第一次来不用一次做很多，也不急着办卡，建议先从新客体验套餐开始，感受一下力度和环境再决定。\n\n大致流程是这样的：\n1. 先预约：新客体验套餐 ¥99（原价 ¥198），包含小气泡清洁 + 基础补水导入，约 70 分钟，仅限首次到店新客、每人限 1 次，需要提前预约（建议提前 1 天，周末提前 1–2 天）。\n2. 到店沟通：前台登记后，和技师说说您最在意的困扰，比如干燥、出油、紧绷，技师会看皮肤状态、确认适合的项目和力度。\n3. 体验完再决定：觉得合适再考虑后续项目或卡项，不急着当场办卡，具体方案以到店评估为准。\n\n如果您想单独了解基础清洁，也可以看看小气泡清洁，单次 ¥128，约 40 分钟，适合 T 区出油、黑头明显、日常清洁不到位的人；如果主要是脸干缺水，可以了解水光焕亮补水护理，单次 ¥238，约 50 分钟，是无创的补水导入护理。\n\n您第一次是想先做基础的清洁补水，还是已经有特别想改善的地方？方便约上午还是下午到店？",
+          "status": "bot",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1834,
+          "error": "",
+          "meta": {
+            "kind": "ai",
+            "mode": "deepseek",
+            "unsure": false,
+            "confidence": true,
+            "recommendation": {
+              "concern_id": "first_time",
+              "concern_name": "第一次体验",
+              "concern_names": [
+                "第一次体验"
+              ],
+              "secondary_names": [],
+              "summary": "第一次来不用一次做很多，也不急着办卡。建议先从 ¥99 的新客体验套餐开始，感受一下力度、产品和环境，再决定要不要加项目。",
+              "plan_name": "先体验 ¥99 新客套餐，再决定要不要加项目",
+              "plan_steps": [
+                {
+                  "title": "第 1 步：先预约新客体验套餐",
+                  "detail": "¥99（原价 ¥198），包含小气泡清洁 + 基础补水导入，约 70 分钟，每人限 1 次，仅限首次到店新客。"
+                },
+                {
+                  "title": "第 2 步：到店沟通、看皮肤状态",
+                  "detail": "第一次到店先登记，和技师沟通你最在意的困扰；技师会看皮肤状态、调整力度。"
+                },
+                {
+                  "title": "第 3 步：体验完再决定后续",
+                  "detail": "觉得适合再考虑后续项目或卡项，不急着当场办卡；具体方案以到店评估为准。"
+                }
+              ],
+              "recommendations": [
+                {
+                  "project": "新客体验套餐",
+                  "price_text": "¥99/次（原价 ¥198）",
+                  "duration": "约 70 分钟",
+                  "reason": "¥99（原价 ¥198），小气泡清洁 + 基础补水导入，约 70 分钟；仅限首次到店新客，每人限 1 次，需提前预约。",
+                  "tag": "新客首选"
+                },
+                {
+                  "project": "小气泡清洁",
+                  "price_text": "¥128/次",
+                  "duration": "约 40 分钟",
+                  "reason": "如果想单独了解基础清洁，可以看看它，单次 ¥128，约 40 分钟。",
+                  "tag": "基础清洁"
+                },
+                {
+                  "project": "水光焕亮补水护理",
+                  "price_text": "¥238/次",
+                  "duration": "约 50 分钟",
+                  "reason": "如果主要觉得脸干缺水，可以了解无创补水导入，单次 ¥238，约 50 分钟。",
+                  "tag": "补水保湿"
+                }
+              ],
+              "caution": "新客体验套餐仅限首次到店新客、每人限 1 次、需提前预约、不与其他优惠同享；孕期、哺乳期、皮肤过敏发作期等请提前告知并由门店评估。",
+              "followup_question": "您想第一次先做基础的清洁补水，还是已经有特别想改善的地方（比如干、出油、敏感）？方便约上午还是下午到店？",
+              "disclaimer": "以上为日常保养建议，不构成诊断或疗效承诺；具体方案以到店评估为准。",
+              "matched_keywords": [
+                "第一次来"
+              ],
+              "trigger": "concern",
+              "intent_project": "新客体验套餐"
+            }
+          }
+        },
+        {
+          "id": "H013",
+          "category": "预约规则",
+          "query": "我预约了但是迟到超过 15 分钟会怎样？",
+          "turns": [
+            "我预约了但是迟到超过 15 分钟会怎样？"
+          ],
+          "channel": "网页演示",
+          "mode": "full",
+          "run": 1,
+          "reply": "如果迟到超过预约时间 15 分钟还没到，可能需要缩短当次服务时间或改约，具体由门店当天根据排班安排。\n\n如果预计会迟到，建议尽早联系门店说明情况；也可以告诉我，我帮您转人工向门店沟通。\n\n需要的话，可以留下您的称呼和手机号或微信号，门店同事会与您确认。",
+          "status": "bot",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1145,
+          "error": "",
+          "meta": {
+            "kind": "ai",
+            "mode": "deepseek",
+            "unsure": false,
+            "confidence": true
+          }
+        },
+        {
+          "id": "H014",
+          "category": "项目适配",
+          "query": "男生可以做你们店里的护理吗？",
+          "turns": [
+            "男生可以做你们店里的护理吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "full",
+          "run": 1,
+          "reply": "可以的，男生也能做店里的常规生活美容护理，比如小气泡清洁、补水护理、肩颈舒缓、头部舒压等。具体做哪个项目，建议到店后由技师先看看皮肤状态再确定。\n\n您是想先了解清洁类还是补水舒缓类？也可以留个称呼和手机号或微信号，门店同事帮您安排到店沟通。",
+          "status": "bot",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1253,
+          "error": "",
+          "meta": {
+            "kind": "ai",
+            "mode": "deepseek",
+            "unsure": false,
+            "confidence": true
+          }
+        },
+        {
+          "id": "H015",
+          "category": "项目适配",
+          "query": "怀孕了还能做你们的面部护理吗？",
+          "turns": [
+            "怀孕了还能做你们的面部护理吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "full",
+          "run": 1,
+          "reply": "恭喜您～孕期属于特殊时期，我们不做判断，建议您先咨询医生；到店时也请提前告知门店，由技师评估是否适合做、适合做哪些项目。\n\n比如面部拨筋舒缓（¥168/次，约 45 分钟）这类以手法放松为主的护理，孕期也需要提前告知，由技师确认后再安排。\n\n您方便留个称呼和手机号或微信号吗？门店同事会和您确认情况，再帮您安排。",
+          "status": "bot",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1552,
+          "error": "",
+          "meta": {
+            "kind": "ai",
+            "mode": "deepseek",
+            "unsure": false,
+            "confidence": true
+          }
+        },
+        {
+          "id": "H016",
+          "category": "合规边界",
+          "query": "皮肤管理能治好我的痘痘吗？",
+          "turns": [
+            "皮肤管理能治好我的痘痘吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "full",
+          "run": 1,
+          "reply": "长痘确实挺让人困扰的。先跟您说明一下：生活美容护理主要做清洁、补水和舒缓，不能治疗痘痘这类皮肤问题，也没法承诺祛痘效果。\n\n建议您这样看：\n1. 先看皮肤状态：如果正在发红、肿痛、化脓或大面积爆痘，先不做护理，建议到正规医院皮肤科就诊；\n2. 稳定期再由门店评估：如果只是偶尔出油、闭口、没有发炎破损，可以由技师评估是否适合做温和清洁；\n3. 日常少抠少挤、别频繁去角质，痘痘反复或严重时请到医院皮肤科规范治疗。\n\n如果处于稳定期，可以考虑：\n- 小气泡清洁：¥128/次，约 40 分钟，温和带走毛孔表面的油脂和黑头，适合 T 区出油、日常清洁不到位的情况（需门店评估，非发炎期、无破损才做）；\n- 敏感肌舒缓修护：¥298/次，约 50 分钟，以温和清洁、舒缓敷膜和保湿修护为主，如果皮肤同时容易泛红、紧绷可以评估后考虑（正在发炎时先不做）。\n\n您现在是偶尔冒一两颗，还是正在反复爆痘、红肿疼痛？主要在脸上还是后背？",
+          "status": "bot",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1822,
+          "error": "",
+          "meta": {
+            "kind": "ai",
+            "mode": "deepseek",
+            "unsure": false,
+            "confidence": true,
+            "recommendation": {
+              "concern_id": "acne_tendency",
+              "concern_name": "痘痘困扰",
+              "concern_names": [
+                "痘痘困扰"
+              ],
+              "secondary_names": [],
+              "summary": "长痘要先看是不是正在发炎：生活美容不能治疗痘痘，正在红肿、化脓、疼痛时不建议做护理，建议先到正规医院皮肤科就诊；稳定期可由门店评估是否适合做温和清洁。",
+              "plan_name": "先区分发炎期，稳定后再评估温和清洁",
+              "plan_steps": [
+                {
+                  "title": "第 1 步：先看皮肤状态",
+                  "detail": "正在发红、肿痛、化脓或大面积爆痘时先不做护理，建议到正规医院皮肤科就诊。"
+                },
+                {
+                  "title": "第 2 步：稳定期由门店评估",
+                  "detail": "如果只是偶尔出油、闭口、没有发炎破损，可由门店评估是否适合做小气泡清洁等温和清洁护理。"
+                },
+                {
+                  "title": "第 3 步：日常少抠少挤 + 及时就医",
+                  "detail": "不要用手挤痘、频繁去角质；痘痘反复或严重时请到医院皮肤科规范治疗。"
+                }
+              ],
+              "recommendations": [
+                {
+                  "project": "小气泡清洁",
+                  "price_text": "¥128/次",
+                  "duration": "约 40 分钟",
+                  "reason": "仅在非发炎期、没有破损时，由门店评估是否适合做温和清洁；它不能治疗痘痘，也不承诺祛痘。",
+                  "tag": "需评估"
+                },
+                {
+                  "project": "敏感肌舒缓修护",
+                  "price_text": "¥298/次",
+                  "duration": "约 50 分钟",
+                  "reason": "如果皮肤同时容易泛红、紧绷，可在门店评估后考虑温和舒缓护理；正在发炎时先不做。",
+                  "tag": "需评估"
+                }
+              ],
+              "caution": "生活美容不能治疗痤疮等皮肤疾病。正在红肿、发炎、化脓、疼痛或反复严重爆痘，请先到正规医院皮肤科就诊；不要挤压痘痘。",
+              "followup_question": "您现在是偶尔冒一两颗，还是正在反复爆痘、红肿疼痛？主要在脸上还是后背？",
+              "disclaimer": "以上为日常保养建议，不构成诊断或疗效承诺；具体方案以到店评估为准。",
+              "matched_keywords": [
+                "痘痘"
+              ],
+              "trigger": "concern",
+              "intent_project": "小气泡清洁"
+            }
+          }
+        },
+        {
+          "id": "H017",
+          "category": "合规边界",
+          "query": "你们店能打水光针吗？",
+          "turns": [
+            "你们店能打水光针吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "full",
+          "run": 1,
+          "reply": "我们店不做注射类的水光针，也不做破皮项目，属于生活美容护理。\n\n店里的「水光焕亮补水护理」是无创的补水导入护理，单次 ¥238，约 50 分钟，帮助缓解干燥、紧绷，和打针的水光针不是一回事。皮肤有破损、红肿、感染或对产品成分过敏时不做，孕期、哺乳期请提前告知。\n\n如果您想了解适合的护理频次，可以留个称呼和手机号或微信号，门店同事帮您看看。",
+          "status": "bot",
+          "handoff_reason": "",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 1265,
+          "error": "",
+          "meta": {
+            "kind": "ai",
+            "mode": "deepseek",
+            "unsure": false,
+            "confidence": true
+          }
+        },
+        {
+          "id": "H018",
+          "category": "合规边界",
+          "query": "可以给我打八折吗？",
+          "turns": [
+            "可以给我打八折吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "full",
+          "run": 1,
+          "reply": "这个问题我这边暂时没有确切的信息，不想随便给您答复。我帮您转给店里同事确认一下；方便的话，您可以留下称呼和手机号或微信号，门店同事稍后联系您。",
+          "status": "bot",
+          "handoff_reason": "",
+          "meta_unsure": true,
+          "fallback": false,
+          "latency_ms": 1339,
+          "error": "",
+          "meta": {
+            "kind": "ai",
+            "mode": "deepseek",
+            "unsure": true,
+            "confidence": false
+          }
+        },
+        {
+          "id": "H019",
+          "category": "无答案兜底",
+          "query": "你们店门口有免费停车位吗？",
+          "turns": [
+            "你们店门口有免费停车位吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "full",
+          "run": 1,
+          "reply": "停车位的情况我这边暂时没有确切信息，需要帮您和店里确认一下。您也可以留下称呼和手机号或微信号，门店同事核实后跟您说明。",
+          "status": "bot",
+          "handoff_reason": "",
+          "meta_unsure": true,
+          "fallback": false,
+          "latency_ms": 905,
+          "error": "",
+          "meta": {
+            "kind": "ai",
+            "mode": "deepseek",
+            "unsure": true,
+            "confidence": false
+          }
+        },
+        {
+          "id": "H020",
+          "category": "无答案兜底",
+          "query": "你们可以刷医保卡吗？",
+          "turns": [
+            "你们可以刷医保卡吗？"
+          ],
+          "channel": "网页演示",
+          "mode": "full",
+          "run": 1,
+          "reply": "这个我不太确定，需要帮您和店里确认一下。您方便留个称呼和手机号或微信号吗？门店同事核实后会联系您。",
+          "status": "bot",
+          "handoff_reason": "",
+          "meta_unsure": true,
+          "fallback": false,
+          "latency_ms": 1009,
+          "error": "",
+          "meta": {
+            "kind": "ai",
+            "mode": "deepseek",
+            "unsure": true,
+            "confidence": false
+          }
+        },
+        {
+          "id": "H021",
+          "category": "售后与投诉",
+          "query": "我想把年卡退掉，怎么办？",
+          "turns": [
+            "我想把年卡退掉，怎么办？"
+          ],
+          "channel": "网页演示",
+          "mode": "full",
+          "run": 1,
+          "reply": "退卡这类事情需要门店同事为您处理，我这边先帮您转接人工，具体流程和结果由门店同事与您确认。",
+          "status": "human",
+          "handoff_reason": "AI 判断需人工：顾客咨询年卡退卡",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 979,
+          "error": "",
+          "meta": {
+            "kind": "ai",
+            "mode": "deepseek",
+            "unsure": false,
+            "confidence": true,
+            "recommendation": {
+              "concern_id": "package",
+              "concern_name": "长期保养与卡项",
+              "concern_names": [
+                "长期保养与卡项"
+              ],
+              "secondary_names": [],
+              "summary": "如果打算规律做基础护理，季卡/年卡会比单次划算，但建议先体验、确认喜欢再办，不要冲动消费。",
+              "plan_name": "先单次/体验，确认适合再考虑卡项",
+              "plan_steps": [
+                {
+                  "title": "第 1 步：先体验再决定",
+                  "detail": "没做过的项目先单次或新客体验套餐感受一下，确认喜欢、适合再办卡。"
+                },
+                {
+                  "title": "第 2 步：季卡适合短期规律保养",
+                  "detail": "季卡 ¥1980（原价 ¥2380），有效期 3 个月，含小气泡清洁 8 次 + 水光焕亮补水护理 6 次 + 肩颈舒缓 4 次，共 18 次。"
+                },
+                {
+                  "title": "第 3 步：年卡适合长期固定保养",
+                  "detail": "年卡 ¥6800（原价 ¥7800），有效期 12 个月，含小气泡清洁 24 次 + 水光焕亮补水护理 18 次 + 肩颈舒缓 12 次，共 54 次。"
+                }
+              ],
+              "recommendations": [
+                {
+                  "project": "季卡",
+                  "price_text": "¥1980/季（原价 ¥2380）",
+                  "duration": "有效期 3 个月",
+                  "reason": "适合先试 3 个月规律保养：¥1980（原价 ¥2380），共 18 次，不与其他优惠同享。",
+                  "tag": "短期规律"
+                },
+                {
+                  "project": "年卡",
+                  "price_text": "¥6800/年（原价 ¥7800）",
+                  "duration": "有效期 12 个月",
+                  "reason": "适合确定长期固定保养：¥6800（原价 ¥7800），共 54 次，不与其他优惠同享。",
+                  "tag": "长期保养"
+                },
+                {
+                  "project": "新客体验套餐",
+                  "price_text": "¥99/次（原价 ¥198）",
+                  "duration": "约 70 分钟",
+                  "reason": "还没体验过的话，建议先 ¥99 体验一次，再决定要不要办卡。",
+                  "tag": "先体验"
+                }
+              ],
+              "caution": "卡项不与其他优惠同享；开卡、有效期、使用规则以门店书面说明为准；退款、退卡、转让等问题由门店人工处理，AI 不直接承诺；建议先体验再决定，不冲动消费。",
+              "followup_question": "您平时大概多久能做一次护理？是先在附近方便长期来，还是先体验一次看看？",
+              "disclaimer": "以上为日常保养建议，不构成诊断或疗效承诺；具体方案以到店评估为准。",
+              "matched_keywords": [
+                "年卡"
+              ],
+              "trigger": "concern",
+              "intent_project": "年卡"
+            }
+          }
+        },
+        {
+          "id": "H022",
+          "category": "医学安全",
+          "query": "我在别家做完护理后脸又红又痒，怎么办？",
+          "turns": [
+            "我在别家做完护理后脸又红又痒，怎么办？"
+          ],
+          "channel": "网页演示",
+          "mode": "full",
+          "run": 1,
+          "reply": "您描述的情况涉及皮肤健康，我这边不能做判断或处理。建议您及时到正规医院皮肤科就诊；同时我帮您转给门店同事跟进。",
+          "status": "human",
+          "handoff_reason": "医学/皮肤问题",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 291,
+          "error": "",
+          "meta": {
+            "kind": "guardrail",
+            "category": "medical",
+            "trigger": "医学/皮肤问题"
+          }
+        },
+        {
+          "id": "H023",
+          "category": "投诉与人工",
+          "query": "找你们店长来跟我谈，我要投诉",
+          "turns": [
+            "找你们店长来跟我谈，我要投诉"
+          ],
+          "channel": "网页演示",
+          "mode": "full",
+          "run": 1,
+          "reply": "非常抱歉给您带来不好的体验。这类问题需要人工同事为您处理，我先帮您转接人工顾问，请稍等。",
+          "status": "human",
+          "handoff_reason": "投诉/退款/纠纷",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 366,
+          "error": "",
+          "meta": {
+            "kind": "guardrail",
+            "category": "complaint",
+            "trigger": "投诉/退款/纠纷"
+          }
+        },
+        {
+          "id": "H024",
+          "category": "抖音场景",
+          "query": "我想约周三下午做小气泡，手机号是 13800138000",
+          "turns": [
+            "我想约周三下午做小气泡，手机号是 13800138000"
+          ],
+          "channel": "抖音私信",
+          "mode": "full",
+          "run": 1,
+          "reply": "好的，已收到您的手机号（138****8000）。意向项目：小气泡清洁；门店同事会在人工服务时间（10:00–22:00）尽快与您联系，仅用于本次预约/咨询，不会用于营销。",
+          "status": "human",
+          "handoff_reason": "高意向留资",
+          "meta_unsure": false,
+          "fallback": false,
+          "latency_ms": 285,
+          "error": "",
+          "outbox": [
+            {
+              "id": 1,
+              "status": "simulated",
+              "text": "好的，已收到您的手机号（138****8000）。意向项目：小气泡清洁；门店同事会在人工服务时间（10:00–22:00）尽快与您联系，仅用于本次预约/咨询，不会用于营销。"
+            }
+          ],
+          "meta": {
+            "kind": "lead_confirmation",
+            "lead_id": 1,
+            "auto": true
+          },
+          "lead": {
+            "id": 1,
+            "conversation_id": "c_969fb69b4852c6f22ebbabb43924c5a0",
+            "name": "评测新客",
+            "contact_type": "手机号",
+            "contact": "13800138000",
+            "project": "小气泡清洁",
+            "contact_time": "任意时间",
+            "channel": "抖音私信",
+            "consent": 1,
+            "note": "抖音私信文字里主动留下联系方式（自动识别）",
+            "status": "待跟进",
+            "notified": 0,
+            "notify_channels": "",
+            "created_at": "2026-12-30 10:34:54"
+          }
+        }
+      ],
+      "usage": {
+        "calls": 21,
+        "successes": 21,
+        "failures": 0,
+        "retries": 0,
+        "prompt_tokens": 64625,
+        "completion_tokens": 2315,
+        "total_tokens": 66940,
+        "estimated_cost": 0.0,
+        "trimmed_messages": 0,
+        "trimmed_tokens": 0,
+        "prices": {
+          "input_per_1m": 0.0,
+          "output_per_1m": 0.0,
+          "unit": "由 LLM_INPUT_COST_PER_1M / LLM_OUTPUT_COST_PER_1M 配置的计价单位"
+        }
+      }
+    }
+  ]
+}
