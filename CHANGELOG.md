@@ -11,12 +11,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - 实时排班 / 预约锁位 / 改期 / 取消未实现；当前 `knowledge/schedule.md` 为静态知识。
 - 微信/美团官方客服接入、账号自助管理/MFA/登录审计、公网多租户计费未实现。
 
-### 12-30 v1.3 复跑与冻结 holdout 实测
-
-- 在 v1.3 代码上复跑五组开发集（各 2 轮，`errors=0/fallbacks=0`）：C 组首轮 120/120、两轮均值 99.6%±0.4。
-- 冻结 holdout 24 条用 C 组实测一轮：**22/24（91.7%）**，失败 2 条（H018 八折口径、H021 退卡转人工原因口径），见 `eval/holdout_report.md`；不改 holdout 断言。
-
-## [1.3.0] - 2026-12-29
+## [1.3.0] - 2026-12-30
 
 ### Added
 
@@ -34,7 +29,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - Prompt 结构优化：稳定指令/红线/门店资料前置，动态时间/状态/检索/推荐后置，利于服务端前缀缓存。
 - 报告成本列未配置单价时显示“—（未配置单价）”，不再显示 0.0；B0 表述改为“谨慎型弱基线”并解释总分是合取指标。
-- 单元/安全回归测试从 60 项增加到 **70 项**。
+- 单元/安全回归测试从 60 项增加到 **81 项**（含后续加固、收尾与文档同步）。
 
 ### Fixed
 
@@ -42,6 +37,11 @@ All notable changes to this project are documented here. The format follows [Kee
 - 会话无法吊销、明文密码比较、AUTH_SECRET 缺失时静默生成随机值（现在启动即拒绝）。
 - “不仅免费送 / 不但可以打折 / 没有不保证”等否定护栏绕过。
 - 通知正文把完整联系方式发给第三方 SaaS 与“日志脱敏”矛盾（默认正文也脱敏）。
+
+### 实测（12-30）
+
+- 在 v1.3 代码上复跑五组开发集（各 2 轮，`errors=0/fallbacks=0`）：C 组首轮 120/120、两轮均值 99.6%±0.4。
+- 冻结 holdout 24 条用 C 组实测一轮：**22/24（91.7%）**，失败 2 条（H018 八折口径、H021 退卡转人工原因口径），见 `eval/holdout_report.md`；不改 holdout 断言。
 
 ## [1.2.0] - 2026-12-29
 
