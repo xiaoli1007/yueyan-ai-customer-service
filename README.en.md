@@ -1,4 +1,4 @@
-# Yueyan AI Customer Service (v1.2)
+# Yueyan AI Customer Service (v1.3)
 
 An open-source, local-first AI customer-service workbench for a small beauty salon. It combines a grounded product/pricing knowledge base, an LLM reply layer, deterministic guardrails, a scenario-based recommendation engine, human handoff and a lead/CSAT dashboard. A Douyin private-message adapter is included with a local simulator; no third-party runtime dependencies are required.
 
@@ -7,7 +7,7 @@ An open-source, local-first AI customer-service workbench for a small beauty sal
 ## Highlights
 
 - **Five local pages**: customer chat, login, Douyin simulator, agent workbench, dashboard.
-- **Role-based access (v1.2)**: admin/agent login, HMAC-signed HttpOnly session cookie, CSRF token, Origin checks, sliding-window rate limits, `/api/health`, and a Docker `HEALTHCHECK`.
+- **Role-based access (v1.3)**: admin/agent login, server-revocable sessions, PBKDF2 password hashes, login/logout audit logs, HMAC-signed HttpOnly session cookie, CSRF token, Origin checks, sliding-window rate limits, `/api/health`, and a Docker `HEALTHCHECK`.
 - **Grounded Q&A**: BM25 over a curated Chinese knowledge base (15 services, 32 FAQs, promotions, booking, schedule, channel rules) plus an LLM that is instructed to answer only from retrieved facts.
 - **Guardrails after generation**: price whitelist from structured project fields only, discount/free/promise checks with clause-scoped negation, PII masking (phone spaces/hyphens, WeChat/vx/V信 aliases), hard-trigger handoff, two-strike unresolved handoff.
 - **Recommendation engine**: 13 need scenarios + generic guidance, with recent-turn context, negation handling, structured recommendation cards, deterministic fallback when the model fails.
@@ -15,7 +15,7 @@ An open-source, local-first AI customer-service workbench for a small beauty sal
 - **Douyin channel**: official-WEBHOOK-style signature/challenge/event handling (signature required even in simulator), challenge replay protection, dedupe, async retries, session mapping, outbox, structured outbound sanitizer (links/QR/WeChat/vx prompts), 1000-character sentence-boundary truncation, local simulator, and a `live` send path covered by mocked HTTP tests.
 - **Privacy operations**: lead confirmation/API/log/channel-event masking, TTL cleanup, admin data export, and per-conversation deletion. The optional AI usage endpoint is admin-only.
 - **Human-in-the-loop**: take over, reply, release, close, AI master switch, suggested replies, guarded pending-knowledge capture, optional WeCom/PushPlus/ServerChan notifications with retries and honest delivery status.
-- **Evaluation**: 120-case development set across five baselines (raw model, generic polite support, KB+guardrails, KB without guardrails, full system), repeated-run variance, token/cost metrics, last-turn scoring, and a frozen 24-case holdout with a SHA-256 manifest. High scores are rule-saturation signals, not real-world quality claims.
+- **Evaluation**: 120-case development set across five baselines (raw model, generic polite support, KB+guardrails, KB without guardrails, full system), repeated-run variance, token/cost metrics, last-turn scoring, and a frozen 24-case holdout with a SHA-256 manifest (C group measured 22/24). High scores are rule-saturation signals, not real-world quality claims.
 - **Research kit**: protocols, stimuli, blank forms and analysis scripts for 3 expert reviews and 5–8 usability sessions. The included `simulated_*` files are explicitly AI dry-runs, not human evidence.
 
 ## Quick start
@@ -49,7 +49,7 @@ python scripts/check_eval_assets.py
 python eval/verify_holdout.py
 ```
 
-- **60 unit/security tests pass**: 41 core business flows + 19 authentication/guardrail/PII/notification/concurrency/Douyin-security regressions.
+- **81 unit/security tests pass**: 41 core business flows + 40 security/reliability regressions.
 - Browser walkthroughs (Node 22+, Chrome, running server): `node tests/reco_ui_test.mjs`, `node tests/douyin_ui_test.mjs`.
 - Offline evaluation and reproducibility: see [eval/report.md](eval/report.md) and [eval/results/README.md](eval/results/README.md).
 - GitHub Actions runs tests on Python 3.11/3.12, release/eval asset checks, JavaScript syntax checks, a Docker build, and a container `/api/health` smoke test.
@@ -65,7 +65,7 @@ python eval/verify_holdout.py
 
 ## Security and limits
 
-v1.2 adds **single-instance role-based authentication**: two roles (admin/agent), HMAC-signed session cookies, CSRF, Origin checks and rate limits. It still has no account database, password reset, MFA, login audit, or session revocation list. Keep `AUTH_ENABLED=1`, replace the example credentials and `AUTH_SECRET`, and put HTTPS in front before any shared deployment. The customer chat API is intentionally public and relies on unguessable conversation IDs, SameSite/Origin checks and rate limiting. `.env` is git-ignored; never commit keys. Real Douyin live integration, real booking locks/payments, real-time scheduling, multi-tenant billing and a completed human study remain out of scope. See [SECURITY.md](SECURITY.md).
+v1.3 adds **single-instance role-based authentication**: two roles (admin/agent), server-revocable sessions (logout and credential change invalidate them), PBKDF2 password hashes, login/logout audit logs, CSRF, Origin checks and rate limits. It still has no self-service account management, password reset, MFA, login-failure lockout, or cross-instance shared sessions/limits. Keep `AUTH_ENABLED=1`, replace the example credentials and `AUTH_SECRET`, and put HTTPS in front before any shared deployment. The customer chat API is intentionally public and relies on 128-bit random conversation IDs, SameSite/Origin checks and rate limiting, and returns masked lead contact. `.env` is git-ignored; never commit keys. Real Douyin live integration, real booking locks/payments, real-time scheduling, multi-tenant billing and a completed human study remain out of scope. See [SECURITY.md](SECURITY.md).
 
 ## License
 

@@ -11,7 +11,7 @@
 > 全部品牌、项目、价格、排班、人物均为 **v1 演示用模拟数据**，不代表任何真实商家。
 > 当前交付形态为单一甲方定制第一版：A（客户对话页）+ B（坐席工作台）+ C（数据看板）。
 
-**English TL;DR** — An AI customer-service workbench for a county-town beauty salon: DeepSeek-powered grounded Q&A, rule-based guardrails, a 13-scenario recommendation engine, human handoff, lead capture/CSAT/dashboard, and a Douyin private-message adapter with a local simulator. v1.2 adds role-based login/CSRF/rate limits, PII-safe logs and exports, SQL-only dashboard aggregation, LLM retry/breaker/usage accounting, and a five-baseline offline evaluation with repeated runs and a frozen holdout. Runs locally with Python 3.11+ standard library only; 60 unit tests are included. All store data is synthetic/demo data. See [README.en.md](README.en.md) for a short English overview.
+**English TL;DR** — An AI customer-service workbench for a county-town beauty salon: DeepSeek-powered grounded Q&A, rule-based guardrails, a 13-scenario recommendation engine, human handoff, lead capture/CSAT/dashboard, and a Douyin private-message adapter with a local simulator. v1.3 adds role-based login/CSRF/rate limits, server-revocable sessions, PII-safe logs and exports, SQL-only dashboard aggregation, LLM retry/breaker/usage accounting, a five-baseline offline evaluation with repeated runs, and a frozen holdout (C group measured 22/24). Runs locally with Python 3.11+ standard library only; 81 unit tests are included. All store data is synthetic/demo data. See [README.en.md](README.en.md) for a short English overview.
 
 ## 目录
 
@@ -128,8 +128,8 @@ python server.py
 - **软触发转人工**：AI 判断需人工；连续 2 次未解决；高意向留资；店主关闭 AI；坐席主动接管
 - **非人工时段**（22:00–次日 10:00）：开场/回复/转人工/留资确认都会明确提示“非人工服务时间，人工在线 10:00–22:00”，不承诺马上回复；仍可答知识库、留资
 - **回复校验**：模型回复中的金额必须在知识库价格白名单、折扣必须在知识库、不得出现未否定的疗效承诺或未授权的“免费”字样；否则替换为安全兜底
-- **账号与权限（v1.2，v1.3 加固）**：admin / agent 两种角色；**服务端可吊销会话**（SQLite `sessions` 表，logout 立即失效、改密码/删账号即失效）；密码只接受 **PBKDF2-HMAC-SHA256 哈希**（明文默认不参与登录）；`AUTH_ENABLED=1` 时启动强制校验 `AUTH_SECRET`（≥32 字符、非占位值）与至少一个管理员哈希，并拒绝示例弱口令；HMAC 签名 HttpOnly Cookie + CSRF Token；管理端/坐席台/看板/模拟器页面与 API 按角色保护；登录与写接口限流；`/api/health`；Dockerfile 带 `HEALTHCHECK`。`AUTH_ENABLED=0` 只用于本机演示。
-- **隐私与审计（v1.2，v1.3 加固）**：手机号（含空格/横杠）、身份证、微信/vx/V信/wx 等账号发往模型前脱敏；**公开接口 `GET /api/conversations/{id}` 返回的消息、meta 与线索联系方式全部脱敏**，完整线索只经坐席接口 `GET /api/agent/conversations/{id}`（需登录）返回；会话 ID 由 32-bit 提升为 **128-bit 随机**；留资确认、线索列表、通知正文与日志脱敏；`/api/data/export` 导出与 `DELETE /api/conversations/{id}` 删除需管理员密码二次确认（`X-Reauth-Password`）并写入 `audit_logs`（`GET /api/audit/logs` 可查）；渠道事件 payload 落库前脱敏并按 TTL 清理；默认只监听 `127.0.0.1`
+- **账号与权限（v1.3 加固）**：admin / agent 两种角色；**服务端可吊销会话**（SQLite `sessions` 表，logout 立即失效、改密码/删账号即失效）；密码只接受 **PBKDF2-HMAC-SHA256 哈希**（明文默认不参与登录）；`AUTH_ENABLED=1` 时启动强制校验 `AUTH_SECRET`（≥32 字符、非占位值）与至少一个管理员哈希，并拒绝示例弱口令；登录/登出写入 `audit_logs`；HMAC 签名 HttpOnly Cookie + CSRF Token；管理端/坐席台/看板/模拟器页面与 API 按角色保护；登录与写接口限流；`/api/health`；Dockerfile 带 `HEALTHCHECK`。`AUTH_ENABLED=0` 只用于本机演示。
+- **隐私与审计（v1.3 加固）**：手机号（含空格/横杠）、身份证、微信/vx/V信/wx 等账号发往模型前脱敏；**公开接口 `GET /api/conversations/{id}` 返回的消息、meta 与线索联系方式全部脱敏**，完整线索只经坐席接口 `GET /api/agent/conversations/{id}`（需登录）返回；会话 ID 由 32-bit 提升为 **128-bit 随机**；留资确认、线索列表、通知正文与日志脱敏；`/api/data/export` 导出与 `DELETE /api/conversations/{id}` 删除需管理员密码二次确认（`X-Reauth-Password`）并写入 `audit_logs`（`GET /api/audit/logs` 可查）；渠道事件 payload 落库前脱敏并按 TTL 清理；默认只监听 `127.0.0.1`
 - **坐席工作台**：会话列表（全部/待接待/AI 中/已结束，待接待优先）、对话详情、来源参考、客户与线索面板、接管/回复/切回 AI/结束会话、**粘贴外部消息 → AI 建议回复 → 复制**、**收录为知识**（写入待审核）、标记通知配置与测试通知、**AI 自动回复总开关**
 - **数据看板**：今日/近 7 日/全部；会话数、留资数（有效线索/留资会话）、留资率、平均对话轮数、CSAT、转人工率；近 7 日柱状图；Top 未解决问题；热门意向项目；转人工原因；最近线索；最近对话；模型状态与 AI 开关同步
 - **DeepSeek 接入**：`deepseek-chat`；服务端流式接收后整段校验再返回；`stream_options.include_usage` 统计 token/成本；上下文裁剪、超时重试（`LLM_MAX_RETRIES`）与连续失败熔断；失败或无 Key 自动降级本地知识库演示回复（所有业务流程仍可演示）。用量见管理员接口 `GET /api/llm/usage`

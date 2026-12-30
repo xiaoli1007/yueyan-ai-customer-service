@@ -11,6 +11,11 @@ All notable changes to this project are documented here. The format follows [Kee
 - 实时排班 / 预约锁位 / 改期 / 取消未实现；当前 `knowledge/schedule.md` 为静态知识。
 - 微信/美团官方客服接入、账号自助管理/MFA/登录审计、公网多租户计费未实现。
 
+### 12-30 v1.3 复跑与冻结 holdout 实测
+
+- 在 v1.3 代码上复跑五组开发集（各 2 轮，`errors=0/fallbacks=0`）：C 组首轮 120/120、两轮均值 99.6%±0.4。
+- 冻结 holdout 24 条用 C 组实测一轮：**22/24（91.7%）**，失败 2 条（H018 八折口径、H021 退卡转人工原因口径），见 `eval/holdout_report.md`；不改 holdout 断言。
+
 ## [1.3.0] - 2026-12-29
 
 ### Added

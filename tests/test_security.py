@@ -1,4 +1,4 @@
-"""v1.2 安全/可靠性回归：鉴权、CSRF、护栏、PII 全链路、通知语义、并发接管、抖音验签。"""
+"""v1.3 安全/可靠性回归：鉴权、CSRF、护栏、PII 全链路、通知语义、并发接管、抖音验签。"""
 from __future__ import annotations
 
 import hashlib
