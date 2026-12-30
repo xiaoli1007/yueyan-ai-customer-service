@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### 范围边界（未实现，不计入任何已发布版本）
+
+- 抖音 live 真实联调（access_token 刷新、24 小时会话窗口/条数限制实测、公网回调）未完成；v1.3 仍为官方协议适配层 + simulator + mock HTTP。
+- 通知通道（企业微信群机器人 / PushPlus / Server酱）未用真实账号联调；代码、重试与送达语义已就绪。
+- 实时排班 / 预约锁位 / 改期 / 取消未实现；当前 `knowledge/schedule.md` 为静态知识。
+- 微信/美团官方客服接入、账号自助管理/MFA/登录审计、公网多租户计费未实现。
+
 ## [1.3.0] - 2026-12-29
 
 ### Added

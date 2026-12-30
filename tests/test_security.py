@@ -360,6 +360,33 @@ class TestAuthAPI(unittest.TestCase):
         self.assertIn("data.export", actions)
         self.assertIn("conversation.delete", actions)
 
+    def test_login_logout_are_audited_without_secrets(self):
+        cookie, csrf, _ = self.login("admin", "admin-pass-123456")
+        session_token = ""
+        for pair in cookie.split("; "):
+            if pair.startswith("yueyan_session="):
+                session_token = pair.split("=", 1)[1]
+        self.assertTrue(session_token)
+        status, _, _ = self.request("POST", "/api/auth/logout", {}, headers={"Cookie": cookie, "X-CSRF-Token": csrf})
+        self.assertEqual(status, 200)
+        # 旧会话已吊销，重新登录后读取审计日志
+        cookie2, _csrf2, _ = self.login("admin", "admin-pass-123456")
+        status, logs, _ = self.request("GET", "/api/audit/logs", headers={"Cookie": cookie2})
+        self.assertEqual(status, 200)
+        rows = logs["logs"]
+        actions = [row["action"] for row in rows]
+        self.assertIn("auth.login", actions)
+        self.assertIn("auth.logout", actions)
+        blob = json.dumps(rows, ensure_ascii=False)
+        self.assertNotIn("admin-pass-123456", blob)
+        self.assertNotIn(csrf, blob)
+        self.assertNotIn(session_token, blob)
+        for row in rows:
+            if row["action"] in ("auth.login", "auth.logout"):
+                self.assertEqual(row["ip"], "127.0.0.1")
+                self.assertEqual(row["actor"], "admin")
+                self.assertEqual(row["role"], "admin")
+
     def test_public_state_masks_pii_and_agent_endpoint_requires_login(self):
         st = chat.create_conversation("微信私信")
         cid = st["conversation"]["id"]

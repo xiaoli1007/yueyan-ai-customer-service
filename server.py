@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""悦颜美肌·皮肤管理 AI 智能客服 v1.3 —— 启动入口。
+"""悦颜美肌·皮肤管理 AI 智能客服 —— 启动入口。
 
 用法（在项目目录下）：
     python server.py
@@ -12,7 +12,7 @@ import sys
 
 import argparse
 
-from app import api, auth, chat, config, db, llm, notify
+from app import __version__, api, auth, chat, config, db, llm, notify
 from app.knowledge import KnowledgeBase
 
 
@@ -32,7 +32,7 @@ def _setup_logging() -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="悦颜美肌 AI 智能客服 v1.3")
+    parser = argparse.ArgumentParser(description=f"悦颜美肌 AI 智能客服 v{__version__}")
     parser.add_argument("--host", default=config.HOST, help="监听地址，默认读取 .env 的 HOST")
     parser.add_argument("--port", type=int, default=config.PORT, help="监听端口，默认读取 .env 的 PORT")
     parser.add_argument("--demo", action="store_true", help="强制使用本地演示模式，不调用 DeepSeek")
@@ -71,7 +71,7 @@ def main() -> int:
     base = f"http://{args.host if args.host != '0.0.0.0' else '127.0.0.1'}:{args.port}"
     print("")
     print("  ┌─────────────────────────────────────────────────────────────┐")
-    print("  │        悦颜美肌·皮肤管理  AI 智能客服 v1.3 已启动             │")
+    print(f"  │        悦颜美肌·皮肤管理  AI 智能客服 v{__version__} 已启动             │")
     print("  └─────────────────────────────────────────────────────────────┘")
     print(f"  客户对话页 : {base}/")
     print(f"  坐席工作台 : {base}/agent")

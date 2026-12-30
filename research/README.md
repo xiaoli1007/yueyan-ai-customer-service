@@ -85,6 +85,7 @@
 - 离线评测报告：`../eval/report.md`
 - 作品集案例（整合版）：`../docs/portfolio/case-study.md`
 - 研究优化建议汇总：`../docs/portfolio/research-findings.md`（看完模拟预演后先列的“待真人验证假设”，不是结论）
+- 真人盲评执行方案与 Rubric 模板：`blind_review_plan.md`（**待真人执行**，只含流程/维度/空白表，不含真人分数或原话）
 
 ---
 

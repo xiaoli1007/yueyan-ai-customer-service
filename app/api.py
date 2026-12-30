@@ -1,6 +1,6 @@
 """HTTP 接口层：标准库 ThreadingHTTPServer + 静态资源 + JSON API。
 
-安全边界（v1.2）：
+安全边界：
 - 管理端（坐席台/看板/线索/设置/知识重载/数据导出）按角色鉴权；
 - 客户对话 API 为公开入口，做 Origin 校验与限流；
 - 抖音 Webhook 独立放行（不要求登录 Cookie），但强制验签；
@@ -114,7 +114,7 @@ def _rate_allow(key: str, limit: int) -> bool:
 
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
-    server_version = "YueyanAI/1.2"
+    server_version = f"YueyanAI/{__version__}"
 
     # ---------- 基础响应 ----------
     def log_message(self, fmt, *args):  # noqa: A003 - BaseHTTPRequestHandler 约定
@@ -191,14 +191,19 @@ class Handler(BaseHTTPRequestHandler):
             sess.get("role", ""), sess.get("username", ""), self.headers.get("X-Reauth-Password") or ""
         )
 
-    def _audit(self, sess: dict | None, action: str, target: str = "", detail: str = "") -> None:
+    def _audit_event(self, actor: str, role: str, action: str, target: str = "", detail: str = "") -> None:
         try:
             store.add_audit_log(
-                action=action, actor=(sess or {}).get("username", ""),
-                role=(sess or {}).get("role", ""), target=target, detail=detail, ip=self._client_ip(),
+                action=action, actor=actor, role=role, target=target, detail=detail, ip=self._client_ip(),
             )
         except Exception:  # noqa: BLE001
             _log.exception("audit log write failed action=%s", action)
+
+    def _audit(self, sess: dict | None, action: str, target: str = "", detail: str = "") -> None:
+        self._audit_event(
+            (sess or {}).get("username", ""), (sess or {}).get("role", ""),
+            action, target=target, detail=detail,
+        )
 
     def _origin_ok(self) -> bool:
         origin = (self.headers.get("Origin") or "").strip().rstrip("/")
@@ -409,6 +414,7 @@ class Handler(BaseHTTPRequestHandler):
                 role = auth.login(username, data.get("password", ""))
                 if role is None:
                     return self._error(401, "用户名或密码错误")
+                self._audit_event(username, role, "auth.login", detail="登录成功")
                 token, csrf = auth.create_session(role, username=username)
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -425,6 +431,7 @@ class Handler(BaseHTTPRequestHandler):
                 sess = self._session()
                 if sess:
                     auth.revoke_session(sess.get("jti"))
+                    self._audit(sess, "auth.logout", detail="会话吊销")
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json; charset=utf-8")
                 body = b'{"ok": true}'
