@@ -81,6 +81,10 @@ python server.py
 
 **停止服务**：在运行窗口按 `Ctrl+C`。
 
+### 在线 Demo（Hugging Face Spaces，0 模型费用）
+
+想把项目做成别人点链接就能试用的在线 Demo，可用仓库自带的 `Dockerfile` 部署到 **Hugging Face Spaces**（免费、Docker SDK、演示模式不调用 DeepSeek）。步骤与注意事项见 [`deploy/huggingface-spaces.md`](deploy/huggingface-spaces.md)。
+
 ---
 
 ## 界面截图
