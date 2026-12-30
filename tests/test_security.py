@@ -5,10 +5,14 @@ import hashlib
 import http.client
 import json
 import shutil
+import socket
 import tempfile
 import threading
 import time
+import urllib.error
+import urllib.request
 import unittest
+from unittest import mock
 from pathlib import Path
 
 from app import api, auth, chat, config, db, douyin, guardrails, knowledge, llm, notify, store, utils
@@ -25,8 +29,9 @@ CONFIG_KEYS = (
     "RATE_LIMIT_PER_MINUTE", "LOGIN_RATE_LIMIT_PER_MINUTE",
     "HARD_TRIGGER_ENABLED", "REPLY_VALIDATION_ENABLED", "RECOMMENDATION_ENABLED",
     "LLM_INPUT_COST_PER_1M", "LLM_OUTPUT_COST_PER_1M", "DEEPSEEK_API_KEY",
+    "LLM_MAX_RETRIES", "LLM_BREAKER_FAILURES", "LLM_BREAKER_COOLDOWN_SECONDS", "LLM_TIMEOUT_SECONDS",
     "CHANNEL_EVENT_TTL_DAYS", "DOUYIN_CHALLENGE_TTL_SECONDS",
-    "ALLOWED_ORIGINS",
+    "ALLOWED_ORIGINS", "API_MAX_WORKERS", "COOKIE_SECURE",
 )
 
 
@@ -621,6 +626,184 @@ class TestDouyinSecurity(BaseCase):
         raw, _ = self.signed(self.payload(text="想了解一下项目，最近脸很干", mid="m-nosig"))
         status, _ = douyin.handle_webhook(raw, {}, async_process=False)
         self.assertEqual(status, 401)
+
+
+class TestHttpGuards(BaseCase):
+    def _raw_request(self, path: str, content_length: str) -> str:
+        srv = api.make_server("127.0.0.1", 0)
+        port = srv.server_address[1]
+        thread = threading.Thread(target=srv.serve_forever, daemon=True)
+        thread.start()
+        try:
+            with socket.create_connection(("127.0.0.1", port), timeout=5) as sock:
+                sock.settimeout(5)
+                req = (
+                    f"POST {path} HTTP/1.1\r\nHost: 127.0.0.1\r\n"
+                    f"Content-Length: {content_length}\r\nConnection: close\r\n\r\n"
+                ).encode("latin-1")
+                sock.sendall(req)
+                return sock.recv(4096).decode("latin-1", "replace")
+        finally:
+            srv.shutdown()
+            srv.server_close()
+            thread.join(timeout=3)
+
+    def test_parse_content_length_rejects_negative_and_oversize(self):
+        self.assertEqual(api._parse_content_length(None, 1000), 0)
+        self.assertEqual(api._parse_content_length("", 1000), 0)
+        self.assertEqual(api._parse_content_length("42", 1000), 42)
+        with self.assertRaises(ValueError):
+            api._parse_content_length("-1", 1000)
+        with self.assertRaises(ValueError):
+            api._parse_content_length("abc", 1000)
+        with self.assertRaises(ValueError):
+            api._parse_content_length("2000", 1000)
+
+    def test_negative_content_length_returns_400(self):
+        status_line = self._raw_request("/api/conversations", "-1")
+        self.assertIn(" 400 ", status_line)
+
+    def test_oversize_content_length_returns_400(self):
+        status_line = self._raw_request("/api/conversations", "999999999999")
+        self.assertIn(" 400 ", status_line)
+
+    def test_session_cookie_secure_follows_config_not_header(self):
+        config.COOKIE_SECURE = True
+        for header in api._session_cookie_headers("tok", "csr"):
+            self.assertIn("; Secure", header)
+        config.COOKIE_SECURE = False
+        for header in api._session_cookie_headers("tok", "csr"):
+            self.assertNotIn("; Secure", header)
+
+    def test_worker_slots_reject_when_exhausted(self):
+        srv = api.make_server("127.0.0.1", 0)
+        try:
+            self.assertTrue(hasattr(srv, "_worker_slots"))
+            srv._worker_slots = mock.Mock()
+            srv._worker_slots.acquire = mock.Mock(return_value=False)
+            request = mock.Mock()
+            srv.process_request(request, ("127.0.0.1", 1))
+            request.sendall.assert_called_once()
+            request.shutdown.assert_called_once()
+            request.close.assert_called_once()
+        finally:
+            srv.server_close()
+
+
+class TestLlmReliability(BaseCase):
+    class _FakeResp:
+        def __init__(self, chunks):
+            self._chunks = chunks
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+        def __iter__(self):
+            return iter(self._chunks)
+
+    def setUp(self):
+        super().setUp()
+        config.DEMO_MODE = False
+        config.DEEPSEEK_API_KEY = "unit-test-llm-key"
+        config.LLM_MAX_RETRIES = 2
+        config.LLM_BREAKER_FAILURES = 3
+        config.LLM_BREAKER_COOLDOWN_SECONDS = 60
+        config.LLM_TIMEOUT_SECONDS = 5
+        self._reset_llm_state()
+
+    def _reset_llm_state(self):
+        with llm._usage_lock:
+            for key in ("calls", "successes", "failures", "retries",
+                        "prompt_tokens", "completion_tokens", "total_tokens",
+                        "trimmed_messages", "trimmed_tokens"):
+                llm._usage[key] = 0
+            llm._usage["estimated_cost"] = 0.0
+            llm._breaker["consecutive_failures"] = 0
+            llm._breaker["open_until"] = 0.0
+            llm._breaker["last_trip_at"] = ""
+
+    @staticmethod
+    def _http_error(code: int) -> urllib.error.HTTPError:
+        return urllib.error.HTTPError("http://unit.test", code, "err", {}, None)
+
+    @staticmethod
+    def _sse_resp() -> "_FakeResp":
+        return TestLlmReliability._FakeResp([
+            b'data: {"choices":[{"delta":{"content":"\\u4f60\\u597d"}}]}\n',
+            b'data: [DONE]\n',
+        ])
+
+    def test_429_is_not_retried_and_does_not_trip_breaker(self):
+        with mock.patch.object(urllib.request, "urlopen", side_effect=self._http_error(429)) as uo:
+            for _ in range(3):
+                with self.assertRaises(llm.NonRetryableError):
+                    llm.complete([{"role": "user", "content": "hi"}], temperature=0.0, max_tokens=8)
+        self.assertEqual(uo.call_count, 3)
+        snap = llm.usage_snapshot()
+        self.assertEqual(snap["retries"], 0)
+        self.assertEqual(snap["breaker"]["consecutive_failures"], 0)
+        self.assertEqual(snap["failures"], 3)
+
+    def test_402_is_not_retried(self):
+        with mock.patch.object(urllib.request, "urlopen", side_effect=self._http_error(402)) as uo:
+            with self.assertRaises(llm.NonRetryableError):
+                llm.complete([{"role": "user", "content": "hi"}], temperature=0.0, max_tokens=8)
+        self.assertEqual(uo.call_count, 1)
+        self.assertEqual(llm.usage_snapshot()["retries"], 0)
+
+    def test_500_is_retried_then_succeeds(self):
+        calls = {"n": 0}
+
+        def fake_urlopen(req, timeout=None):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise urllib.error.HTTPError("http://unit.test", 500, "boom", {}, None)
+            return self._sse_resp()
+
+        with mock.patch.object(urllib.request, "urlopen", side_effect=fake_urlopen):
+            out = llm.complete([{"role": "user", "content": "hi"}], temperature=0.0, max_tokens=8)
+        self.assertEqual(out, "你好")
+        self.assertEqual(calls["n"], 2)
+        snap = llm.usage_snapshot()
+        self.assertEqual(snap["retries"], 1)
+        self.assertEqual(snap["successes"], 1)
+        self.assertEqual(snap["breaker"]["consecutive_failures"], 0)
+
+    def test_network_error_is_retried_then_succeeds(self):
+        calls = {"n": 0}
+
+        def fake_urlopen(req, timeout=None):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise urllib.error.URLError("network down")
+            return self._sse_resp()
+
+        with mock.patch.object(urllib.request, "urlopen", side_effect=fake_urlopen):
+            out = llm.complete([{"role": "user", "content": "hi"}], temperature=0.0, max_tokens=8)
+        self.assertEqual(out, "你好")
+        self.assertEqual(calls["n"], 2)
+        self.assertEqual(llm.usage_snapshot()["retries"], 1)
+
+
+class TestPromptPriceInjection(unittest.TestCase):
+    def test_suggest_prompt_uses_kb_new_guest_price(self):
+        kb = knowledge.KnowledgeBase()
+        search = {"confident": False, "chunks": []}
+        prompt = chat._build_suggest_prompt("抖音私信", search, False, kb)
+        self.assertIn("新客体验套餐 ¥99", prompt)
+        self.assertNotIn("新客体验套餐 ¥199", prompt)
+
+        kb.projects_by_name["新客体验套餐"]["price"] = 199
+        kb.projects_by_name["新客体验套餐"]["original_price"] = 299
+        kb.projects_by_name["新客体验套餐"]["duration"] = "约 80 分钟"
+        prompt2 = chat._build_suggest_prompt("抖音私信", search, False, kb)
+        self.assertIn("新客体验套餐 ¥199", prompt2)
+        self.assertIn("原价 ¥299", prompt2)
+        self.assertIn("80 分钟", prompt2)
+        self.assertNotIn("新客体验套餐 ¥99", prompt2)
 
 
 if __name__ == "__main__":

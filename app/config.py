@@ -85,6 +85,10 @@ SESSION_TTL_SECONDS = _env_int("SESSION_TTL_SECONDS", 8 * 3600)
 ALLOWED_ORIGINS = [o.strip().rstrip("/") for o in _env("ALLOWED_ORIGINS").split(",") if o.strip()]
 RATE_LIMIT_PER_MINUTE = _env_int("RATE_LIMIT_PER_MINUTE", 300)
 LOGIN_RATE_LIMIT_PER_MINUTE = _env_int("LOGIN_RATE_LIMIT_PER_MINUTE", 12)
+# 并发请求线程上限：超出时直接拒绝连接（避免 ThreadingHTTPServer 每请求一线程被耗尽）。
+API_MAX_WORKERS = _env_int("API_MAX_WORKERS", 64)
+# 会话 Cookie 的 Secure 属性不再信任客户端 X-Forwarded-Proto；默认安全，仅本地 http 演示可设 0。
+COOKIE_SECURE = _env_bool("COOKIE_SECURE", True)
 
 # ---------- DeepSeek ----------
 DEEPSEEK_API_KEY = _env("DEEPSEEK_API_KEY")

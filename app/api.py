@@ -12,6 +12,7 @@ import json
 import logging
 import mimetypes
 import re
+import socket
 import threading
 import time
 from collections import defaultdict, deque
@@ -49,6 +50,33 @@ _RATE_BUCKETS: dict[str, deque[float]] = defaultdict(deque)
 _RATE_MAX_BUCKETS = 4096
 _RATE_SWEEP_SECONDS = 60.0
 _rate_last_sweep = 0.0
+_READ_JSON_MAX = 64 * 1024
+_WEBHOOK_MAX = 256 * 1024
+
+
+def _parse_content_length(value: str | None, max_bytes: int) -> int:
+    """解析 Content-Length；负数/非法/超限一律抛 ValueError，避免 rfile.read(-1) 挂起线程。"""
+    if value in (None, ""):
+        return 0
+    try:
+        length = int(value)
+    except (TypeError, ValueError):
+        raise ValueError("Content-Length 不是合法整数")
+    if length < 0:
+        raise ValueError("Content-Length 不能为负数")
+    if length > max_bytes:
+        raise ValueError("请求体过大")
+    return length
+
+
+def _session_cookie_headers(token: str, csrf: str) -> list[str]:
+    """会话 Cookie 头；Secure 只由部署侧 config.COOKIE_SECURE 决定，不信任 X-Forwarded-Proto。"""
+    max_age = int(config.SESSION_TTL_SECONDS)
+    secure = "; Secure" if config.COOKIE_SECURE else ""
+    return [
+        f"yueyan_session={token}; Path=/; HttpOnly; SameSite=Strict; Max-Age={max_age}{secure}",
+        f"yueyan_csrf={csrf}; Path=/; SameSite=Strict; Max-Age={max_age}{secure}",
+    ]
 
 
 def _rate_sweep(now: float) -> None:
@@ -199,13 +227,7 @@ class Handler(BaseHTTPRequestHandler):
         return auth.verify_csrf(sess, self.headers.get("X-CSRF-Token"))
 
     def _set_session_cookie(self, token: str, csrf: str) -> None:
-        secure = (self.headers.get("X-Forwarded-Proto") or "").split(",")[0].strip().lower() == "https"
-        max_age = int(config.SESSION_TTL_SECONDS)
-        cookies = [
-            f"yueyan_session={token}; Path=/; HttpOnly; SameSite=Strict; Max-Age={max_age}" + ("; Secure" if secure else ""),
-            f"yueyan_csrf={csrf}; Path=/; SameSite=Strict; Max-Age={max_age}" + ("; Secure" if secure else ""),
-        ]
-        for c in cookies:
+        for c in _session_cookie_headers(token, csrf):
             self.send_header("Set-Cookie", c)
 
     def _clear_session_cookie(self) -> None:
@@ -213,12 +235,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Set-Cookie", f"{name}=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0")
 
     def _read_json(self) -> dict:
-        try:
-            length = int(self.headers.get("Content-Length") or 0)
-        except ValueError:
-            length = 0
-        if length > 64 * 1024:
-            raise ValueError("请求体过大")
+        length = _parse_content_length(self.headers.get("Content-Length"), _READ_JSON_MAX)
         raw = self.rfile.read(length) if length > 0 else b""
         if not raw:
             return {}
@@ -532,11 +549,9 @@ class Handler(BaseHTTPRequestHandler):
     def _handle_douyin_webhook(self) -> None:
         """抖音 Webhook：需要原始请求体做 SHA1 验签，不能先按普通 JSON 读取。"""
         try:
-            length = int(self.headers.get("Content-Length") or 0)
-        except ValueError:
-            length = 0
-        if length > 256 * 1024:
-            return self._error(413, "Webhook 请求体过大")
+            length = _parse_content_length(self.headers.get("Content-Length"), _WEBHOOK_MAX)
+        except ValueError as exc:
+            return self._error(400, str(exc))
         raw = self.rfile.read(length) if length > 0 else b""
         try:
             status, body = douyin.handle_webhook(raw, self.headers, async_process=True)
@@ -546,7 +561,39 @@ class Handler(BaseHTTPRequestHandler):
             return self._error(500, "Webhook 处理失败")
 
 
-def make_server(host: str, port: int) -> ThreadingHTTPServer:
-    server = ThreadingHTTPServer((host, port), Handler)
-    server.daemon_threads = True
-    return server
+class _LimitedThreadingHTTPServer(ThreadingHTTPServer):
+    """对每请求一线程的 ThreadingHTTPServer 加上并发上限：超限直接拒绝连接。"""
+    daemon_threads = True
+
+    def __init__(self, server_address, request_handler_class, max_workers: int):
+        super().__init__(server_address, request_handler_class)
+        self._worker_slots = threading.BoundedSemaphore(max(1, int(max_workers)))
+
+    def process_request(self, request, client_address):
+        if not self._worker_slots.acquire(blocking=False):
+            try:
+                request.sendall(
+                    b"HTTP/1.1 503 Service Unavailable\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+                )
+            except Exception:  # noqa: BLE001
+                pass
+            try:
+                request.shutdown(socket.SHUT_RDWR)
+            except Exception:  # noqa: BLE001
+                pass
+            try:
+                request.close()
+            except Exception:  # noqa: BLE001
+                pass
+            return
+        super().process_request(request, client_address)
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self._worker_slots.release()
+
+
+def make_server(host: str, port: int) -> _LimitedThreadingHTTPServer:
+    return _LimitedThreadingHTTPServer((host, port), Handler, config.API_MAX_WORKERS)

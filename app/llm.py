@@ -34,6 +34,10 @@ _usage = {
 _breaker = {"consecutive_failures": 0, "open_until": 0.0, "last_trip_at": ""}
 
 
+class NonRetryableError(RuntimeError):
+    """4xx 客户端错误：不重试、不累加熔断计数，直接上抛给上层降级。"""
+
+
 def get_mode() -> str:
     if config.DEMO_MODE or not config.DEEPSEEK_API_KEY:
         return "demo"
@@ -108,13 +112,14 @@ def _finish_success(prompt_tokens: int, completion_tokens: int, total_tokens: in
         _reset_breaker_locked()
 
 
-def _finish_failure() -> None:
+def _finish_failure(nonretryable: bool = False) -> None:
     with _usage_lock:
         _usage["failures"] += 1
-        _breaker["consecutive_failures"] += 1
-        if _breaker["consecutive_failures"] >= int(config.LLM_BREAKER_FAILURES or 0):
-            _breaker["open_until"] = time.time() + max(1, int(config.LLM_BREAKER_COOLDOWN_SECONDS or 60))
-            _breaker["last_trip_at"] = now_str()
+        if not nonretryable:
+            _breaker["consecutive_failures"] += 1
+            if _breaker["consecutive_failures"] >= int(config.LLM_BREAKER_FAILURES or 0):
+                _breaker["open_until"] = time.time() + max(1, int(config.LLM_BREAKER_COOLDOWN_SECONDS or 60))
+                _breaker["last_trip_at"] = now_str()
 
 
 def _breaker_open() -> bool:
@@ -257,8 +262,11 @@ def stream_chat(messages: list[dict], temperature: float = 0.4, max_tokens: int 
         except Exception:
             pass
         msg = f"HTTP {exc.code}: {body}"
-        _finish_failure()
+        nonretryable = exc.code is not None and 400 <= int(exc.code) < 500
+        _finish_failure(nonretryable=nonretryable)
         _mark_err(msg)
+        if nonretryable:
+            raise NonRetryableError(msg) from exc
         raise RuntimeError(msg) from exc
     except Exception as exc:  # noqa: BLE001 - 统一包装给上层降级演示模式
         msg = f"{type(exc).__name__}: {exc}"
@@ -289,6 +297,8 @@ def complete(
                 _usage["retries"] += 1
         try:
             return "".join(stream_chat(trimmed, temperature=temperature, max_tokens=max_tokens, timeout=timeout))
+        except NonRetryableError:
+            raise
         except Exception as exc:  # noqa: BLE001
             last_exc = exc
             if _breaker_open() or "熔断中" in str(exc):

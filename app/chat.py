@@ -383,6 +383,22 @@ def _dispatch_channel_outbound(cid: str, messages: list[dict]) -> None:
         _log.exception("channel outbound dispatch failed cid=%s", cid)
 
 
+def _new_guest_offer(kb: knowledge.KnowledgeBase) -> str:
+    """新客体验套餐的一句话口径：价格/原价/时长从知识库注入，改价后提示词同步生效。"""
+    project = (kb.projects_by_name or {}).get("新客体验套餐") if kb is not None else None
+    price = project.get("price") if project else None
+    original = project.get("original_price") if project else None
+    duration = (project.get("duration") or "").strip() if project else ""
+    if price is None:
+        return "新客体验套餐（具体价格与时长以门店最新价目表为准）"
+    prefix = f"新客体验套餐 ¥{price}"
+    if original is not None:
+        tail = f"原价 ¥{original}，小气泡清洁+基础补水导入，{duration}，限首次到店新客、每人1次、需预约"
+    else:
+        tail = f"小气泡清洁+基础补水导入，{duration}，限首次到店新客、每人1次、需预约"
+    return f"{prefix}（{tail}）"
+
+
 def _douyin_channel_guidance(real_douyin: bool) -> str:
     """抖音私信场景的渠道适配规则（拼进 system prompt）。"""
     lead_note = (
@@ -481,7 +497,7 @@ def _build_suggest_prompt(
     if channel == config.DOUYIN_CHANNEL:
         channel_section = (
             "【渠道适配：抖音私信】\n"
-            "- 用抖音私信客服口吻：简短、口语化，一般 2–4 句；顾客多是抖音来的新客，问价/问项目/第一次来优先告知新客体验套餐 ¥99（原价 ¥198，小气泡清洁+基础补水导入，约70分钟，限首次到店新客、每人1次、需预约），先体验不急着办卡。\n"
+            f"- 用抖音私信客服口吻：简短、口语化，一般 2–4 句；顾客多是抖音来的新客，问价/问项目/第一次来优先告知{_new_guest_offer(kb)}，先体验不急着办卡。\n"
             "- 不发送链接、二维码、微信号；不主动索要或引导加微信；可请顾客留手机号（仅用于本次预约回电）或走抖音官方预约/留资入口。团购/团购券/直播间价格没有知识库依据就不要编造，统一说以门店抖音主页/来客页面券面规则为准、帮您和门店同事确认。\n"
             "- 顾客主动留下联系方式时正常确认，不重复索要，不说出完整号码；不要提任何留资表单或内部标记。\n\n"
         )
